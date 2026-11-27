@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don Quijote Design Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Spectral:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+  :root {
+    --bg: #efe4cc; --paper: #f8f1e0; --ink: #2a1d17; --muted: #6b5a48; --line: #cdb995;
+    --accent: #a8322d; --gold: #c9a227; --sky: #2f5d8a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 "Spectral", Georgia, serif; }
+  canvas { image-rendering: pixelated; display: block; max-width: 100%; height: auto; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 16px 80px; }
+  .pixel { font-family: "Press Start 2P", monospace; letter-spacing: .02em; }
+  header.top { border-bottom: 3px double var(--line); padding-bottom: 20px; margin-bottom: 28px; }
+  header.top h1 { font-family: "Press Start 2P", monospace; font-size: clamp(18px, 3.4vw, 30px); line-height: 1.4; margin: 0 0 10px; color: var(--accent); }
+  header.top p { margin: 4px 0; max-width: 760px; color: var(--muted); }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  nav a { font: 10px "Press Start 2P", monospace; color: var(--paper); background: var(--ink); padding: 8px 10px; text-decoration: none; }
+  nav a:hover { background: var(--accent); }
+  section { margin: 44px 0; }
+  h2 { font: 16px/1.4 "Press Start 2P", monospace; color: var(--ink); margin: 0 0 6px; }
+  h2 + p.lede { margin: 0 0 18px; color: var(--muted); max-width: 820px; }
+  .frame { background: var(--paper); border: 3px solid var(--ink); box-shadow: 6px 6px 0 rgba(42,29,23,.18); padding: 10px; }
+  #world canvas { width: 100%; }
+  .areas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 540px), 1fr)); gap: 22px; }
+  .area { background: var(--paper); border: 3px solid var(--ink); padding: 16px; box-shadow: 6px 6px 0 rgba(42,29,23,.18); min-width: 0; }
+  .area header { display: flex; gap: 12px; align-items: center; }
+  .area .num { font: 16px "Press Start 2P", monospace; color: #fff; background: var(--accent); border: 3px solid var(--ink); width: 44px; height: 44px; display: grid; place-items: center; flex: none; }
+  .area h3 { margin: 0; font-size: 22px; line-height: 1.2; }
+  .area .sub { margin: 2px 0 0; color: var(--muted); font-size: 15px; font-style: italic; }
+  .swatches { display: flex; gap: 4px; margin: 12px 0; }
+  .swatches span { width: 28px; height: 14px; border: 2px solid var(--ink); }
+  .mapwrap { overflow-x: auto; padding: 6px 0 2px; }
+  .area p { margin: 8px 0 0; font-size: 15px; }
+  .area b { font-weight: 700; color: var(--accent); }
+  .views { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; }
+  .views figure { margin: 0; }
+  .views .screen { border: 4px solid var(--ink); background: var(--ink); box-shadow: 6px 6px 0 rgba(42,29,23,.18); }
+  .views canvas { width: 100%; }
+  .views figcaption { margin-top: 10px; font-size: 15px; color: var(--muted); }
+  h3.castsec { font: 12px "Press Start 2P", monospace; color: var(--accent); margin: 30px 0 12px; border-bottom: 2px solid var(--line); padding-bottom: 8px; }
+  .castgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 16px; }
+  .char { background: var(--paper); border: 3px solid var(--ink); padding: 14px; min-width: 0; }
+  .char .sprites { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; min-height: 140px; padding: 10px; background:
+      repeating-conic-gradient(#e6d8b8 0 25%, #efe4cc 0 50%) 0 0 / 16px 16px; border: 2px solid var(--line); }
+  .char figure { margin: 0; text-align: center; }
+  .char figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; max-width: 120px; }
+  .char h4 { margin: 12px 0 2px; font-size: 19px; }
+  .char p { margin: 0; font-size: 14px; color: var(--muted); }
+  .bosses { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 16px; }
+  .boss .sprites { min-height: 210px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+  .legend i { display: inline-block; width: 22px; height: 12px; border: 3px solid var(--ink); vertical-align: middle; margin-right: 6px; }
+  .legend i.opt { border-style: dashed; } .legend i.boss { border-color: #c43a2e; }
+  footer { color: var(--muted); font-size: 14px; border-top: 3px double var(--line); padding-top: 16px; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #1d1713; --paper: #2a221c; --ink: #f2ead8; --muted: #c9b89a; --line: #5a4a3a; --accent: #e8735a; }
+    :root:not([data-theme="light"]) .char .sprites { background: repeating-conic-gradient(#e6d8b8 0 25%, #efe4cc 0 50%) 0 0 / 16px 16px; }
+    :root:not([data-theme="light"]) .views .screen { border-color: #000; background: #000; }
+  }
+  :root[data-theme="dark"] { --bg: #1d1713; --paper: #2a221c; --ink: #f2ead8; --muted: #c9b89a; --line: #5a4a3a; --accent: #e8735a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Don Quijote<br>El Caballero de la Mancha</h1>
+    <p><b>Design board: map &amp; characters.</b> A top-down pixel adventure that retells Cervantes in 8 scenes along one road, teaching beginner-to-intermediate Spanish through dialogue, objects, puzzles, a vocab journal and Sancho's shouted combat commands.</p>
+    <p>All art below is a design mock-up drawn from code. Full text: <code>docs/design/</code>.</p>
+    <nav><a href="#mundo">Mapa</a><a href="#areas-s">Áreas</a><a href="#vistas">Dos vistas</a><a href="#personajes">Personajes</a><a href="#jefes">Jefes</a></nav>
+  </header>
+
+  <section id="mundo">
+    <h2>El Camino: world map</h2>
+    <p class="lede">One road across La Mancha to the Barcelona coast, then the dashed road home (Area 8). Each numbered stop is a small cluster of screens; a <i>mojón</i> (milestone) between stops is the save point, where Cide Hamete updates the journal.</p>
+    <div class="frame" id="world"></div>
+  </section>
+
+  <section id="areas-s">
+    <h2>Las 8 áreas</h2>
+    <p class="lede">Screen layout for each area (one box = one 16×12-tile screen). Thumbnails show the biome and key landmarks, not final tile maps.</p>
+    <div class="legend"><span><i></i>main path</span><span><i class="opt"></i>optional ★ side screen</span><span><i class="boss"></i>boss / big challenge</span></div>
+    <div class="areas" id="areas"></div>
+  </section>
+
+  <section id="vistas">
+    <h2>Las dos vistas</h2>
+    <p class="lede">Sample screen: 3D, La colina (Area 3). Same layout, two art sets. Every illusion in the game gets a Quijote-view sprite and a Sancho-view sprite.</p>
+    <div class="views" id="views"></div>
+  </section>
+
+  <section id="personajes">
+    <h2>Personajes</h2>
+    <p class="lede">Front-facing idle sprites. Humans 16×24, Quijote 16×32 (tall and thin on purpose), Sancho 16×20 (short and round), mounts 32×32. "Quijote view" sprites show how he imagines them.</p>
+    <div id="cast"></div>
+  </section>
+
+  <section id="jefes">
+    <h2>Jefes</h2>
+    <p class="lede">The windmill/giant (64px tall) and the final duel.</p>
+    <div class="bosses" id="bosses"></div>
+  </section>
+
+  <footer>Design phase · map &amp; characters. Next phase: combat tuning, dialogue scripts, UI, audio, engine.</footer>
+</div>
+<script src="art.js"></script>
+<script src="board.js"></script>
+</body>
+</html>
