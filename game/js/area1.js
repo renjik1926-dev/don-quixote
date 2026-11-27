@@ -181,7 +181,7 @@ SCREENS['1A'] = {
         ctx.fillStyle = GOLD; ctx.fillRect(x + 2, y + 4, 4, 2); ctx.fillRect(x + 2, y + h - 6, 4, 2); });
     } },
     zone(420, 40, 24, 30, async () => {
-      if (!(INV.lanza && INV.escudo)) { Game.player.y += 18; await say('libro', '¡Espera! No tienes {la lanza|lanza} y {el escudo|escudo}. Busca en el patio.', "Wait! You don't have the lance and the shield. Look in the courtyard."); return; }
+      if (!(INV.lanza && INV.escudo)) { Game.player.y += 18; await say('libro', '¡Espera! No tienes {la lanza|lanza} ni {el escudo|escudo}. Busca en el patio.', "Wait! You don't have the lance and the shield. Look in the courtyard."); return; }
       await goTo('S1', 256, 112, 'down');
     }, { hidden: () => !F.secretOpen }),
     spot(32, 30, 192, 44, look('Es {la estantería|estanteria}. ¡Hay cien libros!', "It's the bookshelf. There are a hundred books!")),
@@ -313,7 +313,7 @@ SCREENS['1C'] = {
     prop(sprite('wallLance'), 212, 30, { z: 100, hit: [-6, 10, 26, 56], hidden: () => INV.lanza, look: async () => {
       await say(who(), '¡Es {la lanza|lanza} de mi abuelo!', "It's my grandfather's lance!");
       give('lanza'); await found('lanza', 'lanza');
-      await note('LA LANZA', ['Press [Z] to thrust the lance.', 'It goes in the direction you are facing.', 'The B-slot in the HUD shows it.']);
+      await note('LA LANZA', ['Press [Z] to thrust the lance.', 'It goes in the direction you are facing.', 'The [Z] slot at the top of the screen shows it.']);
     } }),
     prop(sprite('hay'), 300, 82, { box: 'auto', look: look('Es {el heno|heno}. Es la comida de Rocinante.', "It's hay. It's Rocinante's food.") }),
     prop(sprite('hay'), 352, 96, { box: 'auto', look: async () => {
@@ -366,7 +366,7 @@ async function cartGate() {
   if (F.gateOpen) return say(who(), 'Es el carro del barbero.', "It's the barber's cart.");
   const missing = QUEST.filter(q => !q.done());
   if (missing.length) {
-    await say('libro', 'Un caballero no sale así. Te falta:', "A knight doesn't go out like this. You're missing:");
+    await say('libro', 'Un caballero no sale así. ' + (missing.length === 1 && !/^l[oa]s /.test(missing[0].es) ? 'Te falta:' : 'Te faltan:'), "A knight doesn't go out like this. You're missing:");
     await say('libro', missing.map(q => '{' + q.es + '}').join(', ') + '.', missing.map(q => q.en).join(', ') + '.');
     if (missing.length > 3) await say('libro', 'Mira la misión en {el cuaderno|cuaderno}: [C] → Misión.', 'Check the quest in the notebook: [C] → Quest.');
     return;
@@ -511,7 +511,7 @@ async function talkCide() {
     F.metCide = 1;
     await say('cide', 'Salam, caballero. Yo soy Cide Hamete Benengeli.', 'Greetings, knight. I am Cide Hamete Benengeli.');
     await say('cide', 'Yo escribo tu historia... y tu {cuaderno|cuaderno}.', 'I write your story... and your notebook.');
-    await say('cide', 'Aquí, en {el mojón|mojon}, guardo tu historia. Cuando ves un mojón, ¡habla conmigo!', 'Here, at the milestone, I save your story. When you see a milestone, talk to me!');
+    await say('cide', 'Aquí, en {el mojón|mojon}, guardo tu historia. En cada mojón, ¡habla conmigo!', 'Here, at the milestone, I save your story. At every milestone, talk to me!');
     saveGame(); Game.ents.push(floatText(Game.player.x, Game.player.y - 70, 'Partida guardada', '#ffe08a'));
     await note('El mojón (save point)', ['Milestones are save points. Talk to Cide Hamete there.', 'The game also saves when you change screens.', '', 'Open El Cuaderno [C] to review your words.', 'Stars ★ grow when you use a word in a fight or puzzle.']);
   } else await say('cide', '¡Hola otra vez, caballero!', 'Hello again, knight!');

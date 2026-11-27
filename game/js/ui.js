@@ -322,7 +322,7 @@ function openJournal() {
       if (k === 'balsamo') { const h = Game.hearts; drinkBalsamo(); this.msg = Game.hearts > h ? { es: '¡Bálsamo! +2 corazones', en: 'Balsam! +2 hearts', t: 2 } : { es: 'Tienes la vida llena.', en: 'Your health is full.', t: 2 }; return; }
       if (k === 'pan' || k === 'pez') {
         if (Game.hearts >= Game.maxHearts) { this.msg = { es: 'No tienes hambre.', en: "You're not hungry.", t: 2 }; return; }
-        Game.hearts = Math.min(Game.maxHearts, Game.hearts + (k === 'pez' ? 4 : 2)); if (--Game.inv[k] <= 0) delete Game.inv[k]; Audio2.sfx('pickup'); this.msg = { es: '¡Qué rico! +1 corazón', en: 'Yummy! +1 heart', t: 2 }; return;
+        Game.hearts = Math.min(Game.maxHearts, Game.hearts + (k === 'pez' ? 4 : 2)); if (--Game.inv[k] <= 0) delete Game.inv[k]; Audio2.sfx('pickup'); this.msg = k === 'pez' ? { es: '¡Qué rico! +2 corazones', en: 'Yummy! +2 hearts', t: 2 } : { es: '¡Qué rico! +1 corazón', en: 'Yummy! +1 heart', t: 2 }; return;
       }
       if (this.pickA == null) { this.pickA = k; Audio2.sfx('select'); this.msg = { es: 'Combinar ' + ITEM_NAME(k) + ' con…', en: 'Combine ' + ITEM_NAME(k) + ' with…', t: 99 }; return; }
       const a = this.pickA; this.pickA = null;

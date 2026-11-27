@@ -294,7 +294,7 @@ Object.assign(VOCAB, {
   cargaRojo: { es: '¡Carga al rojo!', en: 'Charge at the red!', kind: 'cmd', ex: ['¡Carga al rojo!', 'Charge at the red!'] },
   cargaAmarillo: { es: '¡Carga al amarillo!', en: 'Charge at the yellow!', kind: 'cmd', ex: ['¡Carga al amarillo!', 'Charge at the yellow!'] },
   // extras
-  naranja: { es: 'la naranja', en: 'the orange', ex: ['Las naranjas cuestan dos maravedís.', 'The oranges cost two maravedís.'] },
+  naranja: { es: 'la naranja', en: 'the orange', ex: ['Una naranja cuesta dos maravedís.', 'One orange costs two maravedís.'] },
   cuesta: { es: '¿Cuánto cuesta?', en: 'How much does it cost?', kind: 'phrase', ex: ['—¿Cuánto cuesta? —Dos maravedís.', '—How much is it? —Two maravedís.'] },
   tela: { es: 'la tela', en: 'the cloth, the fabric', ex: ['¿De qué color quiere la tela?', 'What colour would you like the cloth?'] },
   imprenta: { es: 'la imprenta', en: 'the printing press, the print shop', ex: ['En la imprenta imprimen libros.', 'In the print shop they print books.'] },

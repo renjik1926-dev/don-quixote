@@ -31,7 +31,7 @@ Please mark anything that sounds wrong or too hard for beginners.
 | libro | ¡Arriba está **el desván**! ¡Y la armadura! | Up there is the attic! And the armour! |
 | alonso/quijote | Es **la puerta** del **desván**. Está cerrada. | It's the attic door. It's locked. |
 | libro | **La armadura** está en el desván, Alonso. Necesitas **la llave**. | The armour is in the attic, Alonso. You need the key. |
-| libro | ¡Espera! No tienes **la lanza** y **el escudo**. Busca en el patio. | Wait! You don't have the lance and the shield. Look in the courtyard. |
+| libro | ¡Espera! No tienes **la lanza** ni **el escudo**. Busca en el patio. | Wait! You don't have the lance and the shield. Look in the courtyard. |
 | alonso/quijote | Es una **página**. Dice: «Primero, el libro rojo. Después, el libro azul. Al final, el libro verde.» | It's a page. It says: "First, the red book. Then, the blue book. Finally, the green book." |
 | libro | ¿Un orden secreto? ¡Mira la estantería, a la derecha! | A secret order? Look at the bookshelf, on the right! |
 | alonso/quijote | Son **libros** de caballerías. ¡Me encanta **leer**! | They're books of chivalry. I love to read! |
@@ -80,7 +80,7 @@ Please mark anything that sounds wrong or too hard for beginners.
 | sanson | Yo también leo mucho. ¡Pero yo no soy un caballero, ja, ja! | I read a lot too. But I'm not a knight, ha ha! |
 | sanson | Un día, yo también voy a ser un caballero... ¡Un caballero blanco, como la luna! | One day, I'll be a knight too... A white knight, like the moon! |
 | alonso/quijote | Es el carro del barbero. | It's the barber's cart. |
-| libro | Un caballero no sale así. Te falta: | A knight doesn't go out like this. You're missing: |
+| libro | Un caballero no sale así. Te falta: (one item) / Te faltan: (several, or las botas / los guantes) | A knight doesn't go out like this. You're missing: |
 | libro | Mira la misión en **el cuaderno**: [C] → Misión. | Check the quest in the notebook: [C] → Quest. |
 | libro | Ahora sí. ¡Pero un caballero necesita un **nombre** de caballero! | Now you are ready. But a knight needs a knight's name! |
 | libro | ¿Cómo te llamas, caballero? | What is your name, knight? |
@@ -105,7 +105,7 @@ Please mark anything that sounds wrong or too hard for beginners.
 | libro | ¡Ahora tienes **la espada**! Una espada vieja, pero de un caballero. | Now you have the sword! An old sword, but a knight's sword. |
 | cide | Salam, caballero. Yo soy Cide Hamete Benengeli. | Greetings, knight. I am Cide Hamete Benengeli. |
 | cide | Yo escribo tu historia... y tu **cuaderno**. | I write your story... and your notebook. |
-| cide | Aquí, en **el mojón**, guardo tu historia. Cuando ves un mojón, ¡habla conmigo! | Here, at the milestone, I save your story. When you see a milestone, talk to me! |
+| cide | Aquí, en **el mojón**, guardo tu historia. En cada mojón, ¡habla conmigo! | Here, at the milestone, I save your story. At every milestone, talk to me! |
 | cide | ¡Hola otra vez, caballero! | Hello again, knight! |
 | cide | Tu botella está vacía. Toma: más **bálsamo**. | Your bottle is empty. Here: more balsam. |
 | cide | Mira tu cuaderno: ¡ya sabes … palabras! ¿Quieres repasar? | Look at your notebook: you already know … words! Do you want to review? |
@@ -123,6 +123,24 @@ Please mark anything that sounds wrong or too hard for beginners.
 | Kind | Español | English |
 |------|---------|---------|
 | tile/option | Vestirse de caballero | Dress as a knight |
+| tile/option | La lanza y el escudo están en el patio, al este de la biblioteca. | The lance and the shield are in the courtyard, east of the library. |
+| tile/option | ¿La llave del desván? Pregunta en la cocina, al oeste. | The attic key? Ask in the kitchen, to the west. |
+| tile/option | ¡Tienes la llave! La puerta del desván está arriba, en la biblioteca. | You have the key! The attic door is at the top of the library. |
+| tile/option | Sube al desván. ¡Hay un cofre! | Go up to the attic. There is a chest! |
+| tile/option | El yelmo no tiene visera. Busca cartón en el desván. | The helmet has no visor. Look for cardboard in the attic. |
+| tile/option | Combina el yelmo y el cartón: [C] → Mochila. | Combine the helmet and the cardboard: [C] → Bag. |
+| tile/option | Tu caballo necesita un nombre. Está en el establo, en el patio. | Your horse needs a name. He is in the stable, in the courtyard. |
+| tile/option | Lee la página del suelo... y mira los libros de la estantería, a la derecha. | Read the page on the floor... and look at the books on the shelf, on the right. |
+| tile/option | Baja al sótano por la puerta secreta. ¡Hay monstruos! | Go down to the cellar through the secret door. There are monsters! |
+| tile/option | Abre el cofre del sótano. | Open the chest in the cellar. |
+| tile/option | Ve a la calle, al este del patio. Habla con el carro... digo, ¡míralo! | Go to the street, east of the courtyard. Look at the cart! |
+| tile/option | Sal al camino, al este. ¡La aventura empieza! | Go out to the road, to the east. The adventure begins! |
+| tile/option | Sigue el camino, al este. ¡Mira, un castillo! | Follow the road, to the east. Look, a castle! |
+| tile/option | El señor del castillo está en el comedor: entra por la puerta grande del patio. | The lord of the castle is in the dining hall: go in through the big gate of the courtyard. |
+| tile/option | Lee la pizarra en la pared del comedor. | Read the board on the wall of the dining hall. |
+| tile/option | Pide la cena al ventero: «Quisiera...» y «por favor». | Order dinner from the innkeeper: "Quisiera..." and "por favor". |
+| tile/option | La capilla está al este del patio. ¡Vela tus armas! | The chapel is east of the courtyard. Keep vigil over your arms! |
+| tile/option | ¡Al este, al camino! | To the east, to the road! |
 | tile/option | Empujar el libro | Push the book |
 | tile/option | Dejarlo | Leave it |
 | tile/option | Open El Cuaderno [C] → Mochila (bag) to eat the bread. | El pan gives you back one heart ♥. |

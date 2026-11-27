@@ -125,7 +125,7 @@ Please mark anything that sounds wrong or too hard for beginners.
 | ¡Carga al azul! | Charge at the blue! | ¡Carga al azul! — [F] cuando el escudo es azul. | Charge at the blue! — [F] when the shield is blue. |
 | ¡Carga al rojo! | Charge at the red! | ¡Carga al rojo! | Charge at the red! |
 | ¡Carga al amarillo! | Charge at the yellow! | ¡Carga al amarillo! | Charge at the yellow! |
-| la naranja | the orange | Las naranjas cuestan dos maravedís. | The oranges cost two maravedís. |
+| la naranja | the orange | Una naranja cuesta dos maravedís. | One orange costs two maravedís. |
 | ¿Cuánto cuesta? | How much does it cost? | —¿Cuánto cuesta? —Dos maravedís. | —How much is it? —Two maravedís. |
 | la tela | the cloth, the fabric | ¿De qué color quiere la tela? | What colour would you like the cloth? |
 | la imprenta | the printing press, the print shop | En la imprenta imprimen libros. | In the print shop they print books. |

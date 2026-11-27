@@ -255,6 +255,9 @@ function swingSpot(x, y, toX, back) {
     Audio2.sfx('whip'); const P = Game.player, x0 = P.x, y0 = P.y;
     for (let k = 0; k <= 16; k++) { P.x = x0 + (toX - x0) * k / 16; P.y = y0 - Math.sin(k / 16 * Math.PI) * 26; await wait(0.03); }
     P.y = y0; starUp('lanzar'); if (!back) starUp('saltar');
+    // Sancho and el Rucio swing across too (they follow the trail, which would cross the gap in mid-air)
+    const d = back ? -1 : 1; Game.trail = [];
+    if (Game.sanchoF) { Object.assign(Game.sanchoF, { x: P.x + d * 16, y: P.y - 14 }); Object.assign(Game.rucioF, { x: P.x + d * 44, y: P.y + 10 }); }
   } };
 }
 const post = x => prop(paint(12, 40, p => { p.sRect(4, 6, 5, 34, '#6b4a2a'); p.sEll(6, 6, 5, 4, '#8a919c', 1.3); }), x, 150, { z: 190, box: [2, 30, 8, 8] });
