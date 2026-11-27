@@ -66,4 +66,34 @@ window.sheet = async (ids, cols = 3, sc = 0.5) => {
   unsheet(); c.id = 'sheet'; c.style.cssText = 'position:fixed;left:0;top:0;z-index:9999;background:#000;max-width:100vw;max-height:100vh'; document.body.appendChild(c);
 };
 window.unsheet = () => { const o = document.getElementById('sheet'); if (o) o.remove(); };
+// poke everything: on each screen, talk to / examine every entity and press through what follows.
+// Reports script errors, text that looks broken (leftover braces, undefined, NaN), and very long boxes.
+window.pokeAll = async (ids) => {
+  const errs = [], odd = [], seen = new Set(); let n = 0;
+  const origErr = console.error; console.error = (...a) => { errs.push(String(a[0] && a[0].stack || a[0]).split('\n').slice(0, 2).join(' | ')); origErr(...a); };
+  const check = (who, s) => { if (!s) return; const t = String(s).replace(/\{[^{}|]+(\|[^{}]+)?\}/g, ''); if (/[{}]|undefined|NaN|\$\{/.test(t)) odd.push(who + ': ' + t.slice(0, 90)); };
+  for (const id of ids) {
+    const S = SCREENS[id], r = S.respawn || [256, 200, 'down'];
+    loadScreen(id, ...r); Game.modals.length = 0; await __step(0.1);
+    const list = [...Game.ents, ...followers()].filter(e => (e.look || e.talk) && !(e.hidden && e.hidden()) && !e.enemy);
+    for (let i = 0; i < list.length; i++) {
+      const flags = JSON.stringify(Game.flags), inv = JSON.stringify(Game.inv), coins = Game.coins, hearts = [Game.hearts, Game.maxHearts];
+      loadScreen(id, ...r); Game.modals.length = 0; Game.busy = 0; await __step(0.05);
+      const fresh = [...Game.ents, ...followers()].filter(e => (e.look || e.talk) && !(e.hidden && e.hidden()) && !e.enemy)[i];
+      if (!fresh) continue;
+      n++; runScript(fresh.talk || fresh.look);
+      for (let k = 0; k < 80 && (Game.modals.length || Game.busy); k++) {
+        const m = Game.modals[Game.modals.length - 1];
+        if (!m) { await __step(0.2); continue; }
+        if (m.es !== undefined) { check(id + '/' + (fresh.id || fresh.kind), m.es); check(id + '/' + (fresh.id || fresh.kind) + ' en', m.en); const key = m.es; if (!seen.has(key)) { seen.add(key); if (m.esL && m.esL.length > 5) odd.push(id + ' LONG(' + m.esL.length + '): ' + m.es.slice(0, 60)); } }
+        if (m.picked) { m.resolve(null); await __step(0.1); continue; }
+        if (m.sel !== undefined && m.es === undefined) { m.sel = 0; await __press('ok', 0.2); continue; }
+        await __press('ok', 0.05); await __step(0.25);
+      }
+      Game.modals.length = 0; Game.busy = 0; Game.flags = JSON.parse(flags); Game.inv = JSON.parse(inv); Game.coins = coins; [Game.hearts, Game.maxHearts] = hearts;
+    }
+  }
+  console.error = origErr; loadScreen(ids[0], ...(SCREENS[ids[0]].respawn || [256, 200, 'down'])); Game.modals.length = 0;
+  return { poked: n, errs, odd };
+};
 'harness ready';

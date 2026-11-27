@@ -94,6 +94,16 @@ Please mark anything that sounds wrong or too hard for beginners.
 | tile/option | Señor, hay heno en el camino. ¡Pulse [F] y cargue con Rocinante! | Sir, there is hay on the road. Press [F] and charge with Rocinante! |
 | tile/option | El letrero está roto. Mire: los molinos están allí, al norte. ¡Arregle el letrero! | The sign is broken. Look: the windmills are there, to the north. Fix the sign! |
 | tile/option | Hoy el viento viene del norte. Si el molino mira al sur, las aspas paran. ¡Pulse [R] y mire con mis ojos! | Today the wind comes from the north. If the windmill faces south, the sails stop. Press [R] and look through my eyes! |
+| tile/option | Los «ejércitos» están al este. Yo grito: «¡Ataca al rojo!»... ¡Escuche bien! | The "armies" are to the east. I shout: "Attack the red one!"... Listen carefully! |
+| tile/option | El «caballero del yelmo» está al este. Cuando grito «¡Carga!», pulse [F]. | The "knight with the helmet" is to the east. When I shout "Charge!", press [F]. |
+| tile/option | Cide Hamete está en el mojón. ¡Y el camino sigue al este! | Cide Hamete is at the milestone. And the road continues east! |
+| tile/option | Hable con los seis presos, señor. Mire sus caras: ¿cómo están? | Talk to the six prisoners, sir. Look at their faces: how do they feel? |
+| tile/option | Los presos van al barranco, al este. | The prisoners are going to the ravine, to the east. |
+| tile/option | Mire el poste del otro lado y pulse [ESPACIO]: ¡la cadena! Después, la palanca. | Face the post on the other side and press [SPACE]: the chain! Then, the lever. |
+| tile/option | Cide Hamete está en el mojón. ¡Y El Toboso está al este! | Cide Hamete is at the milestone. And El Toboso is to the east! |
+| tile/option | La playa está al este del puerto, señor. | The beach is east of the port, sir. |
+| tile/option | Mire las piedras del camino, señor. Son recuerdos. | Look at the stones on the road, sir. They are memories. |
+| tile/option | Su casa está allí, señor: la casa grande, en el centro. | Your house is there, sir: the big house, in the middle. |
 | tile/option | Los gigantes | The giants |
 | tile/option | Los molinos {están|estar} al {norte|norte}. Están {cerca|cerca}. | The windmills are to the north. They are close. |
 | tile/option | {El río|rio} está al {sur|sur}. | The river is to the south. |
@@ -147,3 +157,30 @@ Please mark anything that sounds wrong or too hard for beginners.
 | la hija | the daughter | Sanchica es la hija de Sancho. | Sanchica is Sancho's daughter. |
 | el encantador | the enchanter (wizard) | ¡El encantador Frestón convierte gigantes en molinos! | The enchanter Frestón turns giants into windmills! |
 | ¡Se lo dije! | I told you so! | ¡Se lo dije, señor! ¡Son molinos! | I told you so, sir! They are windmills! |
+
+## Sancho's hints (talk to Sancho, Areas 3-8)
+
+The hint shown depends on the area and how far the player has got.
+
+| Español | English |
+|---|---|
+| Señor, hay heno en el camino. ¡Pulse [F] y cargue con Rocinante! | Sir, there is hay on the road. Press [F] and charge with Rocinante! |
+| El letrero está roto. Mire: los molinos están allí, al norte. ¡Arregle el letrero! | The sign is broken. Look: the windmills are there, to the north. Fix the sign! |
+| Hoy el viento viene del norte. Si el molino mira al sur, las aspas paran. ¡Pulse [R] y mire con mis ojos! | Today the wind comes from the north. If the windmill faces south, the sails stop. Press [R] and look through my eyes! |
+| ¡Son molinos, señor! ¡No son gigantes! | They're windmills, sir! They're not giants! |
+| Los «ejércitos» están al este. Yo grito: «¡Ataca al rojo!»... ¡Escuche bien! | The "armies" are to the east. I shout: "Attack the red one!"... Listen carefully! |
+| El «caballero del yelmo» está al este. Cuando grito «¡Carga!», pulse [F]. | The "knight with the helmet" is to the east. When I shout "Charge!", press [F]. |
+| Las cosas del barbero están en el suelo. Mírelas: ¿qué es cada cosa? | The barber's things are on the ground. Look at them: what is each thing? |
+| Vamos al este, señor. Allí discutimos: ¿oro o latón? | Let's go east, sir. There we argue: gold or brass? |
+| Cide Hamete está en el mojón. ¡Y el camino sigue al este! | Cide Hamete is at the milestone. And the road continues east! |
+| Hable con los seis presos, señor. Mire sus caras: ¿cómo están? | Talk to the six prisoners, sir. Look at their faces: how do they feel? |
+| Los presos van al barranco, al este. | The prisoners are going to the ravine, to the east. |
+| Mire el poste del otro lado y pulse [ESPACIO]: ¡la cadena! Después, la palanca. | Face the post on the other side and press [SPACE]: the chain! Then, the lever. |
+| ¡Ginés está al este, con mi Rucio! ¡Vamos! | Ginés is to the east, with my Rucio! Let's go! |
+| Cide Hamete está en el mojón. ¡Y El Toboso está al este! | Cide Hamete is at the milestone. And El Toboso is to the east! |
+| Tengo hambre, señor. La frutera vende naranjas. | I'm hungry, sir. The fruit seller sells oranges. |
+| En el puerto, al este, hay una imprenta. ¡Vamos a ver! | At the port, to the east, there is a print shop. Let's go and see! |
+| La playa está al este del puerto, señor. | The beach is east of the port, sir. |
+| Mire las piedras del camino, señor. Son recuerdos. | Look at the stones on the road, sir. They are memories. |
+| Vamos a devolver las cosas. Hable con cada persona del pueblo. | Let's give the things back. Talk to each person in the village. |
+| Su casa está allí, señor: la casa grande, en el centro. | Your house is there, sir: the big house, in the middle. |

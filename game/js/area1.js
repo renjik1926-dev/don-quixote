@@ -460,9 +460,12 @@ async function cellarBattle() {
   if (F.cellarDone) return;
   const token = ++Game.battle;
   F.cellarLocked = 1; Audio2.play('battle');
-  await say('libro', '¡Mira, Alonso! ¡{Ratones|raton} gigantes! ¡Son monstruos!', "Look, Alonso! Giant mice! They're monsters!");
-  await say('alonso', '¿Monstruos? ¡No tengo miedo! ¡Soy un caballero!', "Monsters? I'm not afraid! I'm a knight!");
-  await say('libro', 'Escucha mis órdenes, caballero. ¡Yo te ayudo!', "Listen to my orders, knight. I'll help you!");
+  if (!F.cellarIntro) {   // the full intro only the first time; a retry after falling goes straight to the fight
+    F.cellarIntro = 1;
+    await say('libro', '¡Mira, Alonso! ¡{Ratones|raton} gigantes! ¡Son monstruos!', "Look, Alonso! Giant mice! They're monsters!");
+    await say('alonso', '¿Monstruos? ¡No tengo miedo! ¡Soy un caballero!', "Monsters? I'm not afraid! I'm a knight!");
+    await say('libro', 'Escucha mis órdenes, caballero. ¡Yo te ayudo!', "Listen to my orders, knight. I'll help you!");
+  }
   const waves = [[['r', 256, 260]], [['r', 140, 250], ['r', 380, 250]], [['b', 150, 210], ['b', 370, 210]], [['r', 120, 290], ['r', 400, 290], ['b', 256, 190]]];
   for (let i = 0; i < waves.length; i++) {
     if (token !== Game.battle) return;

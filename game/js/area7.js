@@ -236,7 +236,7 @@ async function duel() {
   Object.assign(MK, { x: 256, y: 220, hp: 6, st: 'idle', zone: null, score: 0 });
   Audio2.play('battle');
   await say('blancaLuna', '¡En guardia, Don Quijote!', 'On guard, Don Quijote!');
-  await say('sancho', '¡Señor! ¡Escuche mis órdenes! ¡Ahora son dos órdenes juntas!', 'Sir! Listen to my orders! Now there are two orders together!');
+  if (!F.duelIntro) { F.duelIntro = 1; await say('sancho', '¡Señor! ¡Escuche mis órdenes! ¡Ahora son dos órdenes juntas!', 'Sir! Listen to my orders! Now there are two orders together!'); }
   while (MK.hp > 4 && ok()) { await mkLunge(ok); if (!ok()) return; if (MK.hp > 4) await mkSweep(ok); await wait(0.4); }
   if (!ok()) return;
   await say('blancaLuna', '¡Muy bien, caballero! Pero mira mi escudo de la luna...', 'Very good, knight! But look at my moon shield...');

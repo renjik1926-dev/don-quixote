@@ -248,3 +248,10 @@ The hint shown depends on how far the player has got.
 | Pide la cena al ventero: «Quisiera...» y «por favor». | Order dinner from the innkeeper: "Quisiera..." and "por favor". |
 | La capilla está al este del patio. ¡Vela tus armas! | The chapel is east of the courtyard. Keep vigil over your arms! |
 | ¡Al este, al camino! | To the east, to the road! |
+
+## After falling in a fight (any area)
+
+| Who | Español | English |
+|---|---|---|
+| sancho (Areas 3-8) | ¡Ay, señor! ¡Hoy gana el encantador Frestón! ¡Otra vez! | Oh, sir! Today the enchanter Frestón wins! Again! |
+| libro (Areas 1-2) | ¡Ay! ¡Hoy gana el encantador Frestón! Otra vez, caballero. | Ouch! Today the enchanter Frestón wins! Again, knight. |

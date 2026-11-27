@@ -92,10 +92,32 @@ async function talkSancho() {
     S === '3B' && !F.hayBroken ? ['Señor, hay heno en el camino. ¡Pulse [F] y cargue con Rocinante!', 'Sir, there is hay on the road. Press [F] and charge with Rocinante!'] :
     S === '3C' && !F.signFixed ? ['El letrero está roto. Mire: los molinos están allí, al norte. ¡Arregle el letrero!', 'The sign is broken. Look: the windmills are there, to the north. Fix the sign!'] :
     S === '3D' && !F.millsStopped ? ['Hoy el viento viene del norte. Si el molino mira al sur, las aspas paran. ¡Pulse [R] y mire con mis ojos!', 'Today the wind comes from the north. If the windmill faces south, the sails stop. Press [R] and look through my eyes!'] :
-    S === '3E' && !F.bossDone ? ['¡Son molinos, señor! ¡No son gigantes!', "They're windmills, sir! They're not giants!"] : null;
+    S === '3E' && !F.bossDone ? ['¡Son molinos, señor! ¡No son gigantes!', "They're windmills, sir! They're not giants!"] :
+    sanchoHintLater();
   if (hint) return say('sancho', hint[0], hint[1]);
   const r = REFRANES[Math.floor(Math.random() * REFRANES.length)];
   await say('sancho', 'Señor, ya sabe usted: «' + r[0] + '»', 'Sir, you know: "' + r[1] + '"');
+}
+// Sancho's hints for Areas 4-8 (what to do next, from the quest flags)
+function sanchoHintLater() {
+  const a = (Game.scr && Game.scr.area) || 0;
+  if (a === 4) return !F.flocksDone ? ['Los «ejércitos» están al este. Yo grito: «¡Ataca al rojo!»... ¡Escuche bien!', 'The "armies" are to the east. I shout: "Attack the red one!"... Listen carefully!']
+    : !F.barberFell ? ['El «caballero del yelmo» está al este. Cuando grito «¡Carga!», pulse [F].', 'The "knight with the helmet" is to the east. When I shout "Charge!", press [F].']
+    : !F.kitDone ? ['Las cosas del barbero están en el suelo. Mírelas: ¿qué es cada cosa?', "The barber's things are on the ground. Look at them: what is each thing?"]
+    : !F.argued ? ['Vamos al este, señor. Allí discutimos: ¿oro o latón?', "Let's go east, sir. There we argue: gold or brass?"]
+    : !F.area4Done ? ['Cide Hamete está en el mojón. ¡Y el camino sigue al este!', 'Cide Hamete is at the milestone. And the road continues east!'] : null;
+  if (a === 5) return !F.metAllPresos ? ['Hable con los seis presos, señor. Mire sus caras: ¿cómo están?', 'Talk to the six prisoners, sir. Look at their faces: how do they feel?']
+    : !F.ambushDone ? ['Los presos van al barranco, al este.', 'The prisoners are going to the ravine, to the east.']
+    : !F.gateOpen5 ? ['Mire el poste del otro lado y pulse [ESPACIO]: ¡la cadena! Después, la palanca.', 'Face the post on the other side and press [SPACE]: the chain! Then, the lever.']
+    : !F.ginesDone ? ['¡Ginés está al este, con mi Rucio! ¡Vamos!', "Ginés is to the east, with my Rucio! Let's go!"]
+    : !F.area5Done ? ['Cide Hamete está en el mojón. ¡Y El Toboso está al este!', 'Cide Hamete is at the milestone. And El Toboso is to the east!'] : null;
+  if (a === 7) return !F.boughtFruit ? ['Tengo hambre, señor. La frutera vende naranjas.', "I'm hungry, sir. The fruit seller sells oranges."]
+    : !F.sawPress ? ['En el puerto, al este, hay una imprenta. ¡Vamos a ver!', "At the port, to the east, there is a print shop. Let's go and see!"]
+    : !F.challenge ? ['La playa está al este del puerto, señor.', 'The beach is east of the port, sir.'] : null;
+  if (a === 8) return (F.memories || 0) < 4 ? ['Mire las piedras del camino, señor. Son recuerdos.', 'Look at the stones on the road, sir. They are memories.']
+    : !F.returned ? ['Vamos a devolver las cosas. Hable con cada persona del pueblo.', "Let's give the things back. Talk to each person in the village."]
+    : !F.finale ? ['Su casa está allí, señor: la casa grande, en el centro.', 'Your house is there, sir: the big house, in the middle.'] : null;
+  return null;
 }
 // a script that lets the player move while it waits (the Sanchica game)
 async function freePlay(fn) { Game.busy--; try { await fn(); } finally { Game.busy++; } }

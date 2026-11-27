@@ -147,7 +147,8 @@ async function onDeath() {
   const r = Game.scr.respawn || [Game.player.x, Game.player.y, 'down'];
   loadScreen(Game.scrId, ...r);
   await fadeIn(0.4);
-  await say('libro', '¡Ay! ¡El encantador Frestón te ha vencido! Otra vez, caballero.', 'Ouch! The enchanter Frestón beat you! Again, knight.');
+  if (Game.flags.sancho && !Game.flags.playSancho) await say('sancho', '¡Ay, señor! ¡Hoy gana el encantador Frestón! ¡Otra vez!', 'Oh, sir! Today the enchanter Frestón wins! Again!');
+  else await say('libro', '¡Ay! ¡Hoy gana el encantador Frestón! Otra vez, caballero.', 'Ouch! Today the enchanter Frestón wins! Again, knight.');
   if (Game.scr.onEnter) runScript(Game.scr.onEnter, false);
 }
 
