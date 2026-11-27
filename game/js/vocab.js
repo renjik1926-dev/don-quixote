@@ -303,3 +303,14 @@ Object.assign(VOCAB, {
   duelo: { es: 'el duelo', en: 'the duel', ex: ['Mañana es el duelo en la playa.', 'Tomorrow is the duel on the beach.'] },
   famoso: { es: 'famoso / famosa', en: 'famous', ex: ['¡Usted es el famoso Don Quijote!', 'You are the famous Don Quijote!'] },
 });
+// ================= ÁREA 8 — EL REGRESO A CASA (review) =================
+Object.assign(VOCAB, {
+  otono: { es: 'el otoño', en: 'autumn', ex: ['En otoño caen las hojas.', 'In autumn the leaves fall.'] },
+  hoja: { es: 'la hoja', en: 'the leaf', ex: ['Las hojas son rojas y amarillas.', 'The leaves are red and yellow.'] },
+  recuerdo: { es: 'el recuerdo', en: 'the memory', ex: ['Es un recuerdo de la venta.', "It's a memory of the inn."] },
+  devolver: { es: 'devolver', en: 'to give back', kind: 'verb', ex: ['Devuelvo la bacía al barbero.', 'I give the basin back to the barber.'] },
+  amigo: { es: 'el amigo / la amiga', en: 'the friend', kind: 'person', ex: ['Sancho es mi mejor amigo.', 'Sancho is my best friend.'] },
+  adios: { es: 'adiós', en: 'goodbye', kind: 'phrase', ex: ['Adiós, Sancho. Gracias por todo.', 'Goodbye, Sancho. Thank you for everything.'] },
+  bueno: { es: 'el Bueno', en: 'the Good (Alonso Quijano\'s nickname)', ex: ['Soy Alonso Quijano, el Bueno.', 'I am Alonso Quijano, the Good.'] },
+  fin: { es: 'el fin', en: 'the end', ex: ['Y este es el fin de la historia.', 'And this is the end of the story.'] },
+});

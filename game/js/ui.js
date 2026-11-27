@@ -262,7 +262,7 @@ function drawHUD() {
   drawSprite(ctx, half(ITEMS.maravedi), 220, 8, 1); txt('×' + String(Game.coins).padStart(3, '0'), 238, 12, COL.paper, 8);
   drawSprite(ctx, half(ITEMS.cuaderno), 220, 25, 1);
   const CORE = AREA_CORE(curArea()), core = CORE.filter(k => Game.words[k]).length;
-  txt(core + '/' + CORE.length + '  +' + (Game.wordOrder.length - core), 238, 28, COL.paper, 8);
+  txt(CORE.length ? core + '/' + CORE.length + '  +' + (Game.wordOrder.length - core) : Game.wordOrder.length + ' palabras', 238, 28, COL.paper, 8);
   const S = Game.scr;
   if (S) { txt('Área ' + curArea(), 340, 8, COL.muted, 8); txt(S.name, 340, 20, COL.gold, 8); }
   if (Game.flags.sancho) txt(Game.view === 'S' ? 'Vista: Sancho [R]' : 'Vista: Quijote [R]', 340, 32, Game.view === 'S' ? '#b8c8d8' : COL.gold, 8);

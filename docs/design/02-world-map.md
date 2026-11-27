@@ -257,6 +257,14 @@ Sancho's donkey.
   triste, enojado, contento, asustado, cansado, correr, saltar, lanzar, liberar, robar.
 - **Grammar:** *estar* + emotion; reading the preterite (*robé, canté, fui*).
 
+**As built (game/js/area5.js):** 5 screens, with 6 prisoners instead of 12.
+- Each prisoner tells his crime in the preterite and shows an emotion icon above his head; you name it with *Está + emotion*.
+- At the ravine, two argument rounds (*libertad*, *justicia*) lead into disarming two guards.
+- The stone ambush has 12 attacks using the new commands *¡Cúbrete!* (hold X), *¡Agáchate!* (Shift), *¡Salta!* (a new jump on Space) and *¡Corre!* (leave the circle).
+- In the Sierra Morena, *la cadena* swings you across two chasms and pulls a lever.
+- Ginés hides in disguise for 3 rounds; you find him from Sancho's descriptions (emotion, hat, height).
+- El Rucio comes back ("¡Rucio mío!"), and the *mojón* is in Ginés's hideout.
+
 ---
 
 ## Area 6 — La Dulcinea Encantada *(El Toboso, before dawn → dawn)*
@@ -284,6 +292,13 @@ enchanted by evil wizards. **The player controls Sancho.**
 - **Grammar:** *ser* + description; *tener* (*tiene los ojos verdes*); possessives (*su*).
 - **Exit beat:** Quijote, heartbroken, swears to free Dulcinea from the enchantment — the
   quest that sends them toward Barcelona.
+
+**As built (game/js/area6.js):** 4 screens.
+- Quijote describes Dulcinea while a thought bubble shows her as he imagines her. Control then switches to Sancho, who has no weapons.
+- In the night streets, three neighbours at their windows give family clues, and you deduce Lorenzo's house.
+- "Con la iglesia hemos dado": the church, then dawn.
+- The description duel is three *ser / tener* tile rounds, with hints for *rubio/rubia* agreement. Each line Sancho invents is answered by Quijote describing the real farm girl.
+- Then the ribbon, the vow, and the *mojón*.
 
 ---
 
@@ -315,6 +330,17 @@ a neighbour from the village, trying to bring him home.
   el puerto, prometer, volver, *ir a* + verb, *tener que* + verb.
 - **Grammar:** near future *ir a*; obligation *tener que*.
 
+**As built (game/js/area7.js):** 4 screens.
+- At the market gate you buy oranges (*¿Cuánto cuesta?*, 3 × 2) and choose cloth colours. Everyone recognises Quijote from the book.
+- The port has galleys and the print shop printing *Don Quijote*, with the *mojón* there.
+- On the beach, the Knight of the White Moon gives his challenge with *tener que*.
+- The duel has three phases, with a health bar:
+  1. Two-part commands: *¡Defiende y luego ataca!* and *¡Esquiva a la izquierda / derecha!*.
+  2. *¡Carga al azul / rojo / amarillo!* at the moon shield.
+  3. Sancho falls silent.
+- The fall is scripted, and the accuracy score is shown on the final card.
+- Then the famous "Dulcinea es la más hermosa…" line, and the promise built in three *ir a / tener que* tile rounds. Sansón is revealed.
+
 ---
 
 ## Area 8 — El Regreso a Casa *(road home & village, autumn dusk)*
@@ -339,6 +365,13 @@ sanity, and says goodbye as Alonso Quijano *el Bueno*.
   "*¡No se muera, señor! ¡Vamos a ser pastores!*" Gentle fade; Cide Hamete closes the journal
   and shows the player's collected words and stars.
 - **No combat.**
+
+**As built (game/js/area8.js):** 3 screens.
+- On the autumn road, four memory stones ask Quijote what things really were (*venta, molinos, bacía, ovejas*); he now answers the truth, and the two views become one.
+- In the village, six people each get back the right item, named in Spanish. Every return asks a review question from an earlier area.
+- The Ama then takes the armour away, so Alonso is back in his nightshirt.
+- In the bedroom: "Ya no soy Don Quijote… Soy Alonso Quijano, el Bueno", Sancho's "¡Vamos a ser pastores!", and a fade.
+- Cide Hamete closes the notebook with a final card: words per area, stars, commands obeyed, the duel score, and credits to Cervantes.
 
 ---
 
