@@ -518,7 +518,7 @@ async function talkCocinera() {
     F.needRomero = 1;
   }
   const miss = [!Game.inv.romero && 'el romero', !Game.inv.botella && 'la botella'].filter(Boolean);
-  if (miss.length) return say('cocinera', 'Necesito ' + miss.map(m => '{' + m + '}').join(' y ') + '.', 'I need ' + miss.map(m => m === 'el romero' ? 'the rosemary' : 'the bottle').join(' and ') + '.');
+  if (miss.length) return say('cocinera', 'Usted necesita ' + miss.map(m => '{' + m + '}').join(' y ') + '.', 'You need ' + miss.map(m => m === 'el romero' ? 'the rosemary' : 'the bottle').join(' and ') + '.');
   await say('cocinera', 'Muy bien. Mezclo el aceite, la sal y el romero... ¡Listo!', 'Very good. I mix the oil, the salt and the rosemary... Ready!');
   delete Game.inv.romero; delete Game.inv.botella; Game.inv.balsamo = 3; F.gotBalsamo = 1;
   await found('balsamo', 'balsamo');
@@ -576,8 +576,8 @@ async function vigil() {
     if (Game.altar.pieces <= 0) {
       Game.cmd = null;
       await say('libro', '¡Ay, no! ¡Los caballeros rivales tienen tu armadura!', 'Oh no! The rival knights have your armour!');
-      await say('narr', 'Don Quijote corre tras ellos y recupera su armadura. La noche empieza otra vez.', 'Don Quijote runs after them and gets his armour back. The night starts again.');
-      Game.altar.pieces = 3; Game.hearts = Game.maxHearts; i = -1; await wait(0.6); continue;
+      await say('narr', 'Don Quijote corre tras ellos y recupera su armadura. ¡Otra vez!', 'Don Quijote runs after them and gets his armour back. Again!');
+      Game.altar.pieces = 3; Game.hearts = Game.maxHearts; i--; await wait(0.6); continue;   // repeat only this wave, not the whole night
     }
     await wait(1.0);
     if (i === 0) await say('libro', '¡Bien! Pero vienen más...', 'Good! But more are coming...');

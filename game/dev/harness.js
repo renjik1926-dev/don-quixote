@@ -22,4 +22,46 @@ window.startArea = async (n) => {
   await goTo(n + 'A', 24, 196, 'right'); await __step(1); await advAll(); Game.toasts = [];
   return Game.scrId;
 };
+// fill a word-tile puzzle with the given tile indexes
+window.tiles = async (idxs) => { const m = Game.modals[Game.modals.length - 1]; for (const i of idxs) { m.sel = i; await __press('ok', 0.1); } await __step(0.6); };
+// stand at (x, y) facing dir and press SPACE, then answer any menus with idxs
+window.talk = async (x, y, dir, idxs = []) => { await goto(x, y, dir); await use(); await answer(idxs); };
+// battle bot: obeys the shouted command (ataca/defiende/esquiva/espera) for up to `sec` seconds or until done()
+window.fight = async (sec = 60, done = () => false, home = null) => {
+  const P = Game.player, log = { cmds: {}, hurt: 0 }; let hp = Game.hearts;
+  const face = e => { const dx = e.x - P.x, dy = e.y - P.y; return Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'); };
+  for (let t = 0; t < sec && !done(); t += 0.05) {
+    if (Game.modals.length) { await __press('ok', 0.05); await __press('ok', 0.3); continue; }
+    if (Game.hearts < hp) log.hurt += hp - Game.hearts; hp = Game.hearts;
+    if (Game.hearts <= 2 && Game.inv.balsamo) { await __press('heal', 0.1); continue; }
+    const foes = Game.ents.filter(e => e.enemy && !e.dead && !e.passive), cmd = Game.cmd && !Game.cmd.done ? Game.cmd.id : null;
+    if (cmd) log.cmds[cmd] = (log.cmds[cmd] || 0) + 0;
+    const near = foes.slice().sort((a, b) => Math.hypot(a.x - P.x, a.y - P.y) - Math.hypot(b.x - P.x, b.y - P.y));
+    const want = id => near.find(e => e.want && e.want() === id);
+    let keys = {};
+    if (cmd === 'ataca' || (!cmd && want('ataca'))) {
+      const e = want('ataca') || near[0];
+      if (e) { const d = Math.hypot(e.x - P.x, e.y - P.y); P.dir = face(e); if (d < 38) { await __press('attack', 0.05); continue; } keys[P.dir] = true; }
+    } else if (cmd === 'defiende') { const e = want('defiende') || near[0]; if (e) P.dir = face(e); keys = { shield: true }; }
+    else if (cmd === 'esquiva') { const e = want('esquiva') || near[0]; const away = e ? { left: 'right', right: 'left', up: 'down', down: 'up' }[face(e)] : 'down'; window.__pressHold = 1; await __step(0.02, { [away]: true }); await __press('dodge', 0.05); continue; }
+    else if (cmd === 'espera') { }
+    else if (home && Math.hypot(home[0] - P.x, home[1] - P.y) > 30) { const dx = home[0] - P.x, dy = home[1] - P.y; keys[Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up')] = true; }
+    if (cmd) log.cmds[cmd] = 1 + (log.cmds[cmd] || 0);
+    await __step(0.05, keys);
+  }
+  log.obey = { ...Game.obey }; return log;
+};
+// contact sheet: draw each screen (player at its respawn point) into one overlay image, for eyeballing
+window.sheet = async (ids, cols = 3, sc = 0.5) => {
+  const src = ctx.canvas, W = src.width * sc, H = src.height * sc, c = document.createElement('canvas');
+  c.width = cols * W; c.height = Math.ceil(ids.length / cols) * H; const x = c.getContext('2d'); x.imageSmoothingEnabled = true;
+  for (let i = 0; i < ids.length; i++) {
+    const S = SCREENS[ids[i]], r = S.respawn || [256, 200, 'down'];
+    loadScreen(ids[i], ...r); Game.modals.length = 0; await __step(0.3); Game.modals.length = 0; Game.toasts = []; await __step(0.05);
+    x.drawImage(src, (i % cols) * W, Math.floor(i / cols) * H, W, H);
+    x.fillStyle = '#000'; x.fillRect((i % cols) * W, Math.floor(i / cols) * H, 34, 14); x.fillStyle = '#ff0'; x.font = '12px monospace'; x.fillText(ids[i], (i % cols) * W + 3, Math.floor(i / cols) * H + 11);
+  }
+  unsheet(); c.id = 'sheet'; c.style.cssText = 'position:fixed;left:0;top:0;z-index:9999;background:#000;max-width:100vw;max-height:100vh'; document.body.appendChild(c);
+};
+window.unsheet = () => { const o = document.getElementById('sheet'); if (o) o.remove(); };
 'harness ready';

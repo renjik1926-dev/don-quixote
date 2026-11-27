@@ -243,9 +243,11 @@ function drawToasts(dt) {
     const v = VOCAB[t.id], a = Math.min(1, t.t * 4, (3.2 - t.t) * 2);
     ctx.globalAlpha = Math.max(0, a);
     const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
-    ctx.fillStyle = 'rgba(20,14,10,.9)'; ctx.fillRect(302, y, 204, 30); ctx.fillStyle = COL.gold; ctx.fillRect(302, y, 3, 30);
-    drawSprite(ctx, half(iconFor(t.id)), 310, y + 7, 1);
-    txt(cut('+ ' + v.es, 21), 330, y + 6, COL.gold, 8); txt(cut(v.en, 21), 330, y + 18, COL.en, 8);
+    // grow leftwards to fit the longer line (up to ~38 characters), so words aren't cut off
+    const n = Math.min(38, Math.max(21, v.es.length + 2, v.en.length)), w = 36 + n * 7.6, x = 506 - w;
+    ctx.fillStyle = 'rgba(20,14,10,.9)'; ctx.fillRect(x, y, w, 30); ctx.fillStyle = COL.gold; ctx.fillRect(x, y, 3, 30);
+    drawSprite(ctx, half(iconFor(t.id)), x + 8, y + 7, 1);
+    txt(cut('+ ' + v.es, n), x + 28, y + 6, COL.gold, 8); txt(cut(v.en, n), x + 28, y + 18, COL.en, 8);
     ctx.globalAlpha = 1; y += 34;
   }
   Game.toasts = Game.toasts.filter(t => t.t < 3.2);
@@ -276,7 +278,7 @@ function drawHUD() {
 // interaction hint above the player
 function drawPrompt(ent, ox, oy) {
   if (!ent) return;
-  const label = ent.npc ? 'Hablar' : 'Examinar', P = Game.player;
+  const label = ent.npc || ent.kind === 'libroP' ? 'Hablar' : 'Examinar', P = Game.player;
   const w = 76, x = clamp(P.x - w / 2, 4, VW - w - 4), y = HUD_H + P.y - P.h - 20 + oy;
   ctx.fillStyle = 'rgba(20,14,10,.85)'; ctx.fillRect(x, y, w, 14); txt('» ' + label, x + 4, y + 3, COL.paper, 8);
 }
