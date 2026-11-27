@@ -106,6 +106,8 @@ Please mark anything that sounds wrong or too hard for beginners.
 | cide | Salam, caballero. Yo soy Cide Hamete Benengeli. | Greetings, knight. I am Cide Hamete Benengeli. |
 | cide | Yo escribo tu historia... y tu **cuaderno**. | I write your story... and your notebook. |
 | cide | Aquí, en **el mojón**, guardo tu historia. Cuando ves un mojón, ¡habla conmigo! | Here, at the milestone, I save your story. When you see a milestone, talk to me! |
+| cide | ¡Hola otra vez, caballero! | Hello again, knight! |
+| cide | Tu botella está vacía. Toma: más **bálsamo**. | Your bottle is empty. Here: more balsam. |
 | cide | Mira tu cuaderno: ¡ya sabes … palabras! ¿Quieres repasar? | Look at your notebook: you already know … words! Do you want to review? |
 | cide | Tu historia está guardada. ¡Buen viaje, caballero! | Your story is saved. Have a good trip, knight! |
 | cide | Todavía sabes pocas palabras. ¡Explora más! | You still know few words. Explore more! |
@@ -120,6 +122,7 @@ Please mark anything that sounds wrong or too hard for beginners.
 
 | Kind | Español | English |
 |------|---------|---------|
+| tile/option | Vestirse de caballero | Dress as a knight |
 | tile/option | Empujar el libro | Push the book |
 | tile/option | Dejarlo | Leave it |
 | tile/option | Open El Cuaderno [C] → Mochila (bag) to eat the bread. | El pan gives you back one heart ♥. |
@@ -139,9 +142,8 @@ Please mark anything that sounds wrong or too hard for beginners.
 | tile/option | de la Mancha | of La Mancha |
 | tile/option | Un caballero usa «Don»... y el nombre de su tierra. | A knight uses "Don"... and the name of his land. |
 | tile/option | No, gracias. | No, thanks. |
-| tile/option | Seguir explorando (keep exploring) | Volver al título (back to title) |
 
-## El Cuaderno: journal entries
+## El Cuaderno: Area 1 journal entries
 
 **Bold** = one of the 14 core words for Area 1.
 
@@ -177,18 +179,15 @@ Please mark anything that sounds wrong or too hard for beginners.
 | el sótano | the cellar | ¡Hay ratones en el sótano! | There are mice in the cellar! |
 | el ratón | the mouse | ¡No es un ratón, es un monstruo! | It's not a mouse, it's a monster! |
 | la cocina | the kitchen | El ama está en la cocina. | The housekeeper is in the kitchen. |
-| el pan | the bread | Toma el pan. | Take the bread. |
 | la olla | the pot | La olla huele bien. | The pot smells good. |
 | la escoba | the broom | Es la escoba del ama. | It's the housekeeper's broom. |
 | la tinaja | the (large clay) jar | En la tinaja hay agua. | There is water in the jar. |
-| el agua | the water | Rocinante bebe agua. | Rocinante drinks water. |
 | el cartón | the cardboard | El yelmo + el cartón = el yelmo de cartón. | The helmet + the cardboard = the cardboard helmet. |
 | el heno | the hay | ¡Hay algo en el heno! | There's something in the hay! |
 | la gallina | the hen | La gallina dice «coc, coc». | The hen says "cluck, cluck". |
 | el rocín | the nag (old work horse) | Antes era un rocín. | Before, he was a nag. |
 | antes | before | Antes era un rocín. ¡Ahora es Rocinante! | Before he was a nag. Now he is Rocinante! |
 | el nombre | the name | Un caballero necesita un nombre. | A knight needs a name. |
-| el pozo | the well | El cura y el barbero hablan en el pozo. | The priest and the barber talk at the well. |
 | la casa | the house | Es la casa de Alonso. | It's Alonso's house. |
 | la calle | the street | La calle está tranquila. | The street is quiet. |
 | el mojón | the milestone (save point) | En el mojón, Cide Hamete guarda tu historia. | At the milestone, Cide Hamete saves your story. |

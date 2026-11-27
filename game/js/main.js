@@ -94,7 +94,7 @@ function update(dt) {
   if (!Game.busy) updateCommands(dt);
   for (const w of Game.waiters.slice()) {
     if (w.token !== Game.battle) { Game.waiters.splice(Game.waiters.indexOf(w), 1); w.res(false); }
-    else if (!Game.ents.some(e => e.enemy && !e.dead)) { Game.waiters.splice(Game.waiters.indexOf(w), 1); w.res(true); }
+    else if (!Game.ents.some(e => e.enemy && !e.dead && !e.passive)) { Game.waiters.splice(Game.waiters.indexOf(w), 1); w.res(true); }
   }
 }
 function render(dt) {

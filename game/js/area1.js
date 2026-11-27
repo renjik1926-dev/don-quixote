@@ -8,10 +8,11 @@ const INV = new Proxy({}, { get: (_, k) => Game.inv[k], set: (_, k, v) => { Game
 const who = () => (F.named ? 'quijote' : 'alonso');
 
 // ---------------- items, quest, combos ----------------
-const ITEM_ORDER = ['lanza', 'escudo', 'espada', 'yelmo', 'carton', 'yelmoCarton', 'coraza', 'botas', 'guantes', 'llave', 'pan'];
+const ITEM_ORDER = ['lanza', 'escudo', 'espada', 'yelmo', 'carton', 'yelmoCarton', 'coraza', 'botas', 'guantes', 'llave', 'pan', 'balsamo', 'botella', 'romero'];
 const ITEM_WORD = { yelmoCarton: 'yelmo' };
-const ITEM_NAME = k => k === 'yelmoCarton' ? 'el yelmo de cartón' : k === 'llave' ? 'la llave del desván' : (VOCAB[k] ? VOCAB[k].es : k);
-const QUEST = [
+const ITEM_NAME = k => k === 'yelmoCarton' ? 'el yelmo de cartón' : k === 'llave' ? 'la llave del desván' : k === 'balsamo' ? 'el bálsamo (' + Game.inv.balsamo + ')' : (VOCAB[k] ? VOCAB[k].es : k);
+const QUESTS = {}, QUEST_TITLE = { 1: ['Vestirse de caballero', 'Dress as a knight'] };
+const QUEST = QUESTS[1] = [
   { es: 'el yelmo (de cartón)', en: 'the (cardboard) helmet', done: () => !!INV.yelmoCarton },
   { es: 'la coraza', en: 'the breastplate', done: () => !!INV.coraza },
   { es: 'las botas', en: 'the boots', done: () => !!INV.botas },
@@ -447,21 +448,25 @@ async function talkCide() {
     await say('cide', 'Aquí, en {el mojón|mojon}, guardo tu historia. Cuando ves un mojón, ¡habla conmigo!', 'Here, at the milestone, I save your story. When you see a milestone, talk to me!');
     saveGame(); Game.ents.push(floatText(Game.player.x, Game.player.y - 70, 'Partida guardada', '#ffe08a'));
     await note('El mojón (save point)', ['Milestones are save points. Talk to Cide Hamete there.', 'The game also saves when you change screens.', '', 'Open El Cuaderno [C] to review your words.', 'Stars ★ grow when you use a word in a fight or puzzle.']);
+  } else await say('cide', '¡Hola otra vez, caballero!', 'Hello again, knight!');
+  if (Game.inv.balsamo !== undefined || Game.inv.botella) {
+    if ((Game.inv.balsamo || 0) < 3) { Game.inv.balsamo = 3; delete Game.inv.botella; Audio2.sfx('drink'); await say('cide', 'Tu botella está vacía. Toma: más {bálsamo|balsamo}.', 'Your bottle is empty. Here: more balsam.'); }
   }
+  Game.hearts = Game.maxHearts;
   const n = Game.wordOrder.length;
   await say('cide', `Mira tu cuaderno: ¡ya sabes ${n} palabras! ¿Quieres repasar?`, `Look at your notebook: you already know ${n} words! Do you want to review?`);
   const k = await choose(null, [['Sí, ¡vamos a repasar!', "Yes, let's review!"], ['No, gracias.', 'No, thanks.']]);
-  if (k === 0) await review();
+  if (k === 0) await review(AREA_CORE(curArea()));
   saveGame();
   await say('cide', 'Tu historia está guardada. ¡Buen viaje, caballero!', 'Your story is saved. Have a good trip, knight!');
 }
-async function review() {
-  const pool = AREA1_CORE.filter(id => Game.words[id]).sort(() => Math.random() - 0.5).slice(0, 4);
-  if (pool.length < 2) return say('cide', 'Todavía sabes pocas palabras. ¡Explora más!', 'You still know few words. Explore more!');
+async function review(CORE) {
+  const pool = CORE.filter(id => Game.words[id]).sort(() => Math.random() - 0.5).slice(0, 5);
+  if (pool.length < 3) return say('cide', 'Todavía sabes pocas palabras. ¡Explora más!', 'You still know few words. Explore more!');
   let right = 0;
   for (const id of pool) {
     const v = VOCAB[id];
-    const wrong = AREA1_CORE.filter(x => x !== id).sort(() => Math.random() - 0.5).slice(0, 2).map(x => VOCAB[x]);
+    const wrong = CORE.filter(x => x !== id).sort(() => Math.random() - 0.5).slice(0, 2).map(x => VOCAB[x]);
     const opts = [v, ...wrong].sort(() => Math.random() - 0.5);
     const k = await choose([`¿Cómo se dice «${v.en}»?`, `How do you say "${v.en}"?`], opts.map(o => [o.es, '']));
     if (opts[k] === v) { right++; starUp(id); Audio2.sfx('pickup'); await say('cide', `¡Muy bien! «${v.es}».`, `Very good! "${v.es}".`); }
@@ -469,36 +474,42 @@ async function review() {
   }
   await say('cide', `${right} de ${pool.length}. ${right === pool.length ? '¡Perfecto!' : '¡Practica más!'}`, `${right} out of ${pool.length}. ${right === pool.length ? 'Perfect!' : 'Keep practising!'}`);
 }
-async function endArea1() {
-  if (!F.metCide) { Game.player.x -= 20; return talkCide(); }
-  Game.player.x -= 24;
-  saveGame(); F.area1Done = 1;
+// end-of-area summary card; returns 0 = continue, 1 = back to title
+function areaEndCard(n, title, next) {
+  const CORE = AREA_CORE(n);
   Audio2.play('triumph');
-  const k = await pushModal({
+  return pushModal({
     sel: 0,
     update() { if (hit('up') || hit('down')) this.sel ^= 1; if (this.t > 1 && (hit('ok') || hit('attack'))) this.resolve(this.sel); },
     draw() {
       ctx.fillStyle = '#1a1410'; ctx.fillRect(0, 0, VW, VH);
-      txt('Fin del Área 1', 256, 28, COL.gold, 16, 'center'); txt('La Biblioteca', 256, 52, COL.paper, 8, 'center');
+      txt('Fin del Área ' + n, 256, 28, COL.gold, 16, 'center'); txt(title, 256, 52, COL.paper, 8, 'center');
       drawSprite(ctx, playerFrame(Game.inv, 'down', 0), 40, 90, 2);
-      const core = AREA1_CORE.filter(id => Game.words[id]);
-      txt(`Palabras clave: ${core.length} / ${AREA1_CORE.length}`, 130, 82, COL.paper, 8);
-      AREA1_CORE.forEach((id, i) => txt((Game.words[id] ? '✓ ' : '· ') + VOCAB[id].es, 130 + (i % 2) * 180, 100 + Math.floor(i / 2) * 14, Game.words[id] ? COL.green : COL.muted, 8));
+      const core = CORE.filter(id => Game.words[id]);
+      txt(`Palabras clave: ${core.length} / ${CORE.length}`, 130, 82, COL.paper, 8);
+      CORE.forEach((id, i) => txt((Game.words[id] ? '✓ ' : '· ') + VOCAB[id].es, 130 + (i % 2) * 180, 100 + Math.floor(i / 2) * 14, Game.words[id] ? COL.green : COL.muted, 8));
       const stars = Object.values(Game.words).reduce((a, w) => a + w.stars, 0);
-      txt(`Palabras extra: ${Game.wordOrder.length - core.length}     Estrellas: ${stars} ★`, 130, 208, COL.paper, 8);
-      txt(`Órdenes: ¡Ataca! ×${Game.obey.ataca || 0}   ¡Defiende! ×${Game.obey.defiende || 0}`, 130, 224, COL.paper, 8);
-      txt('Próximamente: Área 2 — La Venta', 256, 270, COL.gold, 8, 'center');
-      txt('Coming soon: Area 2 — The Inn', 256, 284, COL.en, 8, 'center');
-      ['Seguir explorando (keep exploring)', 'Volver al título (back to title)'].forEach((s, i) => txt((i === this.sel ? '▶ ' : '  ') + s, 120, 330 + i * 18, i === this.sel ? COL.paper : COL.muted, 8));
+      txt(`Palabras en total: ${Game.wordOrder.length}     Estrellas: ${stars} ★`, 130, 208, COL.paper, 8);
+      const ob = ['ataca', 'defiende', 'esquiva', 'espera'].filter(c => Game.obey[c]).map(c => VOCAB[c].es + ' ×' + Game.obey[c]);
+      txt('Órdenes: ' + ob.slice(0, 2).join('  '), 130, 224, COL.paper, 8); if (ob.length > 2) txt('         ' + ob.slice(2).join('  '), 130, 238, COL.paper, 8);
+      txt(next[0], 256, 270, COL.gold, 8, 'center');
+      txt(next[1], 256, 284, COL.en, 8, 'center');
+      [next[2] || 'Continuar (continue)', 'Volver al título (back to title)'].forEach((s, i) => txt((i === this.sel ? '▶ ' : '  ') + s, 120, 330 + i * 18, i === this.sel ? COL.paper : COL.muted, 8));
     },
   });
-  Audio2.play('village');
-  if (k === 1) toTitle();
+}
+async function endArea1() {
+  if (!F.metCide) { Game.player.x -= 20; return talkCide(); }
+  Game.player.x -= 24;
+  F.area1Done = 1; saveGame();
+  const k = await areaEndCard(1, 'La Biblioteca', ['Siguiente: Área 2 — La Venta', 'Next: Area 2 — The Inn', 'Continuar al Área 2 (continue)']);
+  if (k === 1) return toTitle();
+  await goTo('2A', 24, 196, 'right');
 }
 SCREENS['1F'] = {
   name: 'El camino', ext: true, theme: 'g', music: 'village', word: 'camino',
   map: ['gggggggggggggggg', 'gggggggggggggggg', 'gg,gggggg,gggggg', 'gggggggggggg,ggg', 'g,gggg,ggggggggg', '================', '================', 'ggggg,ggggggg,gg', 'gggggggggggggggg', 'gg,ggggggg,ggggg', 'gggggggggggggggg', 'gggggggggggggggg'],
-  exits: { west: '1D' },
+  exits: { west: '1D', east: () => F.area1Done ? '2A' : null },
   overlay: dawnTint(0.12),
   onEnter: async () => { if (!F.metCide) { await wait(0.4); await say('cide', '¡Caballero! ¡Ven aquí, al {mojón|mojon}!', 'Knight! Come here, to the milestone!'); } },
   make: () => [
@@ -507,6 +518,6 @@ SCREENS['1F'] = {
     prop(sprite('olive'), 10, 0, { box: [24, 50, 18, 10] }), prop(sprite('olive'), 110, 250, { box: [24, 50, 18, 10] }), prop(sprite('olive'), 380, 0, { box: [24, 50, 18, 10] }), prop(sprite('olive'), 400, 260, { box: [24, 50, 18, 10] }),
     prop(sprite('bush'), 180, 40, { box: 'auto' }), prop(sprite('bush'), 300, 300, { box: 'auto' }), prop(sprite('rock'), 40, 300, { box: 'auto' }),
     prop(sprite('sign'), 444, 112, { box: [12, 22, 8, 8], look: look('El letrero dice: «La Venta →».', 'The sign says: "The Inn →".') }),
-    zone(500, 150, 12, 80, endArea1),
+    zone(500, 150, 12, 80, endArea1, { hidden: () => F.area1Done }),
   ],
 };

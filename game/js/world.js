@@ -86,12 +86,20 @@ function updatePlayer(dt) {
   }
   const spd = (P.shield ? 50 : 100) * (mx && my ? 0.71 : 1);
   moveBody(P, mx * spd * dt, my * spd * dt, pBox);
+  // dodge roll (¡Esquiva!) and the balsam (heal)
+  P.dodge = Math.max(0, (P.dodge || 0) - dt); P.dcd = Math.max(0, (P.dcd || 0) - dt);
+  if (hit('dodge') && P.dcd <= 0 && P.atk <= 0) {
+    const v = (mx || my) ? [mx, my] : DIRV[P.dir], n = Math.hypot(v[0], v[1]) || 1;
+    P.dodge = 0.26; P.dcd = 0.65; P.dv = [v[0] / n, v[1] / n]; P.inv = Math.max(P.inv, 0.32); P.lastDodge = Game.time; Audio2.sfx('dodge');
+  }
+  if (P.dodge > 0) moveBody(P, P.dv[0] * 340 * dt, P.dv[1] * 340 * dt, pBox);
+  if (hit('heal')) drinkBalsamo();
   if (P.moving) { P.anim += dt * (P.shield ? 5 : 8); P.step = [-1, 0, 1, 0][Math.floor(P.anim) % 4]; } else { P.step = 0; P.anim = 0; }
   // attack hitbox (active in the middle of the thrust)
   if (P.atk > 0 && P.atk < 0.24 && !P.atkDone) {
     const [dx, dy] = DIRV[P.dir];
     const hb = dx ? { x: dx > 0 ? P.x + 6 : P.x - 42, y: P.y - 26, w: 36, h: 16 } : { x: P.x - 8, y: dy > 0 ? P.y - 8 : P.y - 66, w: 16, h: 40 };
-    for (const e of Game.ents) if (e.enemy && !e.dead && rectsOverlap(hb, e.hurt())) { P.atkDone = true; e.onHit(P); break; }
+    for (const e of Game.ents) if (e.enemy && !e.dead && rectsOverlap(hb, e.hurt())) { P.atkDone = true; enemyHit(e, P); break; }
   }
   // edge exits
   const S = Game.scr, ex = S.exits || {};
@@ -114,7 +122,7 @@ function findInteract() {
     if (!(e.look || e.talk) || (e.hidden && e.hidden())) continue;
     const b = e.box && { x: e.box.x - 6, y: e.box.y - 10, w: e.box.w + 12, h: e.box.h + 16 };
     const r = e.hit || (e.npc ? { x: e.x - 12, y: e.y - 40, w: 24, h: 42 } : b || { x: e.x, y: e.y, w: e.w, h: e.h });
-    const ddx = Math.max(r.x - px, 0, px - (r.x + r.w)), ddy = Math.max(r.y - py, 0, py - (r.y + r.h)), d = Math.hypot(ddx, ddy);
+    const ddx = Math.max(r.x - px, 0, px - (r.x + r.w)), ddy = Math.max(r.y - py, 0, py - (r.y + r.h)), d = Math.hypot(ddx, ddy) + (e.hit ? 0 : 1);
     if (d < 10 && d < bd) { bd = d; best = e; }
   }
   return best;
@@ -144,6 +152,7 @@ function rat(x, y) {
   return {
     enemy: true, kind: 'enemy', x, y, hp: 2, st: 'wander', t: 1 + Math.random(), vx: 0, vy: 0, flash: 0, dir: 1,
     hurt() { return { x: this.x - 18, y: this.y - 24, w: 36, h: 24 }; },
+    want() { return this.st === 'tele' ? 'defiende' : this.st === 'dazed' ? 'ataca' : null; },
     update(dt) {
       const P = Game.player; this.t -= dt; this.flash = Math.max(0, this.flash - dt);
       const toP = Math.atan2(P.y - this.y, P.x - this.x);
@@ -184,6 +193,7 @@ function bookEnemy(x, y) {
   return {
     enemy: true, kind: 'enemy', x, y, alt: 28, hp: 2, st: 'hover', t: 1.2 + Math.random(), vx: 0, vy: 0, flash: 0,
     hurt() { return { x: this.x - 16, y: this.y - 14 - this.alt, w: 32, h: 20 + (this.alt < 6 ? 6 : 0) }; },
+    want() { return this.st === 'tele' ? 'defiende' : this.st === 'dazed' ? 'ataca' : null; },
     update(dt) {
       const P = Game.player; this.t -= dt; this.flash = Math.max(0, this.flash - dt);
       if (this.st === 'hover') {
@@ -230,6 +240,7 @@ function contact(e, dmg) {
 }
 function enemyHit(e, P) {
   const a = Math.atan2(e.y - P.y, e.x - P.x);
+  if (e.onStrike) return e.onStrike(P, a);
   if (e.st !== 'dazed') {
     Audio2.sfx('clank'); e.vx = Math.cos(a) * 120; e.vy = Math.sin(a) * 120; if (e.st === 'wander' || e.st === 'hover') e.t = Math.max(e.t, 0.3);
     if (!Game.flags.tipWait) { Game.flags.tipWait = 1; runScript(() => say('libro', '¡Ahora no! ¡Espera la orden: «{¡Ataca!|ataca}»!', 'Not now! Wait for the order: "Attack!"')); }
@@ -245,6 +256,17 @@ function enemyHit(e, P) {
     if (r < 0.35) Game.ents.push(pickup('corazon', e.x, e.y));
     else if (r < 0.7) Game.ents.push(pickup('maravedi', e.x, e.y));
   }
+}
+function obeyDirect(id) {
+  Game.obey[id] = (Game.obey[id] || 0) + 1; if (Game.obey[id] % 3 === 0) starUp(id);
+  Game.ents.push(floatText(Game.player.x, Game.player.y - 64, '¡Bien!', '#ffe08a'));
+}
+function drinkBalsamo() {
+  if (!Game.inv.balsamo) return;
+  if (Game.hearts >= Game.maxHearts) { Game.ents.push(floatText(Game.player.x, Game.player.y - 64, 'Vida llena', '#b8c8d8')); return; }
+  Game.inv.balsamo--; if (Game.inv.balsamo <= 0) { delete Game.inv.balsamo; Game.inv.botella = 1; }
+  Game.hearts = Math.min(Game.maxHearts, Game.hearts + 4); Audio2.sfx('drink'); starUp('balsamo');
+  Game.ents.push(floatText(Game.player.x, Game.player.y - 64, '¡Bálsamo! +2 ♥', '#ff8a8a'));
 }
 function obey(id) {
   if (Game.cmd && Game.cmd.id === id && !Game.cmd.done) {
@@ -268,22 +290,23 @@ function pickup(id, x, y) {
 function shadow(x, y, r) { ctx.fillStyle = 'rgba(30,15,10,.25)'; ctx.beginPath(); ctx.ellipse(x, y + HUD_H - 1, r, r * 0.32, 0, 0, 7); ctx.fill(); }
 
 // combat director: El Libro (and later Sancho) calls commands that match what enemies do
+const CMD_PRIORITY = ['esquiva', 'defiende', 'espera', 'ataca'];
 function updateCommands(dt) {
   if (Game.cmd) { Game.cmd.t += dt; if (Game.cmd.t > 1.5) Game.cmd = null; }
-  const foes = Game.ents.filter(e => e.enemy && !e.dead);
-  if (!foes.length || !Game.flags.libro) return;
-  const tele = foes.some(e => e.st === 'tele'), dazed = foes.some(e => e.st === 'dazed');
-  const want = tele ? 'defiende' : dazed ? 'ataca' : null;
+  if (!Game.flags.libro) return;
+  const wants = new Set(Game.ents.filter(e => !e.dead && e.want).map(e => e.want()).filter(Boolean));
+  const want = CMD_PRIORITY.find(c => wants.has(c));
   if (want && (!Game.cmd || (Game.cmd.id !== want && Game.cmd.t > 0.35))) callCommand(want);
 }
+const CMD_NOTES = {
+  defiende: ['¡DEFIENDE! = DEFEND!', ['The enemy is about to attack (look for the red "!").', 'HOLD [X] to raise your shield toward it.', 'A perfect block stuns the enemy.', '', 'The command is shouted in Spanish.', 'Listen, read, react!']],
+  ataca: ['¡ATACA! = ATTACK!', ['The enemy is stunned (stars over its head).', 'PRESS [Z] to strike with your lance NOW.', 'Enemies only take damage when stunned.', '', 'Hitting at the wrong time just goes "¡Clanc!"']],
+  esquiva: ['¡ESQUIVA! = DODGE!', ['A whip attack is coming. The shield can NOT stop it!', 'PRESS [SHIFT] (or [L]) to roll out of the way.', 'Roll with the arrow keys to choose the direction.', '', 'A dodged whip leaves the enemy stunned.']],
+  espera: ['¡ESPERA! = WAIT!', ['Something harmless is coming: a mule!', "DON'T attack. Just wait and let it pass.", 'Hitting a friendly animal hurts you.', '', 'Not every order means "fight".']],
+};
 function callCommand(id) {
   Game.cmd = { id, t: 0 }; Audio2.sfx('command'); Voice.say(VOCAB[id].es, 1.35, 1.1);
-  if (!Game.words[id]) {
-    learn(id);
-    runScript(() => note(id === 'defiende' ? '¡DEFIENDE! = DEFEND!' : '¡ATACA! = ATTACK!', id === 'defiende'
-      ? ['The enemy is about to attack (look for the red "!").', 'HOLD [X] to raise your shield toward it.', 'A perfect block stuns the enemy.', '', 'El Libro will shout the command in Spanish.', 'Listen, read, react!']
-      : ['The enemy is stunned (stars over its head).', 'PRESS [Z] to strike with your lance NOW.', 'Enemies only take damage when stunned.', '', 'Hitting at the wrong time just goes "¡Clanc!"']));
-  }
+  if (!Game.words[id]) { learn(id); const N = CMD_NOTES[id]; runScript(() => note(N[0], N[1])); }
 }
 
 // ---------------- screens & transitions ----------------
@@ -352,6 +375,7 @@ function renderWorld(ox, oy) {
   for (const e of list) {
     if (e.kind === 'player') drawPlayer(ox, oy);
     else if (e.kind === 'libro') { const L = Game.libro; shadow(L.x + ox, L.y + 40 + oy, 8); drawSprite(ctx, LIBRO_FRAMES[Math.floor(L.t * 3) % 2], L.x - 18 + ox, L.y - 17 + Math.sin(L.t * 3) * 3 + oy + HUD_H, 1); }
+    else if (e.draw) e.draw(ox, oy);
     else if (e.kind === 'npc') {
       if (e.update0) e.update0();
       const s = npcFrame(e.id, e.dir, e.step || 0); shadow(e.x + ox, e.y + oy, 11);
@@ -362,11 +386,13 @@ function renderWorld(ox, oy) {
   }
   if (S.overlay) S.overlay(ox, oy);
 }
+// during the vigil the armour lies on the trough (he keeps the helmet: it is tied on with ribbons)
+function viewInv() { return Game.flags.vigilOn ? { ...Game.inv, coraza: 0, botas: 0, guantes: 0 } : Game.inv; }
 function drawPlayer(ox, oy) {
   const P = Game.player;
   if (P.inv > 0 && Math.floor(P.inv * 16) % 2) return;
   const attacking = P.atk > 0;
-  const s = playerFrame(Game.inv, P.dir, attacking ? 0 : P.step, attacking || P.shield);
+  const s = playerFrame(viewInv(), P.dir, attacking ? 0 : P.step, attacking || P.shield);
   const sx = P.x - 16 + ox, sy = P.y - s.h + 3 + oy + HUD_H;
   shadow(P.x + ox, P.y + oy, 11);
   const [dx, dy] = DIRV[P.dir];

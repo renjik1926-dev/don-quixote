@@ -123,6 +123,7 @@ function wordTiles(cfg) {
     update(dt) {
       this.wrongT = Math.max(0, this.wrongT - dt);
       const n = cfg.tiles.length + 1; // last cell = borrar
+      const slots = cfg.slots || cfg.answer.length, check = cfg.check || (p => p.every((v, i) => v === cfg.answer[i]));
       if (hit('left')) this.sel = (this.sel + n - 1) % n;
       if (hit('right')) this.sel = (this.sel + 1) % n;
       if (hit('up')) this.sel = Math.max(0, this.sel - this.cols);
@@ -133,9 +134,9 @@ function wordTiles(cfg) {
         if (this.sel === cfg.tiles.length) { this.picked.pop(); Audio2.sfx('blip'); return; }
         if (this.picked.includes(this.sel)) return;
         this.picked.push(this.sel); Audio2.sfx('select'); Voice.say(cfg.tiles[this.sel][0]);
-        if (this.picked.length === cfg.answer.length) {
-          if (this.picked.every((v, i) => v === cfg.answer[i])) { Audio2.sfx('secret'); this.resolve(true); }
-          else { Audio2.sfx('wrong'); this.wrongT = 1.6; this.picked = []; }
+        if (this.picked.length === slots) {
+          if (check(this.picked)) { Audio2.sfx('secret'); this.resolve(this.picked.slice()); }
+          else { Audio2.sfx('wrong'); this.wrongT = 2.2; this.hintNow = typeof cfg.hint === 'function' ? cfg.hint(this.picked) : cfg.hint; this.picked = []; }
         }
       }
     },
@@ -145,11 +146,11 @@ function wordTiles(cfg) {
       txt(cfg.prompt[0], 256, y0 + 16, COL.gold, 8, 'center');
       if (SETTINGS.english) txt(cfg.prompt[1], 256, y0 + 30, COL.en, 8, 'center');
       // answer slots
-      const slotW = 120, totalW = cfg.answer.length * (slotW + 8) - 8; let sx = 256 - totalW / 2;
-      for (let i = 0; i < cfg.answer.length; i++) {
+      const nS = cfg.slots || cfg.answer.length, slotW = nS > 3 ? 92 : 120, totalW = nS * (slotW + 8) - 8; let sx = 256 - totalW / 2;
+      for (let i = 0; i < nS; i++) {
         ctx.fillStyle = '#2a1d17'; ctx.fillRect(sx, y0 + 52, slotW, 26); ctx.strokeStyle = COL.gold; ctx.strokeRect(sx + 0.5, y0 + 52.5, slotW - 1, 25);
         if (this.picked[i] != null) txt(cfg.tiles[this.picked[i]][0], sx + slotW / 2, y0 + 61, COL.paper, 8, 'center');
-        if (i < cfg.answer.length - 1) txt('+', sx + slotW + 1, y0 + 61, COL.gold);
+        if (i < nS - 1) txt('+', sx + slotW + 1, y0 + 61, COL.gold);
         sx += slotW + 8;
       }
       // tiles
@@ -162,7 +163,7 @@ function wordTiles(cfg) {
       });
       const bi = cfg.tiles.length, bx = 60 + (bi % this.cols) * 136, by = y0 + 96 + Math.floor(bi / this.cols) * 40;
       ctx.fillStyle = this.sel === bi ? '#7a2a22' : '#4a2020'; ctx.fillRect(bx, by, 128, 32); txt('< borrar', bx + 64, by + 12, COL.paper, 8, 'center');
-      if (this.wrongT > 0) { txt(cfg.hint[0], 256, y0 + h - 34, COL.red, 8, 'center'); if (SETTINGS.english) txt(cfg.hint[1], 256, y0 + h - 22, COL.en, 8, 'center'); }
+      if (this.wrongT > 0) { const hn = this.hintNow || cfg.hint; txt(hn[0], 256, y0 + h - 34, COL.red, 8, 'center'); if (SETTINGS.english) txt(hn[1], 256, y0 + h - 22, COL.en, 8, 'center'); }
       else txt('[ESPACIO] elegir  [RETROCESO] borrar  [ESC] salir', 256, y0 + h - 20, COL.muted, 8, 'center');
     },
   });
@@ -257,12 +258,13 @@ function drawHUD() {
     txt(label, x + 2, 8, COL.gold, 8);
   };
   slot(126, 'Z', 'lanza', Game.inv.lanza); slot(170, 'X', 'escudo', Game.inv.escudo);
+  if (Game.inv.balsamo) txt('H:bálsamo×' + Game.inv.balsamo, 12, 33, '#ff9a9a', 8);
   drawSprite(ctx, half(ITEMS.maravedi), 220, 8, 1); txt('×' + String(Game.coins).padStart(3, '0'), 238, 12, COL.paper, 8);
   drawSprite(ctx, half(ITEMS.cuaderno), 220, 25, 1);
-  const core = AREA1_CORE.filter(k => Game.words[k]).length;
-  txt(core + '/' + AREA1_CORE.length + '  +' + (Game.wordOrder.length - core), 238, 28, COL.paper, 8);
+  const CORE = AREA_CORE(curArea()), core = CORE.filter(k => Game.words[k]).length;
+  txt(core + '/' + CORE.length + '  +' + (Game.wordOrder.length - core), 238, 28, COL.paper, 8);
   const S = Game.scr;
-  if (S) { txt('Área 1', 340, 8, COL.muted, 8); txt(S.name, 340, 20, COL.gold, 8); }
+  if (S) { txt('Área ' + curArea(), 340, 8, COL.muted, 8); txt(S.name, 340, 20, COL.gold, 8); }
   txt('[C] cuaderno', 340, 32, COL.muted, 8);
 }
 
@@ -271,20 +273,22 @@ function drawPrompt(ent, ox, oy) {
   if (!ent) return;
   const label = ent.npc ? 'Hablar' : 'Examinar', P = Game.player;
   const w = 76, x = clamp(P.x - w / 2, 4, VW - w - 4), y = HUD_H + P.y - P.h - 20 + oy;
-  ctx.fillStyle = 'rgba(20,14,10,.85)'; ctx.fillRect(x, y, w, 14); txt('␣ ' + label, x + 4, y + 3, COL.paper, 8);
+  ctx.fillStyle = 'rgba(20,14,10,.85)'; ctx.fillRect(x, y, w, 14); txt('» ' + label, x + 4, y + 3, COL.paper, 8);
 }
 
 // ---------------- command banner ----------------
+const CMD_STYLE = { ataca: ['rgba(160,40,30,.92)', '[Z]'], defiende: ['rgba(40,70,140,.92)', '[X]'], esquiva: ['rgba(40,120,70,.92)', '[SHIFT]'], espera: ['rgba(120,90,30,.92)', '(no ataques)'] };
+const curArea = () => (Game.scr && Game.scr.area) || 1;
 function drawCommand(cmd) {
   if (!cmd) return;
   const v = VOCAB[cmd.id], a = Math.min(1, cmd.t * 6);
   const sc = 1 + Math.max(0, 0.25 - cmd.t) * 2;
   ctx.save(); ctx.globalAlpha = a; ctx.translate(256, HUD_H + 30); ctx.scale(sc, sc);
-  ctx.fillStyle = cmd.id === 'ataca' ? 'rgba(160,40,30,.92)' : 'rgba(40,70,140,.92)'; ctx.fillRect(-110, -14, 220, 40);
+  ctx.fillStyle = CMD_STYLE[cmd.id][0]; ctx.fillRect(-110, -14, 220, 40);
   ctx.strokeStyle = COL.gold; ctx.lineWidth = 2; ctx.strokeRect(-108, -12, 216, 36);
   drawSprite(ctx, half(iconFor(cmd.id)), -100, -8, 1);
   txt(v.es.toUpperCase(), 10, -6, '#ffffff', 16, 'center');
-  if (SETTINGS.english) txt(v.en + (cmd.id === 'ataca' ? '  [Z]' : '  [X]'), 10, 14, '#ffe08a', 8, 'center');
+  if (SETTINGS.english) txt(v.en + '  ' + CMD_STYLE[cmd.id][1], 10, 14, '#ffe08a', 8, 'center');
   ctx.restore();
 }
 
@@ -307,6 +311,7 @@ function openJournal() {
       }
     },
     useItem(k) {
+      if (k === 'balsamo') { const h = Game.hearts; drinkBalsamo(); this.msg = Game.hearts > h ? { es: '¡Bálsamo! +2 corazones', en: 'Balsam! +2 hearts', t: 2 } : { es: 'Tienes la vida llena.', en: 'Your health is full.', t: 2 }; return; }
       if (k === 'pan') {
         if (Game.hearts >= Game.maxHearts) { this.msg = { es: 'No tienes hambre.', en: "You're not hungry.", t: 2 }; return; }
         Game.hearts = Math.min(Game.maxHearts, Game.hearts + 2); if (--Game.inv.pan <= 0) delete Game.inv.pan; Audio2.sfx('pickup'); this.msg = { es: '¡Qué rico! +1 corazón', en: 'Yummy! +1 heart', t: 2 }; return;
@@ -325,8 +330,8 @@ function openJournal() {
       tabs.forEach((t, i) => { const x = 40 + i * 150; ctx.fillStyle = i === this.tab ? '#efe4cc' : '#5a4030'; ctx.fillRect(x, 34, 140, 14); txt(t, x + 70, 37, i === this.tab ? '#2a1d17' : '#c9b89a', 8, 'center'); });
       const ink = '#2a1d17', mut = '#6b5a48', en = '#2f5d8a';
       if (this.tab === 0) {
-        const ids = Game.wordOrder, core = AREA1_CORE.filter(k => Game.words[k]).length;
-        txt(`Área 1: ${core}/${AREA1_CORE.length} palabras clave · ${ids.length - core} extra`, 34, 56, mut, 8);
+        const ids = Game.wordOrder, CORE = AREA_CORE(curArea()), core = CORE.filter(k => Game.words[k]).length;
+        txt(`Área ${curArea()}: ${core}/${CORE.length} clave · ${ids.length} en total`, 34, 56, mut, 8);
         const top = Math.max(0, Math.min(this.sel - 10, ids.length - 22));
         ids.slice(top, top + 22).forEach((id, j) => {
           const i = top + j, v = VOCAB[id], on = i === this.sel, y = 72 + j * 14;
@@ -361,11 +366,12 @@ function openJournal() {
         txt(this.pickA ? '[ESPACIO] elegir el segundo objeto' : '[ESPACIO] usar / combinar', 256, VH - 46, mut, 8, 'center');
       }
       if (this.tab === 2) {
-        txt('Misión: Vestirse de caballero', 34, 58, '#a8322d', 8);
-        txt('Quest: Dress as a knight', 34, 70, en, 8);
+        const QT = QUEST_TITLE[curArea()] || ['', ''];
+        txt('Misión: ' + QT[0], 34, 58, '#a8322d', 8);
+        txt('Quest: ' + QT[1], 34, 70, en, 8);
         ctx.fillStyle = '#e6d8b8'; ctx.fillRect(34, 86, 132, 232);
         drawSprite(ctx, playerFrame(Game.inv, 'down', 0), 52, 96, 3);
-        QUEST.forEach((q, i) => {
+        (QUESTS[curArea()] || []).forEach((q, i) => {
           const ok = q.done(), y = 92 + i * 28;
           txt(ok ? '☑' : '☐', 184, y, ok ? '#3a7a3a' : mut, 8);
           txt(q.es, 200, y, ok ? ink : mut, 8); txt(q.en, 200, y + 11, en, 8);
@@ -417,6 +423,8 @@ function showControls() {
     'ESPACIO / ENTER ..... hablar, examinar (talk, look)',
     'Z / J ............... atacar con la lanza (attack)',
     'X / K (mantener) .... defender con el escudo (shield)',
+    'SHIFT / L ........... esquivar (dodge roll)',
+    'H / V ............... beber el bálsamo (heal)',
     'C / TAB ............. el cuaderno (journal, bag, quest)',
     'T ................... inglés sí/no (English on/off)',
     'ESC / P ............. pausa (pause)',

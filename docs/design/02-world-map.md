@@ -115,6 +115,30 @@ to be knighted. He keeps a night vigil over his armour; muleteers interrupt it.
 - **Exit beat:** dubbing ceremony — the Ventero reads from his account book "like a prayer";
   Quijote is now *un caballero*.
 
+**As built (game/js/area2.js):** 7 screens, everything in Quijote's view, with reality leaking through the dialogue.
+- **2A El camino:** the swineherd's horn is taken for "trumpets", and a castle stands on the horizon. A greeting choice teaches *buenas noches*, not *buenos días*.
+- **2S El bosque ★ (optional):** Andrés and Juan Haldudo.
+  - A numbers puzzle: nine months × seven *reales* = *sesenta y tres*, as in the book.
+  - The help backfires when you come back.
+- **2B Patio del castillo:**
+  - Greeting the two ladies has a formal and an informal option (*Buenas noches, señoras* / *¡Hola, chicas!*).
+  - Asking their names teaches *¿Cómo se llama usted?*. La Molinera's father owns a mill, which foreshadows Area 3.
+  - Rosemary grows here, for the balsam.
+- **2C El comedor:**
+  - Reading the menu board teaches *hay / no hay*.
+  - The Ventero has to be asked with *usted*: the *tú* option is refused.
+  - Dinner is a word-tile order, *Quisiera + [food that is on the menu] + por favor*, with specific hints.
+  - Quijote can't take off his helmet, so he's fed through it with a reed, as in the book.
+  - Dinner gives one extra heart.
+- **2D La cocina:** the cook makes the *bálsamo de Fierabrás* from oil, salt and rosemary, once you bring a bottle. It's optional; drink it with [H] for 3 doses, refilled at each mojón.
+- **2E La capilla:** the night vigil.
+  - The armour lies on the trough-altar, so the player loses it visibly; the helmet stays on because it's tied.
+  - The 4 waves bring in the new commands *¡Esquiva!* (dodge on Shift, because the shield can't stop a whip) and *¡Espera!* (don't hit the mule).
+  - If every piece is stolen, the night restarts.
+  - The knighting follows, then *¿Pagar? Los caballeros no pagan.*
+- **2F El camino al amanecer:** the *mojón* and the end-of-area card.
+- **Spanish script for review:** [docs/spanish/area2-script.md](../spanish/area2-script.md).
+
 ---
 
 ## Area 3 — Los Molinos de Viento *(Campo de Criptana, windy morning)*

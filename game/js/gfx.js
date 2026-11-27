@@ -78,6 +78,7 @@ function beamFace(p, ox, w) { for (let x = ox; x < ox + w; x += 32) p.sRect(x + 
 function stairsUp(p, ox, w) { p.rect(ox, 0, w, 64, '#1a120c'); for (let i = 0; i < 6; i++) p.sRect(ox + 2, 64 - 10 - i * 10, w - 4, 6, shade('#8b6a44', -i * 0.08), 0.6); }
 function stairsDown(p, ox, oy, w) { p.rect(ox, oy, w, 32, '#120c08'); for (let i = 0; i < 4; i++) p.sRect(ox + 2, oy + i * 8, w - 4, 5, shade('#8b6a44', -0.1 - i * 0.12), 0.6); }
 
+const WALL_FEATURES = {}; // extra wall decorations registered by area files
 // interior screen ground: map chars: '#' wall, '.' floor, ',' rug, 'S' shelf, 'W' window, 'F' fireplace, 'H' cupboard,
 // 'B' attic beams, 'P' puzzle shelf, 'X' door (top), 'u' stairs up (top opening), 'v' stairs down (bottom opening), 'd' side opening
 function buildInterior(map, th) {
@@ -100,6 +101,7 @@ function buildInterior(map, th) {
       if (ch === 'H') cupboardFace(p, ox, w);
       if (ch === 'B') beamFace(p, ox, w);
       if (ch === 'u') stairsUp(p, ox, w);
+      if (WALL_FEATURES[ch]) WALL_FEATURES[ch](p, ox, w);
       c = e;
     }
     // rug

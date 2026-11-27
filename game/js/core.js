@@ -18,7 +18,7 @@ window.addEventListener('resize', fit); fit();
 const KEYMAP = {
   ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
   Space: 'ok', Enter: 'ok', KeyE: 'ok', KeyZ: 'attack', KeyJ: 'attack', KeyX: 'shield', KeyK: 'shield',
-  KeyC: 'book', Tab: 'book', KeyI: 'book', Escape: 'menu', KeyP: 'menu', KeyT: 'translate', KeyM: 'mute', Backspace: 'back', KeyQ: 'prevTab', KeyR: 'nextTab',
+  KeyC: 'book', Tab: 'book', KeyI: 'book', Escape: 'menu', KeyP: 'menu', KeyT: 'translate', KeyM: 'mute', Backspace: 'back', KeyQ: 'prevTab', KeyR: 'nextTab', ShiftLeft: 'dodge', ShiftRight: 'dodge', KeyL: 'dodge', KeyH: 'heal', KeyV: 'heal',
 };
 const held = {}, pressed = {};
 window.addEventListener('keydown', e => {
@@ -84,6 +84,11 @@ const Audio2 = {
       wrong: () => { T2.tone(220, 0.15, 'square', 0.12); T2.tone(196, 0.25, 'square', 0.12, 0.12); },
       secret: () => [523, 554, 659, 698, 784, 831, 988, 1047].forEach((f, i) => T2.tone(f, 0.12, 'triangle', 0.14, i * 0.09)),
       command: () => { T2.tone(784, 0.07, 'square', 0.14); T2.tone(1047, 0.1, 'square', 0.14, 0.07); },
+      horn: () => { T2.tone(220, 0.5, 'sawtooth', 0.1); T2.tone(330, 0.6, 'sawtooth', 0.08, 0.4); T2.tone(294, 0.8, 'sawtooth', 0.08, 0.9); },
+      oink: () => { T2.tone(240, 0.08, 'sawtooth', 0.08); T2.tone(200, 0.1, 'sawtooth', 0.08, 0.1); },
+      dodge: () => { T2.noise(0.12, 0.08); T2.tone(500, 0.1, 'triangle', 0.08); },
+      whip: () => { T2.noise(0.05, 0.25); T2.tone(2000, 0.04, 'square', 0.1); },
+      drink: () => [400, 500, 600, 800].forEach((f, i) => T2.tone(f, 0.1, 'triangle', 0.12, i * 0.08)),
       neigh: () => { for (let i = 0; i < 8; i++) T2.tone(700 - i * 40 + (i % 2) * 120, 0.06, 'sawtooth', 0.08, i * 0.05); },
       cluck: () => { T2.tone(900, 0.04, 'square', 0.06); T2.tone(700, 0.05, 'square', 0.06, 0.06); },
     }[name] || (() => {}))();
@@ -119,6 +124,8 @@ const MUSIC = {
   village: { bpm: 104, wave: 'triangle', mel: S('A4 - D5 - E5 F5 E5 D5 C5 - A4 - - - G4 A4 B4 - C5 D5 C5 B4 A4 - - - - - - - F5 - E5 D5 E5 - D5 C5 D5 - A4 - - - G4 - A4 - D5 - C5 - A4 - - - - - - -'), bass: S('D3 - A3 - D3 - A3 - C3 - G3 - C3 - G3 - A2 - E3 - A2 - E3 - D3 - A3 - D3 - - -') },
   inside: { bpm: 84, wave: 'triangle', mel: S('D5 - - E5 F5 - E5 - D5 - C5 - A4 - - - B4 - - C5 D5 - C5 - B4 - A4 - G4 - - -'), bass: S('D3 - - - A2 - - - G2 - - - A2 - - -') },
   battle: { bpm: 150, mel: S('D5 D5 F5 D5 E5 D5 C5 A4 D5 D5 F5 G5 A5 G5 F5 E5 D5 D5 F5 D5 E5 D5 C5 A4 B4 C5 D5 E5 F5 E5 D5 -'), bass: S('D3 D3 D3 D3 C3 C3 C3 C3 B2 B2 B2 B2 A2 A2 A2 A2') },
+  night: { bpm: 72, wave: 'triangle', mel: S('A4 - - C5 B4 - A4 - E4 - - - F4 - E4 - D4 - E4 - F4 - G4 - A4 - - - - - - -'), bass: S('A2 - - - E2 - - - D2 - - - E2 - - -') },
+  inn: { bpm: 112, wave: 'triangle', mel: S('E5 - D5 C5 B4 - C5 - A4 - - - E5 F5 E5 D5 C5 - B4 - A4 - - - G4 A4 B4 C5 D5 - E5 -'), bass: S('A2 - E3 - A2 - E3 - D3 - A3 - E3 - B2 -') },
   triumph: { bpm: 120, mel: S('D5 F5 A5 D6 - A5 D6 - - - C6 B5 A5 - G5 A5 - - - -'), bass: S('D3 - A3 - D3 - - - G3 - A3 - D3 - - -') },
 };
 

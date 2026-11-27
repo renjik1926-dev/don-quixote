@@ -3,7 +3,7 @@
 A short top-down pixel-art adventure for the browser that retells *Don Quijote* in eight
 scenes and teaches beginner-to-intermediate Spanish (Spanish class project, ASU).
 
-**Status:** Area 1 (La Biblioteca) is playable from start to finish. Areas 2–8 are designed, not built yet.
+**Status:** Areas 1 (La Biblioteca) and 2 (La Venta) are playable from start to finish. Areas 3–8 are designed, not built yet.
 
 ## Play
 
@@ -21,6 +21,8 @@ then open <http://localhost:8000/game/>. Use Chrome or Edge to get the Spanish v
 | Space / Enter | talk, examine, continue |
 | Z / J | attack with the lance (*¡Ataca!*) |
 | X / K (hold) | raise the shield (*¡Defiende!*) |
+| Shift / L | dodge roll (*¡Esquiva!*) |
+| H / V | drink the *bálsamo de Fierabrás* |
 | C / Tab | El Cuaderno: words, bag (use / combine items), quest |
 | T | English help on/off |
 | Esc / P | pause menu (voice, music, English) |
@@ -33,7 +35,7 @@ Progress saves automatically (browser `localStorage`) and at every *mojón*.
 | Path | What it is |
 |------|------------|
 | [game/](game/) | The game: plain JavaScript and canvas, no build step. `js/area1.js` holds Area 1's screens, script and puzzles |
-| [docs/spanish/area1-script.md](docs/spanish/area1-script.md) | **Every Spanish line in Area 1 with its English, for review** |
+| [docs/spanish/](docs/spanish/) | **Every Spanish line per area with its English, for review** (area1-script.md, area2-script.md) |
 | [docs/design/01-overview.md](docs/design/01-overview.md) | Pitch, audience, pillars, core systems, visual direction |
 | [docs/design/02-world-map.md](docs/design/02-world-map.md) | The road through Spain and all 8 areas |
 | [docs/design/03-characters.md](docs/design/03-characters.md) | Character bible |
@@ -50,7 +52,8 @@ To view the design board: `python -m http.server 8000`, then open <http://localh
 | `js/gfx.js` | room tiles, props, icons, character frames (built on `design-board/art.js`) |
 | `js/ui.js` | HUD, dialogue box, choices, word-tile puzzles, item fanfare, El Cuaderno, menus |
 | `js/world.js` | screens, movement, collision, transitions, combat, El Libro's commands, saving |
-| `js/area1.js` | Area 1 screens, dialogue, puzzles, quest and the cellar fight |
+| `js/area1.js` | Area 1 screens, dialogue, puzzles, quest and the cellar fight; shared mojón / review / end card |
+| `js/area2.js` | Area 2 screens, dialogue, arrieros and mules, the night vigil |
 | `js/main.js` | game loop and title screen |
 
 Dialogue markup: `{la vela|vela}` shows *la vela* in gold and adds the word `vela` to the journal.
