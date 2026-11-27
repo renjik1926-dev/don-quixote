@@ -102,3 +102,48 @@ Please mark anything that sounds wrong or too hard for beginners.
 | tile/option | al sur | south ▼ |
 | tile/option | al este | east ▶ |
 | tile/option | al oeste | west ◀ |
+
+## El Cuaderno: Area 3 journal entries
+
+**Bold** = core word for Area 3.
+
+| Palabra | English | Ejemplo | Example |
+|---------|---------|---------|---------|
+| **el camino** | the road | El camino va a la venta. | The road goes to the inn. |
+| **el norte** | the north | Los molinos están al norte. | The windmills are to the north. |
+| **el sur** | the south | El río está al sur. | The river is to the south. |
+| **el este** | the east | El camino sigue al este. | The road continues to the east. |
+| **el oeste** | the west | La casa de Sancho está al oeste. | Sancho's house is to the west. |
+| **la izquierda** | the left | El árbol está a la izquierda del puente. | The tree is to the left of the bridge. |
+| **la derecha** | the right | El sombrero está a la derecha. | The hat is on the right. |
+| **cerca** | near, close | Los molinos están cerca. | The windmills are close. |
+| **lejos** | far | El Toboso está lejos. | El Toboso is far away. |
+| **el molino** | the windmill | ¡No es un gigante, es un molino! | It's not a giant, it's a windmill! |
+| **el gigante** | the giant | ¡Mira, Sancho! ¡Treinta gigantes! | Look, Sancho! Thirty giants! |
+| **el viento** | the wind | Hoy hace mucho viento. | It's very windy today. |
+| **el sol** | the sun | Hace sol en La Mancha. | It's sunny in La Mancha. |
+| **la nube** | the cloud | Hay una nube muy grande. | There is a very big cloud. |
+| **el campo** | the countryside, the field | El campo de La Mancha es muy grande. | The countryside of La Mancha is very big. |
+| **la colina** | the hill | Los molinos están en la colina. | The windmills are on the hill. |
+| ¡A la izquierda! | To the left! | ¡A la izquierda, señor! | To the left, sir! |
+| ¡A la derecha! | To the right! | ¡A la derecha, señor! | To the right, sir! |
+| ¡Arriba! | Up! | ¡Arriba, señor! ¡Rápido! | Up, sir! Quick! |
+| ¡Abajo! | Down! | ¡Abajo, señor! | Down, sir! |
+| ¡Carga! | Charge! | ¡Carga, Rocinante! — pulsa [F]. | Charge, Rocinante! — press [F]. |
+| estar: está / están | to be (location): is / are | El molino está al norte. Los gigantes están en la colina. | The windmill is to the north. The giants are on the hill. |
+| hace sol · hace viento | it's sunny · it's windy | Hoy hace sol y hace viento. | Today it's sunny and windy. |
+| el escudero | the squire | Sancho es el escudero de Don Quijote. | Sancho is Don Quijote's squire. |
+| la ínsula | the island (to govern) | Un día, tú vas a gobernar una ínsula. | One day, you are going to govern an island. |
+| la alforja | the saddlebag | El pan está en la alforja. | The bread is in the saddlebag. |
+| la cebolla | the onion | Sancho come pan con cebolla. | Sancho eats bread with onion. |
+| las aspas | the (windmill) sails | Las aspas del molino giran. | The windmill's sails turn. |
+| el río | the river | El río está al sur del cruce. | The river is south of the crossroads. |
+| la oliva | the olive | Las olivas son verdes y negras. | Olives are green and black. |
+| el pez | the fish | Hay un pez en el río. | There is a fish in the river. |
+| el puente | the bridge | El sombrero está cerca del puente. | The hat is near the bridge. |
+| el sombrero | the hat | ¿Dónde está mi sombrero? | Where is my hat? |
+| el pescador | the fisherman | El pescador está en el río. | The fisherman is at the river. |
+| la esposa | the wife | Teresa es la esposa de Sancho. | Teresa is Sancho's wife. |
+| la hija | the daughter | Sanchica es la hija de Sancho. | Sanchica is Sancho's daughter. |
+| el encantador | the enchanter (wizard) | ¡El encantador Frestón convierte gigantes en molinos! | The enchanter Frestón turns giants into windmills! |
+| ¡Se lo dije! | I told you so! | ¡Se lo dije, señor! ¡Son molinos! | I told you so, sir! They are windmills! |

@@ -170,6 +170,16 @@ govern. On the plains they see thirty windmills — "giants".
   lejos, el molino, el gigante, el viento, el sol, la nube, el campo, la colina, el camino.
 - **Grammar:** *estar* for location ("*El molino está al norte*"); *hace + weather*.
 
+**As built (game/js/area3.js):** 6 screens.
+- Sancho joins after you pack his saddlebag (*pan, queso, cebolla*) and win Sanchica's direction game, which is practice for the boss commands. El Libro then says goodbye.
+- Sancho and el Rucio follow you; talking to Sancho gives a hint or a proverb.
+- **[R]** switches between Quijote's and Sancho's view, and **[F]** is Rocinante's charge, which breaks the wall of hay on the plain.
+- The crossroads signpost puzzle uses *norte/sur/este/oeste*, *estar* and *cerca/lejos*, with the *mojón* there.
+- The windmill-cap puzzle only works in Sancho's view: turn each mill to face *al sur*.
+- The boss calls the direction commands, then *¡Carga!* at a low arm; after three hits the sail throws Quijote and Frestón is blamed.
+- Optional river screen: the fisherman's hat.
+- Spanish sheet: [docs/spanish/area3-script.md](../spanish/area3-script.md).
+
 ---
 
 ## Area 4 — El Yelmo de Mambrino *(rainy crossroads)*
@@ -205,6 +215,17 @@ Sancho argue about what it really is.
 - **Vocab (16):** rojo, azul, amarillo, verde, blanco, negro, dorado, brillante, grande,
   pequeño, más… que, menos… que, la bacía, el peine, las tijeras, el jabón.
 - **Grammar:** adjective agreement (*rojo/roja*), comparatives.
+
+**As built (game/js/area4.js):** 5 screens.
+- Rain falls throughout, and the puddles are silver lakes in Quijote's view.
+- The sheep armies are knights in colour-tinted armour in Quijote's view and paint-marked sheep in Sancho's.
+  - Sancho calls *¡Ataca al rojo / azul / amarillo!*, then *¡Al más grande / pequeño!*. Hitting the wrong one gives "¡Ese no!".
+  - Afterwards the shepherds throw stones, which you block with *¡Defiende!*.
+- The barber circles on his donkey and goes down to Rocinante's charge.
+- The barber's things are named from a 3-choice menu, and their descriptions teach adjective agreement (*negro/negra, blanco/blanca*).
+- "¿Oro o latón?" is four comparative tile rounds, with an agreement hint for *barata*. Quijote then gets the Helmet of Mambrino, and a rainbow appears.
+- Optional cave: bring the shepherd the colours of wool he asks for, for one extra heart.
+- Spanish sheet: [docs/spanish/area4-script.md](../spanish/area4-script.md).
 
 ---
 

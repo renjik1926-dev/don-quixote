@@ -123,8 +123,8 @@ function updateCharge(P, dt) {
 }
 const _mount = {};
 function mountSprite(view, left) {
-  const k = view + left + (Game.inv.yelmoCarton ? 'v' : '');
-  if (!_mount[k]) { const s = mounted(view === 'S' ? S_ROCI() : Q_ROCI(), quijote({ dir: 'side', helmet: 'visor', view }), RIDER_LEG); _mount[k] = left ? flipX(s) : s; }
+  const k = view + left + (Game.inv.mambrino ? 'm' : 'v');
+  if (!_mount[k]) { const s = mounted(view === 'S' ? S_ROCI() : Q_ROCI(), quijote({ dir: 'side', helmet: Game.inv.mambrino ? 'mambrino' : 'visor', view }), RIDER_LEG); _mount[k] = left ? flipX(s) : s; }
   return _mount[k];
 }
 function drawCharge(ox, oy) {
@@ -341,7 +341,7 @@ async function fixSign() {
 SCREENS['3C'] = {
   area: 3, name: 'El cruce', ext: true, theme: 'g', music: 'village', views: true,
   map: ['ggggggg==ggggggg', 'ggggggg==ggggggg', 'gg,gggg==ggg,ggg', 'ggggggg==ggggggg', 'ggggggg==ggggggg', '================', '================', 'ggggggg==ggggggg', 'gg,gggg==gggg,gg', 'ggggggg==ggggggg', 'wwwwwwwbbwwwwwww', 'wwwwwwwbbwwwwwww'],
-  exits: { west: '3B', north: () => F.signFixed ? '3D' : null, south: '3F' },
+  exits: { west: '3B', north: () => F.signFixed ? '3D' : null, south: '3F', east: () => F.area3Done ? '4A' : null },
   solidAt: (c, r) => SCREENS['3C'].map[r] && SCREENS['3C'].map[r][c] === 'w' ? true : undefined,
   overlay: () => { cloudsOverlay(); viewTint(['#fff2a8', 0.05], ['#b89060', 0.1])(); },
   make: () => [
@@ -354,8 +354,8 @@ SCREENS['3C'] = {
       ARMS.forEach(a => { if (!F['arm_' + a.k] && !F.signFixed) return; const [dx, dy, fl] = pos[a.k]; drawSprite(ctx, sprite('signArm', fl), X + dx + (fl ? 0 : 2), Y + dy, 1); });
     } },
     zone(224, 0, 64, 20, async () => { Game.player.y += 16; await say('sancho', '¿Adónde vamos, señor? Primero, el letrero.', 'Where are we going, sir? First, the sign.'); }, { hidden: () => F.signFixed }),
-    { kind: 'wall', box: { x: 480, y: 150, w: 32, h: 80 }, z: -1 },
-    prop(sprite('sign'), 470, 112, { box: [12, 22, 8, 8], look: async () => { await say(who(), 'El camino del este va a El Toboso... ¡y a muchas aventuras!', 'The east road goes to El Toboso... and to many adventures!'); await say('sancho', 'Primero, los molinos, señor. Después, el este.', 'First, the windmills, sir. Then, the east.'); } }),
+    { kind: 'wall', box: { x: 480, y: 150, w: 32, h: 80 }, z: -1, hidden: () => F.area3Done },
+    prop(sprite('sign'), 470, 112, { box: [12, 22, 8, 8], look: async () => { await say(who(), 'El camino del este va a El Toboso... ¡y a muchas aventuras!', 'The east road goes to El Toboso... and to many adventures!'); if (!F.area3Done) await say('sancho', 'Primero, los molinos, señor. Después, el este.', 'First, the windmills, sir. Then, the east.'); } }),
     prop(sprite('mojon'), 120, 120, { box: 'auto', look: async () => { await say(who(), 'Es {el mojón|mojon}. Dice: «Campo de Criptana».', 'It\'s the milestone. It says: "Campo de Criptana".'); saveGame(); } }),
     npc('cide', 170, 160, { talk: talkCide }),
     prop(sprite('olive'), 20, 220, { box: [24, 50, 18, 10] }), prop(sprite('olive'), 400, 220, { box: [24, 50, 18, 10] }),
@@ -500,9 +500,10 @@ async function bossFight() {
   Game.hearts = Game.maxHearts; F.bossDone = 1; starUp('molino'); starUp('gigante');
   await banner('Los molinos de viento', 'The windmills (Chapter 8 of the book)', 3);
   F.area3Done = 1; saveGame();
-  const k = await areaEndCard(3, 'Los Molinos de Viento', ['Próximamente: Área 4 — El Yelmo de Mambrino', 'Coming soon: Area 4 — The Helmet of Mambrino', 'Seguir explorando (keep exploring)']);
+  const k = await areaEndCard(3, 'Los Molinos de Viento', ['Siguiente: Área 4 — El Yelmo de Mambrino', 'Next: Area 4 — The Helmet of Mambrino', 'Continuar al Área 4 (continue)']);
   Audio2.play('village');
-  if (k === 1) toTitle();
+  if (k === 1) return toTitle();
+  await goTo('4A', 24, 196, 'right');
 }
 SCREENS['3E'] = {
   area: 3, name: 'La batalla', ext: true, theme: 'g', music: 'battle', views: true, onEnterFree: true, replayOnLoad: true,

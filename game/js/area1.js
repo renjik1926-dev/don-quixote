@@ -8,7 +8,7 @@ const INV = new Proxy({}, { get: (_, k) => Game.inv[k], set: (_, k, v) => { Game
 const who = () => (F.named ? 'quijote' : 'alonso');
 
 // ---------------- items, quest, combos ----------------
-const ITEM_ORDER = ['lanza', 'escudo', 'espada', 'yelmo', 'carton', 'yelmoCarton', 'coraza', 'botas', 'guantes', 'llave', 'pan', 'balsamo', 'botella', 'romero', 'alforja', 'pez'];
+const ITEM_ORDER = ['lanza', 'escudo', 'espada', 'yelmo', 'carton', 'yelmoCarton', 'coraza', 'botas', 'guantes', 'llave', 'pan', 'balsamo', 'botella', 'romero', 'alforja', 'pez', 'bacia', 'peine', 'tijeras', 'jabon', 'navaja', 'toalla'];
 const ITEM_WORD = { yelmoCarton: 'yelmo' };
 const ITEM_NAME = k => k === 'yelmoCarton' ? 'el yelmo de cartón' : k === 'llave' ? 'la llave del desván' : k === 'balsamo' ? 'el bálsamo (' + Game.inv.balsamo + ')' : (VOCAB[k] ? VOCAB[k].es : k);
 const QUESTS = {}, QUEST_TITLE = { 1: ['Vestirse de caballero', 'Dress as a knight'] };
@@ -487,11 +487,14 @@ function areaEndCard(n, title, next) {
       drawSprite(ctx, playerFrame(Game.inv, 'down', 0), 40, 90, 2);
       const core = CORE.filter(id => Game.words[id]);
       txt(`Palabras clave: ${core.length} / ${CORE.length}`, 130, 82, COL.paper, 8);
-      CORE.forEach((id, i) => txt((Game.words[id] ? '✓ ' : '· ') + VOCAB[id].es, 130 + (i % 2) * 180, 100 + Math.floor(i / 2) * 14, Game.words[id] ? COL.green : COL.muted, 8));
+      const lh = CORE.length > 14 ? 12 : 14;
+      CORE.forEach((id, i) => txt((Game.words[id] ? '✓ ' : '· ') + VOCAB[id].es.slice(0, 20), 130 + (i % 2) * 180, 98 + Math.floor(i / 2) * lh, Game.words[id] ? COL.green : COL.muted, 8));
+      let y = 104 + Math.ceil(CORE.length / 2) * lh;
       const stars = Object.values(Game.words).reduce((a, w) => a + w.stars, 0);
-      txt(`Palabras en total: ${Game.wordOrder.length}     Estrellas: ${stars} ★`, 130, 208, COL.paper, 8);
-      const ob = ['ataca', 'defiende', 'esquiva', 'espera'].filter(c => Game.obey[c]).map(c => VOCAB[c].es + ' ×' + Game.obey[c]);
-      txt('Órdenes: ' + ob.slice(0, 2).join('  '), 130, 224, COL.paper, 8); if (ob.length > 2) txt('         ' + ob.slice(2).join('  '), 130, 238, COL.paper, 8);
+      txt(`Palabras en total: ${Game.wordOrder.length}     Estrellas: ${stars} ★`, 130, y, COL.paper, 8);
+      const ob = Object.keys(Game.obey).filter(c => Game.obey[c] && VOCAB[c]).map(c => VOCAB[c].es + '×' + Game.obey[c]);
+      txt('Órdenes obedecidas: ' + Object.values(Game.obey).reduce((a, b) => a + b, 0), 130, y + 16, COL.paper, 8);
+      for (let i = 0; i < ob.length && i < 6; i += 3) txt(ob.slice(i, i + 3).join('  '), 130, y + 30 + (i / 3) * 12, COL.muted, 8);
       txt(next[0], 256, 270, COL.gold, 8, 'center');
       txt(next[1], 256, 284, COL.en, 8, 'center');
       [next[2] || 'Continuar (continue)', 'Volver al título (back to title)'].forEach((s, i) => txt((i === this.sel ? '▶ ' : '  ') + s, 120, 330 + i * 18, i === this.sel ? COL.paper : COL.muted, 8));

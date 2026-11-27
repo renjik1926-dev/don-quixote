@@ -274,7 +274,8 @@ function playerParams(inv, noProp) {
   o.feet = inv.botas ? '#4a4a52' : '#8b5a2b';
   o.greavesC = inv.botas ? ARMOUR.c : false;
   if (inv.guantes) o.gauntlets = '#a2a7ae';
-  if (inv.yelmoCarton) o.hat = 'visor';
+  if (inv.mambrino) { o.hat = 'basin'; o.hatC = Game.view === 'S' ? '#d9a441' : '#f5c542'; o.glint = Game.view !== 'S'; }
+  else if (inv.yelmoCarton) o.hat = 'visor';
   else if (inv.yelmo) { o.hat = 'visor'; o.noVisor = true; }
   else { o.hat = 'nightcap'; o.hatC = '#f2ead8'; o.hatQ = '#c43a2e'; }
   if (!noProp && inv.lanza) o.prop = 'lance';
@@ -282,7 +283,7 @@ function playerParams(inv, noProp) {
   if (!inv.lanza && !inv.escudo && !noProp) o.prop = 'candle';
   return o;
 }
-const invKey = inv => ['coraza', 'botas', 'guantes', 'yelmo', 'yelmoCarton', 'lanza', 'escudo'].map(k => inv[k] ? 1 : 0).join('');
+const invKey = inv => ['coraza', 'botas', 'guantes', 'yelmo', 'yelmoCarton', 'lanza', 'escudo', 'mambrino'].map(k => inv[k] ? 1 : 0).join('') + (inv.mambrino ? Game.view : '');
 const _pf = new Map();
 function playerFrame(inv, dir, step, noProp = false) {
   const k = invKey(inv) + dir + step + noProp;
