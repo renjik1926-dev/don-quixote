@@ -119,13 +119,15 @@ function buildInterior(map, th) {
 }
 
 // exterior chars: '.' theme ground, '=' path, ',' flowers, ':' straw/dirt, 'c' cobble, 'g' grass
-function buildExterior(map, theme) {
-  const pal = VILLAGE_PAL;
+function buildExterior(map, theme, palIn) {
+  const pal = palIn || VILLAGE_PAL;
   return paint(512, 384, p => {
     for (let r = 0; r < 12; r++) for (let c = 0; c < 16; c++) {
       const ch = map[r][c], ox = c * T, oy = r * T;
       const base = ch === '.' ? theme : ch;
-      if (base === '=') groundPath(p, ox, oy, pal);
+      if (base === 'w') groundWater(p, ox, oy, { water: pal.water || '#3a8ad8' });
+      else if (base === 'b') { groundWater(p, ox, oy, { water: pal.water || '#3a8ad8' }); p.sRect(ox, oy + 2, 32, 28, '#8b6a44', 0.6); for (let x = ox + 4; x < ox + 32; x += 6) p.line(x, oy + 3, x, oy + 28, '#6b4a2a'); }
+      else if (base === '=') groundPath(p, ox, oy, pal);
       else if (base === ',') groundFlowers(p, ox, oy, pal, 5);
       else if (base === 'g') groundGrass(p, ox, oy, pal, 5);
       else if (base === 'c') cobble(p, ox, oy);

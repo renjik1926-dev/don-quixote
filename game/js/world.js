@@ -59,7 +59,7 @@ function blocked(rect, self) {
   const c0 = Math.floor(rect.x / T), c1 = Math.floor((rect.x + rect.w - 1) / T), r0 = Math.floor(rect.y / T), r1 = Math.floor((rect.y + rect.h - 1) / T);
   for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) if (tileSolid(c, r)) return true;
   for (const e of Game.ents) {
-    if (e === self || e.hidden && e.hidden()) continue;
+    if (e === self || e.ghost || e.hidden && e.hidden()) continue;
     const b = e.npc ? { x: e.x - 10, y: e.y - 10, w: 20, h: 10 } : e.box;
     if (b && rectsOverlap(rect, b)) return true;
   }
@@ -94,6 +94,7 @@ function updatePlayer(dt) {
   }
   if (P.dodge > 0) moveBody(P, P.dv[0] * 340 * dt, P.dv[1] * 340 * dt, pBox);
   if (hit('heal')) drinkBalsamo();
+  updateCharge(P, dt);
   if (P.moving) { P.anim += dt * (P.shield ? 5 : 8); P.step = [-1, 0, 1, 0][Math.floor(P.anim) % 4]; } else { P.step = 0; P.anim = 0; }
   // attack hitbox (active in the middle of the thrust)
   if (P.atk > 0 && P.atk < 0.24 && !P.atkDone) {
@@ -118,7 +119,7 @@ function findInteract() {
   const P = Game.player, [dx, dy] = DIRV[P.dir];
   const px = P.x + dx * 18, py = P.y - 8 + dy * 20;
   let best = null, bd = 1e9;
-  for (const e of Game.ents) {
+  for (const e of [...Game.ents, ...followers()]) {
     if (!(e.look || e.talk) || (e.hidden && e.hidden())) continue;
     const b = e.box && { x: e.box.x - 6, y: e.box.y - 10, w: e.box.w + 12, h: e.box.h + 16 };
     const r = e.hit || (e.npc ? { x: e.x - 12, y: e.y - 40, w: 24, h: 42 } : b || { x: e.x, y: e.y, w: e.w, h: e.h });
@@ -292,8 +293,8 @@ function shadow(x, y, r) { ctx.fillStyle = 'rgba(30,15,10,.25)'; ctx.beginPath()
 // combat director: El Libro (and later Sancho) calls commands that match what enemies do
 const CMD_PRIORITY = ['esquiva', 'defiende', 'espera', 'ataca'];
 function updateCommands(dt) {
-  if (Game.cmd) { Game.cmd.t += dt; if (Game.cmd.t > 1.5) Game.cmd = null; }
-  if (!Game.flags.libro) return;
+  if (Game.cmd) { Game.cmd.t += dt; if (Game.cmd.t > 1.5 && !Game.cmd.hold) Game.cmd = null; }
+  if (!Game.flags.libro && !Game.flags.sancho) return;
   const wants = new Set(Game.ents.filter(e => !e.dead && e.want).map(e => e.want()).filter(Boolean));
   const want = CMD_PRIORITY.find(c => wants.has(c));
   if (want && (!Game.cmd || (Game.cmd.id !== want && Game.cmd.t > 0.35))) callCommand(want);
@@ -305,19 +306,21 @@ const CMD_NOTES = {
   espera: ['¡ESPERA! = WAIT!', ['Something harmless is coming: a mule!', "DON'T attack. Just wait and let it pass.", 'Hitting a friendly animal hurts you.', '', 'Not every order means "fight".']],
 };
 function callCommand(id) {
-  Game.cmd = { id, t: 0 }; Audio2.sfx('command'); Voice.say(VOCAB[id].es, 1.35, 1.1);
-  if (!Game.words[id]) { learn(id); const N = CMD_NOTES[id]; runScript(() => note(N[0], N[1])); }
+  Game.cmd = { id, t: 0 }; Audio2.sfx('command'); Voice.say(VOCAB[id].es, Game.flags.sancho ? 0.9 : 1.35, 1.1);
+  if (!Game.words[id]) { learn(id); const N = CMD_NOTES[id]; if (N) runScript(() => note(N[0], N[1])); }
 }
 
 // ---------------- screens & transitions ----------------
 function loadScreen(id, x, y, dir) {
   const S = SCREENS[id];
   Game.scrId = id; Game.scr = S; Game.cmd = null;
-  if (!S._ground) S._ground = S.ext ? buildExterior(S.map, S.theme) : buildInterior(S.map, THEMES[S.theme]);
+  if (!S._ground) S._ground = S.ext ? buildExterior(S.map, S.theme, S.views ? VIEW_PAL.Q : undefined) : buildInterior(S.map, THEMES[S.theme]);
+  if (S.views && !S._groundS) S._groundS = buildExterior(S.map, S.theme, VIEW_PAL.S);
   Game.ents = S.make();
   if (!Game.player) Game.player = makePlayer(x, y, dir);
   Object.assign(Game.player, { x, y, dir: dir || Game.player.dir, kb: { x: 0, y: 0 }, atk: 0 });
   if (Game.libro) { Game.libro.x = x - 30; Game.libro.y = y - 40; }
+  placeFollowers(x, y);
   Audio2.play(S.music);
   Game.flags.visited = Game.flags.visited || {};
   const first = !Game.flags.visited[id]; Game.flags.visited[id] = 1;
@@ -366,11 +369,12 @@ function updateLibro(dt) {
 // ---------------- render ----------------
 function renderWorld(ox, oy) {
   const S = Game.scr, P = Game.player;
-  drawSprite(ctx, S._ground, ox, oy + HUD_H, 1);
+  drawSprite(ctx, (Game.view === 'S' && S._groundS) || S._ground, ox, oy + HUD_H, 1);
   const list = [];
   for (const e of Game.ents) if (!(e.hidden && e.hidden()) && e.kind !== 'zone' && e.kind !== 'spot') list.push(e);
   list.push({ kind: 'player', z: P.y });
   if (Game.libro) list.push({ kind: 'libro', z: Game.libro.y + 60 });
+  for (const f of followers()) list.push(f);
   list.sort((a, b) => (a.z ?? 0) - (b.z ?? 0));
   for (const e of list) {
     if (e.kind === 'player') drawPlayer(ox, oy);
@@ -390,6 +394,7 @@ function renderWorld(ox, oy) {
 function viewInv() { return Game.flags.vigilOn ? { ...Game.inv, coraza: 0, botas: 0, guantes: 0 } : Game.inv; }
 function drawPlayer(ox, oy) {
   const P = Game.player;
+  if (P.charge > 0) return drawCharge(ox, oy);
   if (P.inv > 0 && Math.floor(P.inv * 16) % 2) return;
   const attacking = P.atk > 0;
   const s = playerFrame(viewInv(), P.dir, attacking ? 0 : P.step, attacking || P.shield);

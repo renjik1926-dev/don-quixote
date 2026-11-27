@@ -8,7 +8,7 @@ const INV = new Proxy({}, { get: (_, k) => Game.inv[k], set: (_, k, v) => { Game
 const who = () => (F.named ? 'quijote' : 'alonso');
 
 // ---------------- items, quest, combos ----------------
-const ITEM_ORDER = ['lanza', 'escudo', 'espada', 'yelmo', 'carton', 'yelmoCarton', 'coraza', 'botas', 'guantes', 'llave', 'pan', 'balsamo', 'botella', 'romero'];
+const ITEM_ORDER = ['lanza', 'escudo', 'espada', 'yelmo', 'carton', 'yelmoCarton', 'coraza', 'botas', 'guantes', 'llave', 'pan', 'balsamo', 'botella', 'romero', 'alforja', 'pez'];
 const ITEM_WORD = { yelmoCarton: 'yelmo' };
 const ITEM_NAME = k => k === 'yelmoCarton' ? 'el yelmo de cartón' : k === 'llave' ? 'la llave del desván' : k === 'balsamo' ? 'el bálsamo (' + Game.inv.balsamo + ')' : (VOCAB[k] ? VOCAB[k].es : k);
 const QUESTS = {}, QUEST_TITLE = { 1: ['Vestirse de caballero', 'Dress as a knight'] };

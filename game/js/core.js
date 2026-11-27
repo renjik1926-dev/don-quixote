@@ -18,7 +18,7 @@ window.addEventListener('resize', fit); fit();
 const KEYMAP = {
   ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
   Space: 'ok', Enter: 'ok', KeyE: 'ok', KeyZ: 'attack', KeyJ: 'attack', KeyX: 'shield', KeyK: 'shield',
-  KeyC: 'book', Tab: 'book', KeyI: 'book', Escape: 'menu', KeyP: 'menu', KeyT: 'translate', KeyM: 'mute', Backspace: 'back', KeyQ: 'prevTab', KeyR: 'nextTab', ShiftLeft: 'dodge', ShiftRight: 'dodge', KeyL: 'dodge', KeyH: 'heal', KeyV: 'heal',
+  KeyC: 'book', Tab: 'book', KeyI: 'book', Escape: 'menu', KeyP: 'menu', KeyT: 'translate', KeyM: 'mute', Backspace: 'back', KeyQ: 'prevTab', KeyR: 'view', KeyF: 'charge', ShiftLeft: 'dodge', ShiftRight: 'dodge', KeyL: 'dodge', KeyH: 'heal', KeyV: 'heal',
 };
 const held = {}, pressed = {};
 window.addEventListener('keydown', e => {

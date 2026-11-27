@@ -3,7 +3,7 @@
 A short top-down pixel-art adventure for the browser that retells *Don Quijote* in eight
 scenes and teaches beginner-to-intermediate Spanish (Spanish class project, ASU).
 
-**Status:** Areas 1 (La Biblioteca) and 2 (La Venta) are playable from start to finish. Areas 3–8 are designed, not built yet.
+**Status:** Areas 1–3 (La Biblioteca, La Venta, Los Molinos) are playable from start to finish. Areas 4–8 are designed, not built yet.
 
 ## Play
 
@@ -23,6 +23,8 @@ then open <http://localhost:8000/game/>. Use Chrome or Edge to get the Spanish v
 | X / K (hold) | raise the shield (*¡Defiende!*) |
 | Shift / L | dodge roll (*¡Esquiva!*) |
 | H / V | drink the *bálsamo de Fierabrás* |
+| R | Vista de Sancho on/off (from Area 3) |
+| F | charge on Rocinante (*¡Carga!*, from Area 3) |
 | C / Tab | El Cuaderno: words, bag (use / combine items), quest |
 | T | English help on/off |
 | Esc / P | pause menu (voice, music, English) |

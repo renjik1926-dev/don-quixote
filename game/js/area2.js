@@ -646,14 +646,14 @@ async function endArea2() {
   if (!F.metCide2) { F.metCide2 = 1; Game.player.x -= 20; return talkCide(); }
   Game.player.x -= 24;
   F.area2Done = 1; saveGame();
-  const k = await areaEndCard(2, 'La Venta', ['Próximamente: Área 3 — Los Molinos de Viento', 'Coming soon: Area 3 — The Windmills', 'Seguir explorando (keep exploring)']);
-  Audio2.play('village');
-  if (k === 1) toTitle();
+  const k = await areaEndCard(2, 'La Venta', ['Siguiente: Área 3 — Los Molinos de Viento', 'Next: Area 3 — The Windmills', 'Continuar al Área 3 (continue)']);
+  if (k === 1) return toTitle();
+  await goTo('3A', 24, 196, 'right');
 }
 SCREENS['2F'] = {
   area: 2, name: 'El camino', ext: true, theme: 'g', music: 'village',
   map: ['gggggggggggggggg', 'ggg,gggggggg,ggg', 'gggggggggggggggg', 'g,gggggg,ggggggg', 'gggggggggggg,ggg', '================', '================', 'gg,ggggggg,ggggg', 'gggggggggggggggg', 'ggggg,gggggggg,g', 'gggggggggggggggg', 'gggggggggggggggg'],
-  exits: { west: '2E' },
+  exits: { west: '2E', east: () => F.area2Done ? '3A' : null },
   overlay: dawnTint(0.12),
   onEnter: async () => { if (!F.metCide2) { await wait(0.4); await say('cide', '¡Caballero! ¡Ya es usted caballero de verdad! Venga al mojón.', "Knight! Now you're a real knight! Come to the milestone."); } },
   make: () => [
@@ -662,6 +662,6 @@ SCREENS['2F'] = {
     prop(sprite('olive'), 30, 10, { box: [24, 50, 18, 10] }), prop(sprite('olive'), 140, 250, { box: [24, 50, 18, 10] }), prop(sprite('olive'), 400, 0, { box: [24, 50, 18, 10] }),
     prop(sprite('sign'), 444, 112, { box: [12, 22, 8, 8], look: look('El letrero dice: «Campo de Criptana →». ¿Qué hay allí?', 'The sign says: "Campo de Criptana →". What is there?') }),
     prop(sprite('bush'), 330, 300, { box: 'auto' }), prop(sprite('rock'), 60, 300, { box: 'auto' }),
-    zone(500, 150, 12, 80, endArea2),
+    zone(500, 150, 12, 80, endArea2, { hidden: () => F.area2Done }),
   ],
 };

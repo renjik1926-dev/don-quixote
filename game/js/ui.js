@@ -265,7 +265,8 @@ function drawHUD() {
   txt(core + '/' + CORE.length + '  +' + (Game.wordOrder.length - core), 238, 28, COL.paper, 8);
   const S = Game.scr;
   if (S) { txt('Área ' + curArea(), 340, 8, COL.muted, 8); txt(S.name, 340, 20, COL.gold, 8); }
-  txt('[C] cuaderno', 340, 32, COL.muted, 8);
+  if (Game.flags.sancho) txt(Game.view === 'S' ? 'Vista: Sancho [R]' : 'Vista: Quijote [R]', 340, 32, Game.view === 'S' ? '#b8c8d8' : COL.gold, 8);
+  else txt('[C] cuaderno', 340, 32, COL.muted, 8);
 }
 
 // interaction hint above the player
@@ -302,7 +303,7 @@ function openJournal() {
       if (this.msg) { this.msg.t -= dt; if (this.msg.t <= 0) this.msg = null; }
       if (hit('book') || hit('menu') || hit('back')) { this.resolve(); return; }
       if (hit('left') || hit('prevTab')) { this.tab = (this.tab + 2) % 3; this.sel = 0; this.pickA = null; Audio2.sfx('blip'); }
-      if (hit('right') || hit('nextTab')) { this.tab = (this.tab + 1) % 3; this.sel = 0; this.pickA = null; Audio2.sfx('blip'); }
+      if (hit('right') || hit('nextTab') || hit('view')) { this.tab = (this.tab + 1) % 3; this.sel = 0; this.pickA = null; Audio2.sfx('blip'); }
       const n = this.tab === 0 ? Game.wordOrder.length : this.tab === 1 ? this.items().length : 0;
       if (n) { if (hit('up')) this.sel = (this.sel + n - 1) % n; if (hit('down')) this.sel = (this.sel + 1) % n; }
       if (hit('ok') || hit('attack')) {
@@ -312,9 +313,9 @@ function openJournal() {
     },
     useItem(k) {
       if (k === 'balsamo') { const h = Game.hearts; drinkBalsamo(); this.msg = Game.hearts > h ? { es: '¡Bálsamo! +2 corazones', en: 'Balsam! +2 hearts', t: 2 } : { es: 'Tienes la vida llena.', en: 'Your health is full.', t: 2 }; return; }
-      if (k === 'pan') {
+      if (k === 'pan' || k === 'pez') {
         if (Game.hearts >= Game.maxHearts) { this.msg = { es: 'No tienes hambre.', en: "You're not hungry.", t: 2 }; return; }
-        Game.hearts = Math.min(Game.maxHearts, Game.hearts + 2); if (--Game.inv.pan <= 0) delete Game.inv.pan; Audio2.sfx('pickup'); this.msg = { es: '¡Qué rico! +1 corazón', en: 'Yummy! +1 heart', t: 2 }; return;
+        Game.hearts = Math.min(Game.maxHearts, Game.hearts + (k === 'pez' ? 4 : 2)); if (--Game.inv[k] <= 0) delete Game.inv[k]; Audio2.sfx('pickup'); this.msg = { es: '¡Qué rico! +1 corazón', en: 'Yummy! +1 heart', t: 2 }; return;
       }
       if (this.pickA == null) { this.pickA = k; Audio2.sfx('select'); this.msg = { es: 'Combinar ' + ITEM_NAME(k) + ' con…', en: 'Combine ' + ITEM_NAME(k) + ' with…', t: 99 }; return; }
       const a = this.pickA; this.pickA = null;

@@ -83,6 +83,10 @@ function update(dt) {
     if (Game.trans.t >= Game.trans.dur) { Game.trans = null; const S = Game.scr; if (S.onEnter) runScript(S.onEnter, !S.onEnterFree); }
     return;
   }
+  if (!Game.flags.sancho) Game.view = 'Q';
+  else if (!Game.busy && hit('view')) { Game.view = Game.view === 'S' ? 'Q' : 'S'; Audio2.sfx('select'); }
+  if (Game.scr.tick) Game.scr.tick(dt);
+  updateFollowers(dt);
   if (!Game.busy) {
     if (hit('menu')) { runScript(openMenu); return; }
     if (hit('book')) { Audio2.sfx('select'); runScript(openJournal); return; }
