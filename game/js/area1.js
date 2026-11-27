@@ -558,10 +558,14 @@ function areaEndCard(n, title, next) {
       let y = 104 + Math.ceil(CORE.length / 2) * lh;
       const stars = Object.values(Game.words).reduce((a, w) => a + w.stars, 0);
       txt(`Palabras en total: ${Game.wordOrder.length}     Estrellas: ${stars} ★`, 130, y, COL.paper, 8);
-      const ob = Object.keys(Game.obey).filter(c => Game.obey[c] && VOCAB[c]).map(c => VOCAB[c].es + '×' + Game.obey[c]);
-      const nOb = Object.values(Game.obey).reduce((a, b) => a + b, 0);
+      // this area's commands only (counts since the area started), wrapped to fit the card
+      const base = (Game.flags.obeyArea === n && Game.flags.obeyBase) || {};
+      const here = Object.keys(Game.obey).map(c => [c, Game.obey[c] - (base[c] || 0)]).filter(([c, k]) => k > 0 && VOCAB[c]);
+      const nOb = here.reduce((a, [, k]) => a + k, 0);
       if (nOb) txt('Órdenes obedecidas: ' + nOb, 130, y + 16, COL.paper, 8);
-      for (let i = 0; i < ob.length && i < 6; i += 2) txt(ob.slice(i, i + 2).join('  '), 130, y + 30 + (i / 2) * 12, COL.muted, 8);
+      const lines = [''];
+      for (const [c, k] of here) { const w = VOCAB[c].es + '×' + k, L = lines[lines.length - 1]; if (L && (L + '  ' + w).length > 44) lines.push(w); else lines[lines.length - 1] = L ? L + '  ' + w : w; }
+      lines.slice(0, 3).forEach((L, i) => L && txt(L, 130, y + 30 + i * 12, COL.muted, 8));
       txt(next[0], 256, 270, COL.gold, 8, 'center');
       txt(next[1], 256, 284, COL.en, 8, 'center');
       [next[2] || 'Continuar (continue)', 'Volver al título (back to title)'].forEach((s, i) => txt((i === this.sel ? '▶ ' : '  ') + s, 120, 330 + i * 18, i === this.sel ? COL.paper : COL.muted, 8));

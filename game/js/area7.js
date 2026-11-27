@@ -88,7 +88,7 @@ SCREENS['7A'] = {
     F.intro7 = 1; await wait(0.4);
     await say('narr', 'Después de muchos días, Don Quijote y Sancho llegan a Barcelona.', 'After many days, Don Quijote and Sancho arrive in Barcelona.');
     await say('sancho', '¡Qué {ciudad|ciudad} tan grande! ¡Y cuánta gente!', 'What a big city! And so many people!');
-    await say('quijote', 'Y allí, Sancho... ¡el {mar|mar}! ¡Nunca veo el mar!', "And there, Sancho... the sea! I've never seen the sea!");
+    await say('quijote', 'Y allí, Sancho... ¡el {mar|mar}! ¡Es la primera vez que veo el mar!', "And there, Sancho... the sea! It's the first time I've seen the sea!");
     F.quest7 = 1; await banner('Misión: La Blanca Luna', 'Quest: The White Moon', 2.4);
   },
   make: () => [
@@ -126,7 +126,7 @@ SCREENS['7B'] = {
         await say('impresor', '¡Claro! Sancho Panza... el escudero de los refranes.', 'Of course! Sancho Panza... the squire with the proverbs.');
       } else await say('impresor', 'Cien libros al día, señor. ¡Todo el mundo quiere leer su historia!', 'A hundred books a day, sir. The whole world wants to read your story!');
     } }),
-    { kind: 'fx', z: 300, draw(ox, oy) { txt('IMPRENTA', 410 + ox, 244 + oy + HUD_H, '#e8b84a', 8, 'center'); } },
+    { kind: 'fx', z: 313, draw(ox, oy) { txt('IMPRENTA', 410 + ox, 244 + oy + HUD_H, '#e8b84a', 8, 'center'); } },
     prop(sprite('press'), 300, 262, { box: [2, 40, 44, 12], look: look('Es la prensa de la imprenta. ¡Qué máquina!', "It's the printing press. What a machine!") }),
     npc('impresor', 270, 300, { talk: async () => { await say('impresor', 'Hola, señor caballero. ¿Quiere ver la imprenta? Está aquí, a la derecha.', 'Hello, sir knight. Do you want to see the print shop? It is here, on the right.'); } }),
     prop(sprite('mojon'), 120, 220, { box: 'auto', look: async () => { await say(who(), 'Es {el mojón|mojon}. Dice: «Barcelona».', 'It\'s the milestone. It says: "Barcelona".'); saveGame(); } }),

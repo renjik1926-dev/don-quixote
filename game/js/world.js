@@ -319,6 +319,8 @@ function callCommand(id) {
 function loadScreen(id, x, y, dir) {
   const S = SCREENS[id];
   Game.scrId = id; Game.scr = S; Game.cmd = null;
+  // remember the command counts when a new area starts, so the end card can show this area's commands only
+  if (S.area && Game.flags.obeyArea !== S.area && S.area > (Game.flags.obeyArea || 0)) { Game.flags.obeyArea = S.area; Game.flags.obeyBase = { ...Game.obey }; }
   if (!S._ground) S._ground = S.ext ? buildExterior(S.map, S.theme, S.views ? VIEW_PAL.Q : undefined) : buildInterior(S.map, THEMES[S.theme]);
   if (S.views && !S._groundS) S._groundS = buildExterior(S.map, S.theme, VIEW_PAL.S);
   Game.ents = S.make();
