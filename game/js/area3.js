@@ -40,7 +40,7 @@ const RUCIO_R = donkey({ pack: '#a8322d', packStripe: '#e8b84a' }), RUCIO_L = fl
 // ======================================================================
 // FOLLOWERS: Sancho and el Rucio walk behind you
 // ======================================================================
-function followers() { return Game.flags.sancho && Game.sanchoF ? (Game.flags.rucioStolen ? [Game.sanchoF] : [Game.sanchoF, Game.rucioF]) : []; }
+function followers() { if (!(Game.flags.sancho && Game.sanchoF)) return []; if (Game.flags.playSancho) return Game.flags.rucioStolen ? [] : [Game.rucioF]; return Game.flags.rucioStolen ? [Game.sanchoF] : [Game.sanchoF, Game.rucioF]; }
 function ensureFollowers() {
   if (Game.flags.sancho && !Game.sanchoF) {
     Game.sanchoF = { kind: 'follower', npc: true, id: 'sancho', x: 0, y: 0, dir: 'down', step: 0, anim: 0, z: 0, talk: talkSancho,
@@ -78,7 +78,7 @@ function updateFollowers(dt) {
   if (!last || Math.hypot(last.x - P.x, last.y - P.y) > 3) tr.push({ x: P.x, y: P.y });
   if (tr.length > 90) tr.shift();
   followStep(Game.sanchoF, pointBack(tr, 34), dt);
-  followStep(Game.rucioF, pointBack(tr, 74), dt);
+  followStep(Game.rucioF, pointBack(tr, Game.flags.playSancho ? 40 : 74), dt);
 }
 const REFRANES = [
   ['Más vale pájaro en mano que ciento volando.', 'A bird in the hand is worth a hundred flying. (proverb)'],
@@ -104,7 +104,7 @@ async function freePlay(fn) { Game.busy--; try { await fn(); } finally { Game.bu
 // ROCINANTE'S CHARGE ([F])
 // ======================================================================
 function updateCharge(P, dt) {
-  if (hit('charge') && Game.flags.canCharge && !(P.charge > 0) && P.atk <= 0) {
+  if (hit('charge') && Game.flags.canCharge && !Game.flags.playSancho && !(P.charge > 0) && P.atk <= 0) {
     P.charge = 0.7; P.cdir = P.dir; P.inv = Math.max(P.inv, 0.75); P.chargeHit = new Set(); Audio2.sfx('neigh'); Game.shake = 0.1;
     if (Game.cmd && Game.cmd.id === 'carga') obey('carga');
   }

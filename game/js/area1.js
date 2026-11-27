@@ -5,7 +5,7 @@
 
 const F = new Proxy({}, { get: (_, k) => Game.flags[k], set: (_, k, v) => { Game.flags[k] = v; return true; } });
 const INV = new Proxy({}, { get: (_, k) => Game.inv[k], set: (_, k, v) => { Game.inv[k] = v; return true; }, deleteProperty: (_, k) => { delete Game.inv[k]; return true; } });
-const who = () => (F.named ? 'quijote' : 'alonso');
+const who = () => (F.playSancho ? 'sancho' : F.named ? 'quijote' : 'alonso');
 
 // ---------------- items, quest, combos ----------------
 const ITEM_ORDER = ['lanza', 'escudo', 'espada', 'yelmo', 'carton', 'yelmoCarton', 'coraza', 'botas', 'guantes', 'llave', 'pan', 'balsamo', 'botella', 'romero', 'alforja', 'pez', 'bacia', 'peine', 'tijeras', 'jabon', 'navaja', 'toalla'];

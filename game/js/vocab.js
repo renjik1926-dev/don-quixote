@@ -242,3 +242,34 @@ Object.assign(VOCAB, {
   disfraz: { es: 'el disfraz', en: 'the disguise', ex: ['Ginés lleva un disfraz.', 'Ginés wears a disguise.'] },
   cantar: { es: 'cantar', en: 'to sing (prison slang: to confess)', kind: 'verb', ex: ['—¿Por qué estás aquí? —Canté.', '—Why are you here? —I sang (confessed).'] },
 });
+// ================= ÁREA 6 — LA DULCINEA ENCANTADA =================
+Object.assign(VOCAB, {
+  madre: { es: 'la madre', en: 'the mother', kind: 'person', ex: ['Soy la madre de dos niños.', 'I am the mother of two children.'], core: 6 },
+  padre: { es: 'el padre', en: 'the father', kind: 'person', ex: ['Lorenzo es el padre de Aldonza.', "Lorenzo is Aldonza's father."], core: 6 },
+  hermano: { es: 'el hermano', en: 'the brother', kind: 'person', ex: ['Soy el hermano de Lorenzo.', "I am Lorenzo's brother."], core: 6 },
+  hermana: { es: 'la hermana', en: 'the sister', kind: 'person', ex: ['Vivo con mi hermana.', 'I live with my sister.'], core: 6 },
+  abuelo: { es: 'el abuelo', en: 'the grandfather', kind: 'person', ex: ['Mi abuelo es muy viejo.', 'My grandfather is very old.'], core: 6 },
+  abuela: { es: 'la abuela', en: 'the grandmother', kind: 'person', ex: ['Mi abuela hace pan.', 'My grandmother makes bread.'], core: 6 },
+  hijo: { es: 'el hijo', en: 'the son', kind: 'person', ex: ['Mi hijo duerme.', 'My son is sleeping.'], core: 6 },
+  alto: { es: 'alto / alta', en: 'tall', ex: ['Dulcinea es alta.', 'Dulcinea is tall.'], core: 6 },
+  bajo: { es: 'bajo / baja', en: 'short', ex: ['La labradora es baja.', 'The farm girl is short.'], core: 6 },
+  rubio: { es: 'rubio / rubia', en: 'blond(e), golden-haired', ex: ['Tiene el pelo rubio, ¡de oro!', 'She has blonde hair, like gold!'], core: 6 },
+  moreno: { es: 'moreno / morena', en: 'dark-haired', ex: ['La labradora es morena.', 'The farm girl is dark-haired.'], core: 6 },
+  joven: { es: 'joven', en: 'young', ex: ['La labradora es joven.', 'The farm girl is young.'], core: 6 },
+  viejo: { es: 'viejo / vieja', en: 'old', ex: ['Soy vieja, pero veo bien.', 'I am old, but I see well.'], core: 6 },
+  hermoso: { es: 'hermoso / hermosa', en: 'beautiful', ex: ['Dulcinea es la mujer más hermosa del mundo.', 'Dulcinea is the most beautiful woman in the world.'], core: 6 },
+  ojos: { es: 'los ojos', en: 'the eyes', ex: ['Tiene los ojos verdes.', 'She has green eyes.'], core: 6 },
+  pelo: { es: 'el pelo', en: 'the hair', ex: ['Su pelo es de oro.', 'Her hair is (made of) gold.'], core: 6 },
+  // grammar
+  serTener: { es: 'es alta · tiene los ojos verdes', en: 'ser + description · tener + features', kind: 'grammar', ex: ['Dulcinea es alta. Tiene el pelo rubio.', 'Dulcinea is tall. She has blonde hair.'] },
+  su: { es: 'su / sus', en: 'his, her, their, your (formal)', kind: 'grammar', ex: ['Su pelo es de oro. Sus ojos son verdes.', 'Her hair is gold. Her eyes are green.'] },
+  // extras
+  labradora: { es: 'la labradora', en: 'the farm girl', kind: 'person', ex: ['Tres labradoras vienen en burros.', 'Three farm girls come on donkeys.'] },
+  palacio: { es: 'el palacio', en: 'the palace', ex: ['¿Dónde está el palacio de Dulcinea?', "Where is Dulcinea's palace?"] },
+  iglesia: { es: 'la iglesia', en: 'the church', ex: ['¡Con la iglesia hemos dado, Sancho!', "It's the church we've run into, Sancho!"] },
+  ventana: { es: 'la ventana', en: 'the window', ex: ['Una vecina habla por la ventana.', 'A neighbour talks through the window.'] },
+  vecino: { es: 'el vecino / la vecina', en: 'the neighbour', kind: 'person', ex: ['La vecina es muy simpática.', 'The neighbour is very friendly.'] },
+  cinta: { es: 'la cinta', en: 'the ribbon', ex: ['La labradora pierde su cinta.', 'The farm girl loses her ribbon.'] },
+  encantada: { es: 'encantado / encantada', en: 'enchanted', ex: ['¡Dulcinea está encantada!', 'Dulcinea is enchanted!'] },
+  amanecer2: { es: 'amanece', en: 'day is breaking', kind: 'verb', ex: ['Ya amanece en El Toboso.', 'Day is breaking in El Toboso.'] },
+});

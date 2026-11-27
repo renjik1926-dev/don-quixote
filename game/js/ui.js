@@ -257,7 +257,7 @@ function drawHUD() {
     if (on) drawSprite(ctx, iconFor(id), x + 1, 6, 1);
     txt(label, x + 2, 8, COL.gold, 8);
   };
-  slot(126, 'Z', 'lanza', Game.inv.lanza); slot(170, 'X', 'escudo', Game.inv.escudo);
+  slot(126, 'Z', 'lanza', Game.inv.lanza && !Game.flags.playSancho); slot(170, 'X', 'escudo', Game.inv.escudo && !Game.flags.playSancho);
   if (Game.inv.balsamo) txt('H:bálsamo×' + Game.inv.balsamo, 12, 33, '#ff9a9a', 8);
   drawSprite(ctx, half(ITEMS.maravedi), 220, 8, 1); txt('×' + String(Game.coins).padStart(3, '0'), 238, 12, COL.paper, 8);
   drawSprite(ctx, half(ITEMS.cuaderno), 220, 25, 1);

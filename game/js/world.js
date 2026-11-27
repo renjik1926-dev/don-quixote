@@ -74,8 +74,9 @@ function updatePlayer(dt) {
   const P = Game.player;
   P.inv = Math.max(0, P.inv - dt); P.atk = Math.max(0, P.atk - dt);
   if (P.kb.x || P.kb.y) { moveBody(P, P.kb.x * dt, P.kb.y * dt, pBox); P.kb.x *= 0.85; P.kb.y *= 0.85; if (Math.abs(P.kb.x) + Math.abs(P.kb.y) < 8) P.kb = { x: 0, y: 0 }; }
-  P.shield = !!(held.shield && Game.inv.escudo && P.atk <= 0);
-  if (hit('attack') && Game.inv.lanza && P.atk <= 0) { P.atk = 0.3; P.atkDone = false; Audio2.sfx('swing'); }
+  const asSancho = !!Game.flags.playSancho;
+  P.shield = !!(held.shield && Game.inv.escudo && P.atk <= 0 && !asSancho);
+  if (hit('attack') && Game.inv.lanza && P.atk <= 0 && !asSancho) { P.atk = 0.3; P.atkDone = false; Audio2.sfx('swing'); }
   let mx = (held.right ? 1 : 0) - (held.left ? 1 : 0), my = (held.down ? 1 : 0) - (held.up ? 1 : 0);
   if (P.atk > 0) { mx = 0; my = 0; }
   P.moving = !!(mx || my);
@@ -397,6 +398,7 @@ function viewInv() { return Game.flags.vigilOn ? { ...Game.inv, coraza: 0, botas
 function drawPlayer(ox, oy) {
   const P = Game.player;
   if (P.charge > 0) return drawCharge(ox, oy);
+  if (Game.flags.playSancho) { if (P.inv > 0 && Math.floor(P.inv * 16) % 2) return; const s = npcFrame('sancho', P.dir, P.step); shadow(P.x + ox, P.y + oy, 11); drawSprite(ctx, s, P.x - 16 + ox, P.y - s.h + 3 + oy + HUD_H, 1); return; }
   if (P.inv > 0 && Math.floor(P.inv * 16) % 2) return;
   const attacking = P.atk > 0;
   const s = playerFrame(viewInv(), P.dir, attacking ? 0 : P.step, attacking || P.shield);
