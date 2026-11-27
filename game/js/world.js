@@ -152,6 +152,8 @@ async function onDeath() {
 }
 
 // ---------------- enemies ----------------
+// Area 1 is the tutorial: enemies telegraph longer and stay stunned longer
+function tutorialSlow() { return ((Game.scr && Game.scr.area) || 1) === 1 ? 1.35 : 1; }
 function rat(x, y) {
   return {
     enemy: true, kind: 'enemy', x, y, hp: 2, st: 'wander', t: 1 + Math.random(), vx: 0, vy: 0, flash: 0, dir: 1,
@@ -162,7 +164,7 @@ function rat(x, y) {
       const toP = Math.atan2(P.y - this.y, P.x - this.x);
       if (this.st === 'wander') {
         if (this.t <= 0) {
-          if (Math.hypot(P.x - this.x, P.y - this.y) < 230 && Math.random() < 0.75) { this.st = 'tele'; this.t = 0.85; this.aim = toP; }
+          if (Math.hypot(P.x - this.x, P.y - this.y) < 230 && Math.random() < 0.75) { this.st = 'tele'; this.t = 0.85 * tutorialSlow(); this.aim = toP; }
           else { const a = Math.random() * 6.28; this.vx = Math.cos(a) * 40; this.vy = Math.sin(a) * 40; this.t = 0.8 + Math.random(); }
         }
         moveBody(this, this.vx * dt, this.vy * dt, (x, y) => ({ x: x - 10, y: y - 8, w: 20, h: 8 }));
@@ -173,7 +175,7 @@ function rat(x, y) {
         const ox = this.x, oy = this.y;
         moveBody(this, this.vx * dt, this.vy * dt, (x, y) => ({ x: x - 10, y: y - 8, w: 20, h: 8 }));
         if (rectsOverlap(this.hurt(), pBody(P))) contact(this, 1);
-        if (this.t <= 0 || (ox === this.x && oy === this.y)) { this.st = 'dazed'; this.t = 1.5; }
+        if (this.t <= 0 || (ox === this.x && oy === this.y)) { this.st = 'dazed'; this.t = 1.5 * tutorialSlow(); }
       } else if (this.st === 'dazed' || this.st === 'kb') {
         moveBody(this, this.vx * dt, this.vy * dt, (x, y) => ({ x: x - 10, y: y - 8, w: 20, h: 8 })); this.vx *= 0.85; this.vy *= 0.85;
         if (this.t <= 0) { this.st = 'wander'; this.t = 1.2 + Math.random() * 1.2; this.vx = this.vy = 0; }
@@ -203,7 +205,7 @@ function bookEnemy(x, y) {
       if (this.st === 'hover') {
         const a = Game.time * 0.9 + (this.seed || 0), tx = P.x + Math.cos(a) * 90, ty = P.y + Math.sin(a) * 60;
         this.x += (tx - this.x) * dt * 1.6; this.y += (clamp(ty, 90, 360) - this.y) * dt * 1.6; this.alt += (28 - this.alt) * dt * 4;
-        if (this.t <= 0) { this.st = 'tele'; this.t = 0.95; }
+        if (this.t <= 0) { this.st = 'tele'; this.t = 0.95 * tutorialSlow(); }
       } else if (this.st === 'tele') {
         this.alt += (40 - this.alt) * dt * 5;
         if (this.t <= 0) { const a = Math.atan2(P.y - this.y, P.x - this.x); this.st = 'swoop'; this.t = 0.55; this.vx = Math.cos(a) * 300; this.vy = Math.sin(a) * 300; }

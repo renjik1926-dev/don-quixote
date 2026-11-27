@@ -205,3 +205,28 @@ Please mark anything that sounds wrong or too hard for beginners.
 | Hola | Hello | ¡Hola, Alonso! | Hello, Alonso! |
 | ¡Has encontrado…! | You found…! | ¡Has encontrado la llave! | You found the key! |
 | ¿Cómo te llamas? — Me llamo… | What's your name? — My name is… | ¿Cómo te llamas? — Me llamo Don Quijote. | What's your name? — My name is Don Quijote. |
+
+## El Libro: hints (talk to El Libro, Areas 1–2)
+
+The hint shown depends on how far the player has got.
+
+| Español | English |
+|---|---|
+| La lanza y el escudo están en el patio, al este de la biblioteca. | The lance and the shield are in the courtyard, east of the library. |
+| ¿La llave del desván? Pregunta en la cocina, al oeste. | The attic key? Ask in the kitchen, to the west. |
+| ¡Tienes la llave! La puerta del desván está arriba, en la biblioteca. | You have the key! The attic door is at the top of the library. |
+| Sube al desván. ¡Hay un cofre! | Go up to the attic. There is a chest! |
+| El yelmo no tiene visera. Busca cartón en el desván. | The helmet has no visor. Look for cardboard in the attic. |
+| Combina el yelmo y el cartón: [C] → Mochila. | Combine the helmet and the cardboard: [C] → Bag. |
+| Tu caballo necesita un nombre. Está en el establo, en el patio. | Your horse needs a name. He is in the stable, in the courtyard. |
+| Lee la página del suelo... y mira los libros de la estantería, a la derecha. | Read the page on the floor... and look at the books on the shelf, on the right. |
+| Baja al sótano por la puerta secreta. ¡Hay monstruos! | Go down to the cellar through the secret door. There are monsters! |
+| Abre el cofre del sótano. | Open the chest in the cellar. |
+| Ve a la calle, al este del patio. Habla con el carro... digo, ¡míralo! | Go to the street, east of the courtyard. Look at the cart! |
+| Sal al camino, al este. ¡La aventura empieza! | Go out to the road, to the east. The adventure begins! |
+| Sigue el camino, al este. ¡Mira, un castillo! | Follow the road, to the east. Look, a castle! |
+| El señor del castillo está en el comedor: entra por la puerta grande del patio. | The lord of the castle is in the dining hall: go in through the big gate of the courtyard. |
+| Lee la pizarra en la pared del comedor. | Read the board on the wall of the dining hall. |
+| Pide la cena al ventero: «Quisiera...» y «por favor». | Order dinner from the innkeeper: "Quisiera..." and "por favor". |
+| La capilla está al este del patio. ¡Vela tus armas! | The chapel is east of the courtyard. Keep vigil over your arms! |
+| ¡Al este, al camino! | To the east, to the road! |

@@ -70,7 +70,7 @@ function say(who, es, en, o = {}) {
   for (const tk of tokens(es)) if (tk.id) learn(tk.id);
   if (!o.silent) Voice.say(es, sp ? sp.pitch : 1);
   const m = {
-    who, es, en, sp, shown: 0,
+    who, es, en, sp, shown: 0, illus: o.illus,
     update(dt) {
       this.t += dt;
       const total = lineChars(this.esL || []);
@@ -79,15 +79,19 @@ function say(who, es, en, o = {}) {
       if (hit('translate')) { SETTINGS.english = !SETTINGS.english; saveSettings(); }
     },
     draw() {
-      const hasFace = !!this.sp, tx = hasFace ? 92 : 20, maxW = 504 - tx - 12;
+      const hasFace = !!this.sp, tx = hasFace ? 94 : 22, maxW = 504 - tx - 22;
       this.esL = this.esL || wrapTokens(tokens(this.es), maxW);
-      const enL = this.en ? wrapTokens([{ t: this.en, hl: false }].flatMap(t => t.t.split(/(\s+)/).map(w => ({ t: w, hl: false }))), maxW) : [];
-      const h = 104, y = (Game.player && Game.player.y > 250 && Game.state === 'play') ? HUD_H + 6 : VH - h - 6;
+      this.enL = this.enL || (this.en ? wrapTokens(this.en.split(/(\s+)/).filter(Boolean).map(w => ({ t: w, hl: false })), maxW) : []);
+      const enL = SETTINGS.english ? this.enL : [];
+      // the box grows to fit long lines (never shorter than the portrait)
+      const h = Math.max(104, 26 + this.esL.length * 13 + (enL.length ? 6 + enL.length * 11 : 0) + 12);
+      const y = (Game.player && Game.player.y > 250 && Game.state === 'play') ? HUD_H + 6 : VH - h - 6;
+      if (this.illus) this.illus(y);
       box(8, y, 496, h);
       if (hasFace) { ctx.fillStyle = '#3a2a20'; ctx.fillRect(18, y + 14, 66, 66); const f = this.face || (this.face = this.sp.face()); drawSprite(ctx, f, 19 + (32 - f.w / 1) * 0, y + 15 + Math.max(0, (64 - f.h * 2) / 2), 2); txt(this.sp.name, 18, y + 86, COL.gold, 8); }
       drawLines(this.esL, tx, y + 14, 13, COL.paper, COL.gold, Math.floor(this.shown));
       const done = this.shown >= lineChars(this.esL);
-      if (done && SETTINGS.english && enL.length) drawLines(enL.slice(0, 3), tx, y + 18 + this.esL.length * 13, 11, COL.en, COL.en);
+      if (done && enL.length) drawLines(enL, tx, y + 20 + this.esL.length * 13, 11, COL.en, COL.en);
       if (done && Math.floor(this.t * 3) % 2) txt('▼', 488, y + h - 18, COL.gold);
       if (done && !SETTINGS.english && this.en) txt('[T] English', 404, y + h - 16, COL.muted, 8);
     },

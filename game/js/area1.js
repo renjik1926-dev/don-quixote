@@ -47,9 +47,9 @@ const BOOK_ORDER = [1, 3, 4];
 async function introScript() {
   Game.fade = 1; Game.fadeTo = 1;
   Audio2.play('title');
-  await say('narr', 'En un lugar de la Mancha, de cuyo nombre no quiero acordarme...', 'In a village of La Mancha, whose name I do not care to remember...');
-  await say('narr', '...vive un hidalgo: Alonso Quijano. Lee {libros|libro}. ¡Muchos libros!', '...lives a gentleman: Alonso Quijano. He reads books. Lots of books!');
-  await say('narr', 'Lee de día y de noche: historias de {caballeros|caballero}, gigantes y princesas.', 'He reads day and night: stories of knights, giants and princesses.');
+  await say('narr', 'En un lugar de la Mancha, de cuyo nombre no quiero acordarme...', 'In a village of La Mancha, whose name I do not care to remember...', { illus: storyPage(0) });
+  await say('narr', '...vive un hidalgo: Alonso Quijano. Lee {libros|libro}. ¡Muchos libros!', '...lives a gentleman: Alonso Quijano. He reads books. Lots of books!', { illus: storyPage(1) });
+  await say('narr', 'Lee de día y de noche: historias de {caballeros|caballero}, gigantes y princesas.', 'He reads day and night: stories of knights, giants and princesses.', { illus: storyPage(2) });
   Audio2.play('inside');
   await fadeIn(1);
   await say('alonso', '¡Ah, qué historia! Me gusta {leer|leer}. ¡Leo todos los días con mi {vela|vela}!', 'Ah, what a story! I like to read. I read every day by my candle!');
@@ -61,10 +61,71 @@ async function introScript() {
   await say('libro', 'Tú lees mucho. Tú sabes mucho. ¡Ahora tú {eres|ser} un {caballero|caballero}!', 'You read a lot. You know a lot. Now you are a knight!');
   await say('alonso', '¿Yo? ¿Un caballero? ¡Sí! ¡{Soy|ser} un caballero!', 'Me? A knight? Yes! I am a knight!');
   await say('libro', 'Pero un caballero necesita {una armadura|armadura}, {una lanza|lanza} y {un escudo|escudo}.', 'But a knight needs armour, a lance and a shield.');
-  await note('HOW TO PLAY', ['Move with the ARROW KEYS (or WASD).', 'Walk up to things and press SPACE to examine them.', 'Words in GOLD are new: they go into El Cuaderno.', 'Open El Cuaderno with [C]: words, bag and quest.', '', 'Press [T] to hide or show the English.', 'Press [ESC] for the menu (voice, music...).']);
+  await note('HOW TO PLAY', ['Move with the ARROW KEYS (or WASD).', 'Walk up to things and press SPACE to examine them.', 'Words in GOLD are new: they go into El Cuaderno.', 'Open El Cuaderno with [C]: words, bag and quest.', '', 'Press [T] to hide or show the English.', 'Lost? Face El Libro and press [SPACE] for a hint.']);
   await say('libro', 'Mira la habitación. ¡Busca las cosas de un caballero!', "Look around the room. Find a knight's things!");
   F.quest = 1;
   await banner('Misión: Vestirse de caballero', 'Quest: Dress as a knight', 2.6);
+}
+// storybook pictures for the opening narration (180×100, drawn at 2×)
+const STORY = memo(k => paint(180, 100, p => {
+  if (k === 0) {
+    for (let y = 0; y < 60; y++) p.rect(0, y, 180, 1, mix('#4a4a8a', '#f4a868', y / 60));
+    p.ell(130, 58, 16, 12, '#ffe08a');
+    for (let y = 56; y < 100; y++) for (let x = 0; x < 180; x++) p.px(x, y, hash(x >> 1, y >> 1, 3) > 0.6 ? '#c9a057' : '#b8904a');
+    for (let y = 70; y < 100; y++) p.rect(84 - (y - 70) * 0.8, y, 10 + (y - 70) * 1.6, 1, '#e6d2a2');
+    for (const [x, s] of [[14, 0], [52, 1], [150, 0]]) stamp(p, half(s ? SPR.bigHouse() : windmill()), x, s ? 34 : 18);
+    stamp(p, half(half(windmill())), 120, 34);
+  } else if (k === 1) {
+    p.rect(0, 0, 180, 100, '#5a3a22');
+    shelfFace(p, 6, 60, 3); shelfFace(p, 116, 58, 9);
+    p.rect(72, 8, 36, 30, '#1e2a50'); p.ell(96, 18, 5, 5, '#f7f3d0'); p.rect(88, 8, 2, 30, '#6b4a2a'); p.rect(72, 22, 36, 2, '#6b4a2a');
+    for (let y = 66; y < 100; y++) p.rect(0, y, 180, 1, y % 8 === 0 ? '#6b4528' : '#8b5a2b');
+    stamp(p, SPR.armchair(), 60, 48); stamp(p, person({ ...playerParams({}, true), prop: 'book', propC: '#a8322d' }), 76, 46);
+    stamp(p, SPR.table(64), 104, 62); stamp(p, SPR.candle(), 124, 56); stamp(p, SPR.bookPile(2), 10, 74); stamp(p, SPR.bookPile(4), 140, 76);
+    p.px(128, 54, '#ffd84a'); p.px(128, 53, '#ff9a2a');
+  } else {
+    p.rect(0, 0, 180, 100, '#2a2340');
+    for (let i = 0; i < 30; i++) p.px(hash(i, 1, 5) * 180, hash(i, 2, 5) * 100, '#c8d0f0');
+    for (const [x, y, r] of [[90, 44, 46], [40, 60, 26], [140, 60, 26]]) p.ell(x, y, r, r * 0.7, '#f4efe2');
+    stamp(p, half(giant()), 106, 6);
+    stamp(p, person({ hat: 'helm', hatC: '#dde4ee', plume: '#c43a2e', armour: { c: '#dde4ee', dark: '#8a97ab', shine: true }, lower: '#8a97ab', prop: 'lance', pennant: '#c43a2e', shield: { c: '#2f6ab0', mark: 'cross', markC: GOLD, shape: 'heater' } }), 44, 32);
+    stamp(p, person(NPC_PARAMS.dulcinea || { hat: 'flowers', hair: '#f5c542', hairStyle: 'long', top: '#f2b8c8', lower: '#f2b8c8', skirt: true }), 12, 34);
+  }
+}, false));
+function storyPage(k) {
+  return (boxY) => {
+    const x = 70, y = HUD_H + 14, w = 372, h = Math.min(216, boxY - y - 10);
+    ctx.fillStyle = '#efe4cc'; ctx.fillRect(x, y, w, h); ctx.strokeStyle = '#8b5a2b'; ctx.lineWidth = 3; ctx.strokeRect(x + 1.5, y + 1.5, w - 3, h - 3); ctx.lineWidth = 1;
+    const s = STORY(k), sc = 2; drawSprite(ctx, s, 256 - s.w * sc / 2, y + 8, sc);
+  };
+}
+// El Libro can be talked to for a hint (Areas 1-2)
+const _libroP = { kind: 'libroP', npc: false, z: -1, draw() {}, talk: () => talkLibro() };
+function libroProxy() { const L = Game.libro; _libroP.x = L.x; _libroP.y = L.y + 40; _libroP.hit = { x: L.x - 22, y: L.y - 20, w: 44, h: 64 }; return _libroP; }
+async function talkLibro() {
+  const I = Game.inv, a = (Game.scr && Game.scr.area) || 1;
+  const H = a === 1 ? (
+    !I.lanza || !I.escudo ? ['La lanza y el escudo están en el patio, al este de la biblioteca.', 'The lance and the shield are in the courtyard, east of the library.'] :
+    !F.atticOpen && !I.llave ? ['¿La llave del desván? Pregunta en la cocina, al oeste.', 'The attic key? Ask in the kitchen, to the west.'] :
+    I.llave && !F.atticOpen ? ['¡Tienes la llave! La puerta del desván está arriba, en la biblioteca.', 'You have the key! The attic door is at the top of the library.'] :
+    F.atticOpen && !F.chestOpen ? ['Sube al desván. ¡Hay un cofre!', 'Go up to the attic. There is a chest!'] :
+    I.yelmo && !I.carton ? ['El yelmo no tiene visera. Busca cartón en el desván.', 'The helmet has no visor. Look for cardboard in the attic.'] :
+    I.yelmo && I.carton ? ['Combina el yelmo y el cartón: [C] → Mochila.', 'Combine the helmet and the cardboard: [C] → Bag.'] :
+    !F.rocinante ? ['Tu caballo necesita un nombre. Está en el establo, en el patio.', 'Your horse needs a name. He is in the stable, in the courtyard.'] :
+    !F.secretOpen ? ['Lee la página del suelo... y mira los libros de la estantería, a la derecha.', 'Read the page on the floor... and look at the books on the shelf, on the right.'] :
+    !F.cellarDone ? ['Baja al sótano por la puerta secreta. ¡Hay monstruos!', 'Go down to the cellar through the secret door. There are monsters!'] :
+    !I.espada ? ['Abre el cofre del sótano.', 'Open the chest in the cellar.'] :
+    !F.named ? ['Ve a la calle, al este del patio. Habla con el carro... digo, ¡míralo!', 'Go to the street, east of the courtyard. Look at the cart!'] :
+    ['Sal al camino, al este. ¡La aventura empieza!', 'Go out to the road, to the east. The adventure begins!']
+  ) : (
+    !F.askedKnight && Game.scrId === '2A' ? ['Sigue el camino, al este. ¡Mira, un castillo!', 'Follow the road, to the east. Look, a castle!'] :
+    !F.askedKnight ? ['El señor del castillo está en el comedor: entra por la puerta grande del patio.', 'The lord of the castle is in the dining hall: go in through the big gate of the courtyard.'] :
+    !F.readMenu ? ['Lee la pizarra en la pared del comedor.', 'Read the board on the wall of the dining hall.'] :
+    !F.dinner ? ['Pide la cena al ventero: «Quisiera...» y «por favor».', 'Order dinner from the innkeeper: "Quisiera..." and "por favor".'] :
+    !F.vigilDone ? ['La capilla está al este del patio. ¡Vela tus armas!', 'The chapel is east of the courtyard. Keep vigil over your arms!'] :
+    ['¡Al este, al camino!', 'To the east, to the road!']
+  );
+  await say('libro', H[0], H[1]);
 }
 function sparkle(x, y) { return { kind: 'fx', x, y, t: 0, z: 9998, update(dt) { this.t += dt; if (this.t > 1) this.dead = true; }, draw(ox, oy) { for (let i = 0; i < 6; i++) { const a = i * 1.05 + this.t * 3, r = 10 + this.t * 26; drawSprite(ctx, SPARK, this.x + Math.cos(a) * r - 4 + ox, this.y + Math.sin(a) * r - 4 + oy + HUD_H - 20, 1); } } }; }
 
@@ -112,7 +173,12 @@ SCREENS['1A'] = {
     zone(354, 40, 28, 30, () => goTo('1E', 248, 344, 'up'), { hidden: () => !F.atticOpen }),
     { kind: 'puzzle', x: 384, y: 0, z: 1, hit: { x: 384, y: 30, w: 96, h: 44 }, look: lookPuzzle, draw(ox, oy) {
       if (F.secretOpen) { drawSprite(ctx, sprite('secretDoor'), 416 + ox, oy + HUD_H, 1); return; }
-      BOOKS.forEach((b, i) => { const x = 390 + i * 18 + ox, inn = (F.pushed || []).includes(i); ctx.fillStyle = OUT; ctx.fillRect(x - 1, 42 + oy + HUD_H + (inn ? 2 : 0), 8, inn ? 15 : 19); ctx.fillStyle = b.c; ctx.fillRect(x, 43 + oy + HUD_H + (inn ? 2 : 0), 6, inn ? 13 : 17); ctx.fillStyle = GOLD; ctx.fillRect(x + 2, 47 + oy + HUD_H + (inn ? 2 : 0), 2, 2); });
+      const glow = F.readPage && Math.floor(Game.time * 3) % 2;
+      BOOKS.forEach((b, i) => { const x = 389 + i * 18 + ox, inn = (F.pushed || []).includes(i), y = 40 + oy + HUD_H + (inn ? 4 : 0), h = inn ? 16 : 22;
+        ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(x + 2, y + h, 8, 3);
+        ctx.fillStyle = glow && !inn ? '#fff2a8' : OUT; ctx.fillRect(x - 1, y - 1, 10, h + 2);
+        ctx.fillStyle = b.c; ctx.fillRect(x, y, 8, h); ctx.fillStyle = shade(b.c, 0.3); ctx.fillRect(x, y, 2, h); ctx.fillStyle = shade(b.c, -0.3); ctx.fillRect(x + 6, y, 2, h);
+        ctx.fillStyle = GOLD; ctx.fillRect(x + 2, y + 4, 4, 2); ctx.fillRect(x + 2, y + h - 6, 4, 2); });
     } },
     zone(420, 40, 24, 30, async () => {
       if (!(INV.lanza && INV.escudo)) { Game.player.y += 18; await say('libro', '¡Espera! No tienes {la lanza|lanza} y {el escudo|escudo}. Busca en el patio.', "Wait! You don't have the lance and the shield. Look in the courtyard."); return; }
