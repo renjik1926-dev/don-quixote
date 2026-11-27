@@ -8,7 +8,7 @@ Please mark anything that sounds wrong or too hard for beginners.
 |-----|---------|---------|
 | narr | Es de noche. Don Quijote y Sancho llegan a El Toboso, el pueblo de Dulcinea. | It's night. Don Quijote and Sancho arrive at El Toboso, Dulcinea's village. |
 | quijote | Sancho, ve al pueblo. Busca **el palacio** de mi señora Dulcinea. | Sancho, go into the village. Look for the palace of my lady Dulcinea. |
-| sancho | (¡Ay! ¡Yo nunca veo a Dulcinea! ¿Cómo es ella?) Señor... ¿cómo es su señora? | (Oh! I've never seen Dulcinea! What is she like?) Sir... what is your lady like? |
+| sancho | (¡Ay! ¡Yo no conozco a Dulcinea! ¿Cómo es ella?) Señor... ¿cómo es su señora? | (Oh! I don't know Dulcinea! What is she like?) Sir... what is your lady like? |
 | quijote | Es **alta** y muy **hermosa**. Es **joven**. | She is tall and very beautiful. She is young. |
 | quijote | Tiene **el pelo** **rubio**, ¡de oro! Y tiene **los ojos** verdes, como esmeraldas. | She has blonde hair, like gold! And she has green eyes, like emeralds. |
 | quijote | **Su** nombre es Dulcinea. Pero en el pueblo, se llama Aldonza Lorenzo: es la **hija** de Lorenzo Corchuelo. | Her name is Dulcinea. But in the village, she is called Aldonza Lorenzo: she is the daughter of Lorenzo Corchuelo. |
@@ -32,7 +32,7 @@ Please mark anything that sounds wrong or too hard for beginners.
 | narr | La labradora se va... y pierde **su** cinta rosa. | The farm girl rides off... and loses her pink ribbon. |
 | quijote | ¡Ay, Sancho! ¡Los encantadores me odian! Convierten a mi Dulcinea en una labradora... ¡solo para mí! | Oh, Sancho! The enchanters hate me! They turn my Dulcinea into a farm girl... just for me! |
 | quijote | Juro una cosa: voy a buscar la manera de liberar a Dulcinea. ¡A Barcelona! | I swear one thing: I am going to find the way to free Dulcinea. To Barcelona! |
-| sancho | (Ay, ay, ay... ¿Qué hago yo ahora?) Sí, señor... a Barcelona. | (Oh dear... What have I done?) Yes, sir... to Barcelona. |
+| sancho | (Ay, ay, ay... ¿Qué hago yo ahora?) Sí, señor... a Barcelona. | (Oh dear... What do I do now?) Yes, sir... to Barcelona. |
 | banner | Otra vez eres Don Quijote | You are Don Quijote again |
 | quijote | ¡Mi pobre Dulcinea, encantada! | My poor Dulcinea, enchanted! |
 | alonso/quijote | Es **el mojón**. Dice: «Barcelona: 60 leguas». ¡Muy lejos! | It's the milestone. It says: "Barcelona: 60 leagues". Very far! |
@@ -74,8 +74,9 @@ Please mark anything that sounds wrong or too hard for beginners.
 | tile/option | Sancho: «Y ____, ¡como esmeraldas!» | Sancho: "And she has green eyes, like emeralds!" |
 | tile/option | es | is |
 | tile/option | tiene | has |
-| tile/option | verde | green |
-| tile/option | viejos | old |
+| tile/option | verdes | green (pl.) |
+| tile/option | verde | green (sing.) |
+| tile/option | «Los ojos» es plural: «verdes». | "Los ojos" is plural: "verdes". |
 | tile/option | Tiene los ojos verdes: «tiene» + «los ojos» + «verdes». | She has green eyes: "tiene" + "los ojos" + "verdes". |
 | tile/option | Sancho... yo veo los ojos negros. ¡Y huele a ajo! | Sancho... I see black eyes. And she smells of garlic! |
 

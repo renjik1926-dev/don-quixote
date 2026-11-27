@@ -27,7 +27,7 @@ Please mark anything that sounds wrong or too hard for beginners.
 | quijote | Ahora, amigos, vayan ustedes a El Toboso y saluden a mi señora Dulcinea. | Now, friends, go to El Toboso and greet my lady Dulcinea. |
 | gines | ¿A El Toboso? ¡Ja! ¡Nosotros no vamos a El Toboso! ¡Piedras, amigos! | To El Toboso? Ha! We're not going to El Toboso! Stones, friends! |
 | narr | Los galeotes corren a la sierra... ¡y Ginés de Pasamonte **roba** el burro de Sancho! | The galley slaves run to the mountains... and Ginés de Pasamonte steals Sancho's donkey! |
-| sancho | ¡Mi Rucio! ¡Ginés tiene mi Rucio! ¡**Asustado** estoy, señor! | My Rucio! Ginés has my Rucio! I am scared, sir! |
+| sancho | ¡Mi Rucio! ¡Ginés tiene mi Rucio! ¡Estoy muy **asustado**, señor! | My Rucio! Ginés has my Rucio! I am very scared, sir! |
 | quijote | ¡Vamos a la sierra, Sancho! ¡Un caballero siempre ayuda a su escudero! | Let's go to the mountains, Sancho! A knight always helps his squire! |
 | alonso/quijote | No puedo saltar tan lejos. | I can't jump that far. |
 | quijote | ¡**Lanzo** **la cadena** al poste! | I throw the chain to the post! |

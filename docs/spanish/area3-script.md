@@ -22,7 +22,7 @@ Please mark anything that sounds wrong or too hard for beginners.
 | quijote | ¡No soy Quijano! Soy Don Quijote de la Mancha. | I'm not Quijano! I am Don Quijote of La Mancha. |
 | teresa | ¿Una ínsula? ¡Ja! Sancho, tú estás loco. Pero... toma **la alforja**. | An island? Ha! Sancho, you're crazy. But... take the saddlebag. |
 | teresa | El pan y el queso están en la mesa. La cebolla está en la pared de la casa. | The bread and cheese are on the table. The onion is on the wall of the house. |
-| teresa | Sancho, tu **hija** y tu **esposa** te esperan. ¡Vuelve pronto! | Sancho, your daughter and your wife are waiting for you. Come back soon! |
+| teresa | Sancho, tu **hija** y yo, tu **esposa**, te esperamos. ¡Vuelve pronto! | Sancho, your daughter and I, your wife, are waiting for you. Come back soon! |
 | alonso/quijote | Ya está en la alforja. | It's already in the saddlebag. |
 | sanchica | ¡A la izquierda! ¡A la derecha! ¡Ja, ja! ¡Adiós, papá! | To the left! To the right! Ha ha! Bye, dad! |
 | sanchica | ¡Hola! Yo soy Sanchica. ¿Usted es un caballero de verdad? | Hi! I'm Sanchica. Are you a real knight? |
@@ -38,7 +38,7 @@ Please mark anything that sounds wrong or too hard for beginners.
 | alonso/quijote | El letrero dice: Molinos al norte, río al sur, El Toboso al este, casa de Sancho al oeste. | The sign says: windmills north, river south, El Toboso east, Sancho's house west. |
 | sancho | ¡Ay! El viento rompe el letrero. ¿Usted lo arregla, señor? | Oh! The wind breaks the sign. Will you fix it, sir? |
 | quijote | Claro. Mira: allí, arriba, hay molinos... y abajo, agua. | Of course. Look: up there, there are windmills... and down below, water. |
-| choose | ¿Dónde está «…»? | Where does "…" go? |
+| choose | ¿Dónde está «…»? (¿Dónde están «MOLINOS»?) | Where does "…" go? |
 | sancho | Hmm... no, señor. Mire bien: ¿dónde está? | Hmm... no, sir. Look carefully: where is it? |
 | sancho | ¡Bien! Ahora sabemos el camino: ¡al norte, a los molinos! | Good! Now we know the way: north, to the windmills! |
 | sancho | ¿Adónde vamos, señor? Primero, el letrero. | Where are we going, sir? First, the sign. |

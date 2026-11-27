@@ -20,7 +20,7 @@ Please mark anything that sounds wrong or too hard for beginners.
 | sancho | (Todos conocen a mi señor... ¡Qué raro!) | (Everybody knows my master... How strange!) |
 | narr | Después de muchos días, Don Quijote y Sancho llegan a Barcelona. | After many days, Don Quijote and Sancho arrive in Barcelona. |
 | sancho | ¡Qué **ciudad** tan grande! ¡Y cuánta gente! | What a big city! And so many people! |
-| quijote | Y allí, Sancho... ¡el **mar**! ¡Nunca veo el mar! | And there, Sancho... the sea! I've never seen the sea! |
+| quijote | Y allí, Sancho... ¡el **mar**! ¡Es la primera vez que veo el mar! | And there, Sancho... the sea! It's the first time I've seen the sea! |
 | banner | Misión: La Blanca Luna | Quest: The White Moon |
 | ciudadano | ¡Mira! ¡Es Don Quijote, el del libro! ¡Bienvenido a Barcelona! | Look! It's Don Quijote, from the book! Welcome to Barcelona! |
 | ciudadana | ¿Usted es el famoso caballero? ¡Leo su libro todas las noches! | Are you the famous knight? I read your book every night! |

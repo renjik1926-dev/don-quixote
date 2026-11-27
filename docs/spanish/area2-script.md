@@ -86,7 +86,7 @@ Please mark anything that sounds wrong or too hard for beginners.
 | cocinera | ¿Mágica? ¡Ja! ¿Y qué necesita usted? | Magic? Ha! And what do you need? |
 | quijote | Necesito **aceite**, **sal**, **romero**... y **una botella**. | I need oil, salt, rosemary... and a bottle. |
 | cocinera | Aquí hay aceite y sal. El romero está en el patio. Y la botella... ¡busque usted en la cocina! | Here there is oil and salt. The rosemary is in the courtyard. And the bottle... look in the kitchen! |
-|  | cocinera | Necesito  |
+|  | cocinera | Usted necesita  |
 | cocinera | Muy bien. Mezclo el aceite, la sal y el romero... ¡Listo! | Very good. I mix the oil, the salt and the rosemary... Ready! |
 | quijote | ¡Con este bálsamo, un caballero nunca muere! | With this balsam, a knight never dies! |
 | cocinera | ...Claro, señor. Claro. | ...Of course, sir. Of course. |
@@ -97,7 +97,7 @@ Please mark anything that sounds wrong or too hard for beginners.
 | narr | Don Quijote pone la armadura en la pila del agua... digo, en el altar. | Don Quijote puts his armour in the water trough... I mean, on the altar. |
 | libro | ¡Cuidado! Vienen caballeros rivales. ¡Defiende tu armadura! Y... ¡no toques a las **mulas**! | Careful! Rival knights are coming. Defend your armour! And... don't touch the mules! |
 | libro | ¡Ay, no! ¡Los caballeros rivales tienen tu armadura! | Oh no! The rival knights have your armour! |
-| narr | Don Quijote corre tras ellos y recupera su armadura. La noche empieza otra vez. | Don Quijote runs after them and gets his armour back. The night starts again. |
+| narr | Don Quijote corre tras ellos y recupera su armadura. ¡Otra vez! | Don Quijote runs after them and gets his armour back. Again! |
 | libro | ¡Bien! Pero vienen más... | Good! But more are coming... |
 | narr | Pasa la noche. Llega el ventero con su libro de cuentas. Las doncellas traen velas. | The night passes. The innkeeper arrives with his account book. The ladies bring candles. |
 | ventero | Arrodíllese usted, señor. | Kneel, sir. |

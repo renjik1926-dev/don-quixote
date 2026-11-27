@@ -89,7 +89,7 @@ Please mark anything that sounds wrong or too hard for beginners.
 | tile/option | 0,2,5 | 1,4,5 |
 | tile/option | «El Rucio» es masculino: «pequeño». | "El Rucio" is masculine: "pequeño". |
 | tile/option | «más pequeño que» o «menos grande que». | "más pequeño que" or "menos grande que". |
-| tile/option | ¡Pero el Rucio es más simpático! | But el Rucio is nicer! |
+| tile/option | Sí, el Rucio es más pequeño que Rocinante... ¡pero es más simpático! | Yes, el Rucio is smaller than Rocinante... but he is nicer! |
 
 ## El Cuaderno: Area 4 journal entries
 
