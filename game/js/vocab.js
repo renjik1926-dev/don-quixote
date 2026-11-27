@@ -113,7 +113,7 @@ Object.assign(VOCAB, {
   sal: { es: 'la sal', en: 'the salt', ex: ['Un poco de sal, por favor.', 'A little salt, please.'] },
   romero: { es: 'el romero', en: 'the rosemary', ex: ['El romero está en el patio.', 'The rosemary is in the courtyard.'] },
   noche: { es: 'la noche', en: 'the night', ex: ['Toda la noche, Quijote vela sus armas.', 'All night, Quijote watches over his arms.'] },
-  luna: { es: 'la luna', en: 'the moon', ex: ['La luna está muy bonita.', 'The moon is very pretty.'] },
+  luna: { es: 'la luna', en: 'the moon', ex: ['La luna está muy bonita.', 'The moon is very pretty.'], core: 7 },
   estrellas: { es: 'las estrellas', en: 'the stars', ex: ['Hay muchas estrellas en La Mancha.', 'There are many stars in La Mancha.'] },
   velar: { es: 'velar las armas', en: 'to keep vigil over one\'s arms', kind: 'verb', ex: ['Un caballero vela sus armas toda la noche.', 'A knight keeps vigil over his arms all night.'] },
   pagar: { es: 'pagar', en: 'to pay', kind: 'verb', ex: ['¡Usted no paga la cena!', "You're not paying for the dinner!"] },
@@ -272,4 +272,34 @@ Object.assign(VOCAB, {
   cinta: { es: 'la cinta', en: 'the ribbon', ex: ['La labradora pierde su cinta.', 'The farm girl loses her ribbon.'] },
   encantada: { es: 'encantado / encantada', en: 'enchanted', ex: ['¡Dulcinea está encantada!', 'Dulcinea is enchanted!'] },
   amanecer2: { es: 'amanece', en: 'day is breaking', kind: 'verb', ex: ['Ya amanece en El Toboso.', 'Day is breaking in El Toboso.'] },
+});
+// ================= ÁREA 7 — EL CABALLERO DE LA BLANCA LUNA =================
+Object.assign(VOCAB, {
+  mar: { es: 'el mar', en: 'the sea', ex: ['¡Mira, Sancho! ¡El mar!', 'Look, Sancho! The sea!'], core: 7 },
+  playa: { es: 'la playa', en: 'the beach', ex: ['El duelo es en la playa.', 'The duel is on the beach.'], core: 7 },
+  arena: { es: 'la arena', en: 'the sand', ex: ['La arena está fría por la noche.', 'The sand is cold at night.'], core: 7 },
+  ola: { es: 'la ola', en: 'the wave', ex: ['Las olas son grandes.', 'The waves are big.'], core: 7 },
+  barco: { es: 'el barco', en: 'the ship, the boat', ex: ['En el puerto hay muchos barcos.', 'There are many ships in the port.'], core: 7 },
+  ciudad: { es: 'la ciudad', en: 'the city', ex: ['Barcelona es una ciudad muy grande.', 'Barcelona is a very big city.'], core: 7 },
+  puerto: { es: 'el puerto', en: 'the port', ex: ['Las galeras están en el puerto.', 'The galleys are in the port.'], core: 7 },
+  prometer: { es: 'prometer', en: 'to promise', kind: 'verb', ex: ['Prometo volver a casa.', 'I promise to go back home.'], core: 7 },
+  volver: { es: 'volver', en: 'to go back, to return', kind: 'verb', ex: ['Voy a volver a mi pueblo.', 'I am going to go back to my village.'], core: 7 },
+  irA: { es: 'ir a + verbo', en: 'going to + verb (near future)', kind: 'grammar', ex: ['Voy a volver a casa.', 'I am going to go back home.'], core: 7 },
+  tenerQue: { es: 'tener que + verbo', en: 'to have to + verb', kind: 'grammar', ex: ['Usted tiene que volver a su casa.', 'You have to go back to your house.'], core: 7 },
+  // two-part commands
+  defiendeYAtaca: { es: '¡Defiende y luego ataca!', en: 'Defend, then attack!', kind: 'cmd', ex: ['¡Defiende y luego ataca, señor!', 'Defend, then attack, sir!'] },
+  esquivaIzq: { es: '¡Esquiva a la izquierda!', en: 'Dodge to the left!', kind: 'cmd', ex: ['¡Esquiva a la izquierda! — ◀ + [SHIFT]', 'Dodge to the left! — ◀ + [SHIFT]'] },
+  esquivaDer: { es: '¡Esquiva a la derecha!', en: 'Dodge to the right!', kind: 'cmd', ex: ['¡Esquiva a la derecha! — ▶ + [SHIFT]', 'Dodge to the right! — ▶ + [SHIFT]'] },
+  cargaAzul: { es: '¡Carga al azul!', en: 'Charge at the blue!', kind: 'cmd', ex: ['¡Carga al azul! — [F] cuando el escudo es azul.', 'Charge at the blue! — [F] when the shield is blue.'] },
+  cargaRojo: { es: '¡Carga al rojo!', en: 'Charge at the red!', kind: 'cmd', ex: ['¡Carga al rojo!', 'Charge at the red!'] },
+  cargaAmarillo: { es: '¡Carga al amarillo!', en: 'Charge at the yellow!', kind: 'cmd', ex: ['¡Carga al amarillo!', 'Charge at the yellow!'] },
+  // extras
+  naranja: { es: 'la naranja', en: 'the orange', ex: ['Las naranjas cuestan dos maravedís.', 'The oranges cost two maravedís.'] },
+  cuesta: { es: '¿Cuánto cuesta?', en: 'How much does it cost?', kind: 'phrase', ex: ['—¿Cuánto cuesta? —Dos maravedís.', '—How much is it? —Two maravedís.'] },
+  tela: { es: 'la tela', en: 'the cloth, the fabric', ex: ['¿De qué color quiere la tela?', 'What colour would you like the cloth?'] },
+  imprenta: { es: 'la imprenta', en: 'the printing press, the print shop', ex: ['En la imprenta imprimen libros.', 'In the print shop they print books.'] },
+  marinero: { es: 'el marinero', en: 'the sailor', kind: 'person', ex: ['El marinero trabaja en el barco.', 'The sailor works on the ship.'] },
+  vencer: { es: 'vencer', en: 'to defeat, to win', kind: 'verb', ex: ['Si yo venzo, usted vuelve a casa.', 'If I win, you go back home.'] },
+  duelo: { es: 'el duelo', en: 'the duel', ex: ['Mañana es el duelo en la playa.', 'Tomorrow is the duel on the beach.'] },
+  famoso: { es: 'famoso / famosa', en: 'famous', ex: ['¡Usted es el famoso Don Quijote!', 'You are the famous Don Quijote!'] },
 });

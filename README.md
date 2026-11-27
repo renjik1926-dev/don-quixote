@@ -3,7 +3,7 @@
 A short top-down pixel-art adventure for the browser that retells *Don Quijote* in eight
 scenes and teaches beginner-to-intermediate Spanish (Spanish class project, ASU).
 
-**Status:** Areas 1–6 (La Biblioteca, La Venta, Los Molinos, El Yelmo de Mambrino, Los Galeotes, La Dulcinea Encantada) are playable from start to finish. Areas 7–8 are designed, not built yet.
+**Status:** Areas 1–7 are playable from start to finish. Area 8 are designed, not built yet.
 
 ## Play
 
@@ -61,6 +61,7 @@ To view the design board: `python -m http.server 8000`, then open <http://localh
 | `js/area4.js` | Area 4: rain, sheep armies (colour and size commands), the barber, comparatives, the helmet |
 | `js/area5.js` | Area 5: prisoners (preterite, estar + emotion), guards, stone ambush (¡Cúbrete! ¡Agáchate! ¡Salta! ¡Corre!), chain swings, Ginés |
 | `js/area6.js` | Area 6: play as Sancho; family clues at night windows; ser/tener description duel |
+| `js/area7.js` | Area 7: Barcelona market and port, the print shop, the White Moon duel, the promise (ir a / tener que) |
 | `dev/harness.js` | dev-only helpers for automated playtests in the browser console |
 | `js/main.js` | game loop and title screen |
 

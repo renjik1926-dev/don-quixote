@@ -128,6 +128,7 @@ function buildExterior(map, theme, palIn) {
       if (base === 'x') { p.rect(ox, oy, 32, 32, '#140e0a'); for (let i = 0; i < 6; i++) p.rect(ox + hash(i, ox, oy) * 28, oy + hash(oy, i, ox) * 28, 3, 2, '#2a1e16'); }
       else if (base === 'w') groundWater(p, ox, oy, { water: pal.water || '#3a8ad8' });
       else if (base === 'b') { groundWater(p, ox, oy, { water: pal.water || '#3a8ad8' }); p.sRect(ox, oy + 2, 32, 28, '#8b6a44', 0.6); for (let x = ox + 4; x < ox + 32; x += 6) p.line(x, oy + 3, x, oy + 28, '#6b4a2a'); }
+      else if (base === 'a') { for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) { const n = hash(ox + x >> 1, oy + y >> 1, 21), m = hash(ox + x, oy + y, 22); p.px(ox + x, oy + y, m > 0.97 ? '#c8b07a' : n > 0.7 ? '#efdca8' : '#e6d29c'); } }
       else if (base === '=') groundPath(p, ox, oy, pal);
       else if (base === ',') groundFlowers(p, ox, oy, pal, 5);
       else if (base === 'g') groundGrass(p, ox, oy, pal, 5);
