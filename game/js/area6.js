@@ -41,7 +41,7 @@ SCREENS['6A'] = {
     await wait(0.4);
     await say('narr', 'Es de noche. Don Quijote y Sancho llegan a El Toboso, el pueblo de Dulcinea.', "It's night. Don Quijote and Sancho arrive at El Toboso, Dulcinea's village.");
     await say('quijote', 'Sancho, ve al pueblo. Busca {el palacio|palacio} de mi señora Dulcinea.', 'Sancho, go into the village. Look for the palace of my lady Dulcinea.');
-    await say('sancho', '(¡Ay! ¡Yo nunca veo a Dulcinea! ¿Cómo es ella?) Señor... ¿cómo es su señora?', "(Oh! I've never seen Dulcinea! What is she like?) Sir... what is your lady like?");
+    await say('sancho', '(¡Ay! ¡Yo no conozco a Dulcinea! ¿Cómo es ella?) Señor... ¿cómo es su señora?', "(Oh! I don't know Dulcinea! What is she like?) Sir... what is your lady like?");
     DREAM.on = true;
     await say('quijote', 'Es {alta|alto} y muy {hermosa|hermoso}. Es {joven|joven}.', 'She is tall and very beautiful. She is young.');
     await say('quijote', 'Tiene {el pelo|pelo} {rubio|rubio}, ¡de oro! Y tiene {los ojos|ojos} verdes, como esmeraldas.', 'She has blonde hair, like gold! And she has green eyes, like emeralds.');
@@ -138,8 +138,8 @@ const DUEL = [
   { final: ['¡Tiene el pelo rubio, de oro!', 'She has blonde hair, like gold!'], prompt: ['Sancho: «____, ¡de oro!»', 'Sancho: "She has blonde hair, like gold!"'], tiles: [['Es', 'is'], ['Tiene', 'has'], ['el pelo', 'the hair'], ['los ojos', 'the eyes'], ['rubio', 'blonde'], ['rubia', 'blonde (f.)']], slots: 3,
     check: p => p.join() === '1,2,4', hint: p => p[2] === 5 ? ['«El pelo» es masculino: «rubio».', '"El pelo" is masculine: "rubio".'] : ['Con el pelo, usa «tiene»: tiene el pelo rubio.', 'With hair, use "tiene": tiene el pelo rubio.'],
     real: ['¿Rubio? Yo veo el pelo {moreno|moreno}... y {una cinta|cinta} rosa.', 'Blonde? I see dark hair... and a pink ribbon.'] },
-  { final: ['¡Y tiene los ojos verdes, como esmeraldas!', 'And she has green eyes, like emeralds!'], prompt: ['Sancho: «Y ____, ¡como esmeraldas!»', 'Sancho: "And she has green eyes, like emeralds!"'], tiles: [['es', 'is'], ['tiene', 'has'], ['los ojos', 'the eyes'], ['el pelo', 'the hair'], ['verde', 'green'], ['viejos', 'old']], slots: 3,
-    check: p => p.join() === '1,2,4', hint: ['Tiene los ojos verdes: «tiene» + «los ojos» + «verdes».', 'She has green eyes: "tiene" + "los ojos" + "verdes".'],
+  { final: ['¡Y tiene los ojos verdes, como esmeraldas!', 'And she has green eyes, like emeralds!'], prompt: ['Sancho: «Y ____, ¡como esmeraldas!»', 'Sancho: "And she has green eyes, like emeralds!"'], tiles: [['es', 'is'], ['tiene', 'has'], ['los ojos', 'the eyes'], ['el pelo', 'the hair'], ['verdes', 'green (pl.)'], ['verde', 'green (sing.)']], slots: 3,
+    check: p => p.join() === '1,2,4', hint: p => p[2] === 5 ? ['«Los ojos» es plural: «verdes».', '"Los ojos" is plural: "verdes".'] : ['Tiene los ojos verdes: «tiene» + «los ojos» + «verdes».', 'She has green eyes: "tiene" + "los ojos" + "verdes".'],
     real: ['Sancho... yo veo los ojos negros. ¡Y huele a ajo!', 'Sancho... I see black eyes. And she smells of garlic!'] },
 ];
 async function theTrick() {
@@ -164,7 +164,7 @@ async function theTrick() {
   give('cinta'); await found('cinta', 'cinta', 'la cinta de Dulcinea', "Dulcinea's ribbon");
   await say('quijote', '¡Ay, Sancho! ¡Los encantadores me odian! Convierten a mi Dulcinea en una labradora... ¡solo para mí!', 'Oh, Sancho! The enchanters hate me! They turn my Dulcinea into a farm girl... just for me!');
   await say('quijote', 'Juro una cosa: voy a buscar la manera de liberar a Dulcinea. ¡A Barcelona!', 'I swear one thing: I am going to find the way to free Dulcinea. To Barcelona!');
-  await say('sancho', '(Ay, ay, ay... ¿Qué hago yo ahora?) Sí, señor... a Barcelona.', '(Oh dear... What have I done?) Yes, sir... to Barcelona.');
+  await say('sancho', '(Ay, ay, ay... ¿Qué hago yo ahora?) Sí, señor... a Barcelona.', '(Oh dear... What do I do now?) Yes, sir... to Barcelona.');
   F.trickDone = 1; F.playSancho = 0; placeFollowers(Game.player.x, Game.player.y);
   await banner('Otra vez eres Don Quijote', 'You are Don Quijote again', 2.4);
 }
@@ -186,7 +186,7 @@ SCREENS['6D'] = {
   onEnter: theTrick,
   make: () => [
     { ...npc('quijoteN', 160, 196, { dir: 'right', talk: async () => { await say('quijote', '¡Mi pobre Dulcinea, encantada!', 'My poor Dulcinea, enchanted!'); } }), hidden: () => !F.playSancho },
-    ...[['labr1', 330, 186], ['labr2', 380, 170], ['labr3', 380, 214]].map(([k, x, y], i) => ({ kind: 'rider', x, y, z: y, look: async () => { await say(who(), ['Es baja y morena. Es {joven|joven}.', 'Es {vieja|viejo}? No... es joven, con un pañuelo.', 'Es alta y está contenta.'][i], ["She's short and dark-haired. She's young.", 'Is she old? No... she\'s young, with a headscarf.', "She's tall and she's happy."][i]); }, hit: { x: x - 24, y: y - 70, w: 48, h: 72 },
+    ...[['labr1', 330, 186], ['labr2', 380, 170], ['labr3', 380, 214]].map(([k, x, y], i) => ({ kind: 'rider', x, y, z: y, look: async () => { await say(who(), ['Es baja y morena. Es {joven|joven}.', '¿Es {vieja|viejo}? No... es joven, con un pañuelo.', 'Es alta y está contenta.'][i], ["She's short and dark-haired. She's young.", 'Is she old? No... she\'s young, with a headscarf.', "She's tall and she's happy."][i]); }, hit: { x: x - 24, y: y - 70, w: 48, h: 72 },
       hidden: () => F.trickDone && LABR.x > 560,
       update(dt) { if (LABR.go) { LABR.x = Math.max(LABR.x, 0); this.x += 160 * dt; LABR.x = Math.max(LABR.x, this.x); } this.z = this.y; },
       draw(ox, oy) { if (F.trickDone && !LABR.go) return; const bob = Math.floor(Game.time * (LABR.go ? 10 : 2)) % 2; shadow(this.x + ox, this.y + oy, 18); drawSprite(ctx, BARBER_DONKEY_L, this.x - 24 + ox, this.y - 42 - bob + oy + HUD_H, 1); const f = npcFrame(k, 'left', 0); drawSprite(ctx, f, this.x - 16 + ox, this.y - f.h - 14 - bob + oy + HUD_H, 1); } })),

@@ -559,7 +559,8 @@ function areaEndCard(n, title, next) {
       const stars = Object.values(Game.words).reduce((a, w) => a + w.stars, 0);
       txt(`Palabras en total: ${Game.wordOrder.length}     Estrellas: ${stars} ★`, 130, y, COL.paper, 8);
       const ob = Object.keys(Game.obey).filter(c => Game.obey[c] && VOCAB[c]).map(c => VOCAB[c].es + '×' + Game.obey[c]);
-      txt('Órdenes obedecidas: ' + Object.values(Game.obey).reduce((a, b) => a + b, 0), 130, y + 16, COL.paper, 8);
+      const nOb = Object.values(Game.obey).reduce((a, b) => a + b, 0);
+      if (nOb) txt('Órdenes obedecidas: ' + nOb, 130, y + 16, COL.paper, 8);
       for (let i = 0; i < ob.length && i < 6; i += 2) txt(ob.slice(i, i + 2).join('  '), 130, y + 30 + (i / 2) * 12, COL.muted, 8);
       txt(next[0], 256, 270, COL.gold, 8, 'center');
       txt(next[1], 256, 284, COL.en, 8, 'center');
