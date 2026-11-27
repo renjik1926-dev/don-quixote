@@ -174,8 +174,8 @@ function guardFoe(x, y) {
 // hazards for the ambush
 function hazardArc(x, y) { return { kind: 'fx', x, y, t: 1.25, z: 9001, update(dt) { this.t -= dt; if (this.t <= 0) { this.dead = true; const P = Game.player; if (Math.hypot(P.x - x, P.y - y) < 26) { if (P.shield) { Audio2.sfx('block'); obeyDirect('cubrete'); } else hurtPlayer(1, { x, y: y - 10 }); } Game.ents.push(puff(x, y)); } },
   draw(ox, oy) { const k = 1 - this.t / 1.25; ctx.strokeStyle = 'rgba(255,80,50,.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x + ox, y + oy + HUD_H, 26 - k * 10, 9 - k * 3, 0, 0, 7); ctx.stroke(); ctx.lineWidth = 1; const sy = y - 200 * (1 - k); ctx.fillStyle = '#8a8278'; ctx.fillRect(x - 4 + ox, sy - 4 + oy + HUD_H - 20, 8, 8); } }; }
-function hazardLow(fromLeft, y) { const x0 = fromLeft ? -10 : 522; return { kind: 'fx', x: x0, y, vx: fromLeft ? 280 : -280, hitDone: false, z: 9001, update(dt) { this.x += this.vx * dt; const P = Game.player;
-  if (!this.hitDone && Math.abs(this.x - P.x) < 14 && Math.abs(this.y - P.y) < 22) { this.hitDone = true; if (P.dodge > 0) obeyDirect('agachate'); else hurtPlayer(1, this); }
+function hazardLow(fromLeft, y) { const x0 = fromLeft ? -10 : 522; return { kind: 'fx', x: x0, y, vx: fromLeft ? 230 : -230, hitDone: false, z: 9001, update(dt) { this.x += this.vx * dt; const P = Game.player;
+  if (!this.hitDone && Math.abs(this.x - P.x) < 14 && Math.abs(this.y - P.y) < 22) { this.hitDone = true; if (P.dodge > 0 || Game.time - (P.lastDodge ?? -9) < 0.5) obeyDirect('agachate'); else hurtPlayer(1, this); }  // a duck up to 0.5s early still counts
   if (this.x < -30 || this.x > 542) this.dead = true; }, draw(ox, oy) { ctx.fillStyle = '#8a8278'; ctx.fillRect(this.x - 5 + ox, this.y - 30 + oy + HUD_H, 10, 8); ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.fillRect(this.x - (this.vx > 0 ? 24 : -14) + ox, this.y - 27 + oy + HUD_H, 10, 2); } }; }
 function hazardRoll(fromLeft, y) { return { kind: 'fx', x: fromLeft ? -20 : 532, y, vx: fromLeft ? 190 : -190, a: 0, hitDone: false, z: y, update(dt) { this.x += this.vx * dt; this.a += dt * 8; const P = Game.player;
   if (!this.hitDone && Math.abs(this.x - P.x) < 18 && Math.abs(this.y - P.y) < 16) { this.hitDone = true; if (P.jump > 0) obeyDirect('salta'); else hurtPlayer(1, this); }
@@ -226,7 +226,7 @@ async function freeing() {
   F.ambushOn = 0; F.ambushDone = 1; Game.cmd = null; Audio2.play('night');
   await say('narr', 'Los galeotes corren a la sierra... ¡y Ginés de Pasamonte {roba|robar} el burro de Sancho!', 'The galley slaves run to the mountains... and Ginés de Pasamonte steals Sancho\'s donkey!');
   F.rucioStolen = 1;
-  await say('sancho', '¡Mi Rucio! ¡Ginés tiene mi Rucio! ¡{Asustado|asustado} estoy, señor!', 'My Rucio! Ginés has my Rucio! I am scared, sir!');
+  await say('sancho', '¡Mi Rucio! ¡Ginés tiene mi Rucio! ¡Estoy muy {asustado|asustado}, señor!', 'My Rucio! Ginés has my Rucio! I am very scared, sir!');
   await say('quijote', '¡Vamos a la sierra, Sancho! ¡Un caballero siempre ayuda a su escudero!', "Let's go to the mountains, Sancho! A knight always helps his squire!");
 }
 SCREENS['5C'] = {

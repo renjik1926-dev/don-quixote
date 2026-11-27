@@ -6,6 +6,8 @@ window.goto = async (x, y, dir) => { Game.player.x = x; Game.player.y = y; Game.
 window.use = async () => { await __press('ok', 0.1); };
 // answer choice menus with the given indexes (in order), advancing all other dialogue
 window.answer = async (idxs = [], max = 40) => { let ai = 0; for (let i = 0; i < max && (Game.modals.length || Game.busy); i++) { const m = Game.modals[0]; if (m && !m.es && m.sel !== undefined && !m.picked && ai < idxs.length) { m.sel = idxs[ai++]; await __press('ok'); } else { await __press('ok', 0.05); await __press('ok', 0.4); } } };
+// press through dialogue; on every choice menu, try options in turn (0, 1, 2, ...) until the script moves on
+window.guess = async (max = 200) => { let n = 0; for (let i = 0; i < max && (Game.modals.length || Game.busy); i++) { const m = Game.modals[Game.modals.length - 1]; if (m && !m.es && m.sel !== undefined && !m.picked) { m.sel = (n++) % 3; await __press('ok', 0.3); } else { await __press('ok', 0.05); await __step(0.35); } } return n; };
 // jump to the start of an area with everything from earlier areas
 window.startArea = async (n) => {
   newGame(); await __step(0.2); Game.modals.length = 0; Game.busy = 0; Game.timers = []; Game.fade = 0; Game.fadeTo = 0;
