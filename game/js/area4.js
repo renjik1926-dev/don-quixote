@@ -304,7 +304,7 @@ const ROUNDS = [
   { who: 'quijote', prompt: ['Quijote: «Rocinante es ____ el Rucio.»', 'Quijote: "Rocinante is bigger than el Rucio."'], tiles: [['menos', 'less'], ['más', 'more'], ['pequeño', 'small'], ['grande', 'big'], ['que', 'than'], ['negro', 'black']], slots: 3,
     check: p => p.join() === '1,3,4', hint: ['Rocinante es alto: «más grande que».', 'Rocinante is tall: "más grande que".'], say: ['¡Rocinante es más grande que el Rucio!', 'Rocinante is bigger than el Rucio!'] },
   { who: 'sancho', prompt: ['Sancho: «El Rucio es ____ Rocinante.» (2 respuestas)', 'Sancho: "El Rucio is smaller / less big than Rocinante." (2 answers)'], tiles: [['más', 'more'], ['menos', 'less'], ['pequeño', 'small'], ['pequeña', 'small (f.)'], ['grande', 'big'], ['que', 'than']], slots: 3,
-    check: p => ['0,2,5', '1,4,5'].includes(p.join()), hint: p => p[1] === 3 ? ['«El Rucio» es masculino: «pequeño».', '"El Rucio" is masculine: "pequeño".'] : ['«más pequeño que» o «menos grande que».', '"más pequeño que" or "menos grande que".'], say: ['¡Pero el Rucio es más simpático!', 'But el Rucio is nicer!'] },
+    check: p => ['0,2,5', '1,4,5'].includes(p.join()), hint: p => p[1] === 3 ? ['«El Rucio» es masculino: «pequeño».', '"El Rucio" is masculine: "pequeño".'] : ['«más pequeño que» o «menos grande que».', '"más pequeño que" or "menos grande que".'], say: ['Sí, el Rucio es más pequeño que Rocinante... ¡pero es más simpático!', 'Yes, el Rucio is smaller than Rocinante... but he is nicer!'] },
 ];
 async function argument() {
   if (F.argued) return;
