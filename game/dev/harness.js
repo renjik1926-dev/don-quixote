@@ -13,6 +13,7 @@ window.startArea = async (n) => {
   if (n > 2) Object.assign(f, { area2Done: 1, metCide2: 1, knighted: 1, vigilDone: 1, dinner: 1, gotBalsamo: 1 });
   if (n > 3) Object.assign(f, { area3Done: 1, sancho: 1, canCharge: 1, bossDone: 1, packed: 1, sanchicaGame: 1, signFixed: 1, millsStopped: 1 });
   if (n > 4) Object.assign(f, { area4Done: 1, flocksDone: 1, barberFell: 1, kitDone: 1, argued: 1, rainStop: 1, metCide4: 1 });
+  if (n > 5) Object.assign(f, { area5Done: 1, metAllPresos: 1, freed: 1, ambushDone: 1, gateOpen5: 1, ginesDone: 1, metCide5: 1 });
   Object.assign(Game.flags, f);
   Object.assign(Game.inv, { lanza: 1, escudo: 1, espada: 1, coraza: 1, botas: 1, guantes: 1, balsamo: 3 }, n > 4 ? { mambrino: 1 } : { yelmoCarton: 1 });
   Game.libro = n < 3 ? makeLibro() : null; Game.maxHearts = 6 + (n > 2 ? 2 : 0) + (n > 4 ? 0 : 0); Game.hearts = Game.maxHearts;

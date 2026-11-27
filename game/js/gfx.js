@@ -125,7 +125,8 @@ function buildExterior(map, theme, palIn) {
     for (let r = 0; r < 12; r++) for (let c = 0; c < 16; c++) {
       const ch = map[r][c], ox = c * T, oy = r * T;
       const base = ch === '.' ? theme : ch;
-      if (base === 'w') groundWater(p, ox, oy, { water: pal.water || '#3a8ad8' });
+      if (base === 'x') { p.rect(ox, oy, 32, 32, '#140e0a'); for (let i = 0; i < 6; i++) p.rect(ox + hash(i, ox, oy) * 28, oy + hash(oy, i, ox) * 28, 3, 2, '#2a1e16'); }
+      else if (base === 'w') groundWater(p, ox, oy, { water: pal.water || '#3a8ad8' });
       else if (base === 'b') { groundWater(p, ox, oy, { water: pal.water || '#3a8ad8' }); p.sRect(ox, oy + 2, 32, 28, '#8b6a44', 0.6); for (let x = ox + 4; x < ox + 32; x += 6) p.line(x, oy + 3, x, oy + 28, '#6b4a2a'); }
       else if (base === '=') groundPath(p, ox, oy, pal);
       else if (base === ',') groundFlowers(p, ox, oy, pal, 5);
@@ -133,6 +134,8 @@ function buildExterior(map, theme, palIn) {
       else if (base === 'c') cobble(p, ox, oy);
       else dirt(p, ox, oy);
     }
+    // rocky lips around chasms
+    for (let r = 0; r < 12; r++) for (let c = 0; c < 16; c++) if (map[r][c] === 'x') { if (c > 0 && map[r][c - 1] !== 'x') p.rect(c * T, r * T, 3, 32, '#5a4a3a'); if (c < 15 && map[r][c + 1] !== 'x') p.rect(c * T + 29, r * T, 3, 32, '#5a4a3a'); }
     pathEdges(p, map.map(r => r.replace(/[^=]/g, '.')), pal);
   }, false);
 }

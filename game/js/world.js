@@ -113,7 +113,9 @@ function updatePlayer(dt) {
   if (!Game.trans) for (const e of Game.ents) if (e.kind === 'zone' && !(e.hidden && e.hidden()) && rectsOverlap(pBox(P.x, P.y), e.rect)) { runScript(e.onEnter); break; }
   // interaction
   Game.prompt = findInteract();
-  if (hit('ok') && Game.prompt) { const e = Game.prompt; if (e.npc) faceTo(e, P); runScript(e.talk || e.look); }
+  if (Game.prompt && hit('ok')) { const e = Game.prompt; if (e.npc) faceTo(e, P); runScript(e.talk || e.look); }
+  else if (S.canJump && hit('ok') && !(P.jump > 0)) { P.jump = 0.55; Audio2.sfx('dodge'); }
+  if (P.jump > 0) P.jump = Math.max(0, P.jump - dt);
 }
 function findInteract() {
   const P = Game.player, [dx, dy] = DIRV[P.dir];
@@ -398,7 +400,8 @@ function drawPlayer(ox, oy) {
   if (P.inv > 0 && Math.floor(P.inv * 16) % 2) return;
   const attacking = P.atk > 0;
   const s = playerFrame(viewInv(), P.dir, attacking ? 0 : P.step, attacking || P.shield);
-  const sx = P.x - 16 + ox, sy = P.y - s.h + 3 + oy + HUD_H;
+  const jy = P.jump > 0 ? Math.round(Math.sin((0.55 - P.jump) / 0.55 * Math.PI) * 18) : 0;
+  const sx = P.x - 16 + ox, sy = P.y - s.h + 3 + oy + HUD_H - jy;
   shadow(P.x + ox, P.y + oy, 11);
   const [dx, dy] = DIRV[P.dir];
   const thrust = attacking ? Math.sin(Math.min(1, (0.3 - P.atk) / 0.15) * Math.PI / 2) * 14 : 0;

@@ -3,7 +3,7 @@
 A short top-down pixel-art adventure for the browser that retells *Don Quijote* in eight
 scenes and teaches beginner-to-intermediate Spanish (Spanish class project, ASU).
 
-**Status:** Areas 1–4 (La Biblioteca, La Venta, Los Molinos, El Yelmo de Mambrino) are playable from start to finish. Areas 5–8 are designed, not built yet.
+**Status:** Areas 1–5 (La Biblioteca, La Venta, Los Molinos, El Yelmo de Mambrino, Los Galeotes) are playable from start to finish. Areas 6–8 are designed, not built yet.
 
 ## Play
 
@@ -23,6 +23,7 @@ then open <http://localhost:8000/game/>. Use Chrome or Edge to get the Spanish v
 | X / K (hold) | raise the shield (*¡Defiende!*) |
 | Shift / L | dodge roll (*¡Esquiva!*) |
 | H / V | drink the *bálsamo de Fierabrás* |
+| Space (in a fight) | jump (*¡Salta!*, Area 5) |
 | R | Vista de Sancho on/off (from Area 3) |
 | F | charge on Rocinante (*¡Carga!*, from Area 3) |
 | C / Tab | El Cuaderno: words, bag (use / combine items), quest |
@@ -58,6 +59,7 @@ To view the design board: `python -m http.server 8000`, then open <http://localh
 | `js/area2.js` | Area 2 screens, dialogue, arrieros and mules, the night vigil |
 | `js/area3.js` | Area 3: Sancho and el Rucio as followers, Vista de Sancho, Rocinante's charge, the windmill boss |
 | `js/area4.js` | Area 4: rain, sheep armies (colour and size commands), the barber, comparatives, the helmet |
+| `js/area5.js` | Area 5: prisoners (preterite, estar + emotion), guards, stone ambush (¡Cúbrete! ¡Agáchate! ¡Salta! ¡Corre!), chain swings, Ginés |
 | `dev/harness.js` | dev-only helpers for automated playtests in the browser console |
 | `js/main.js` | game loop and title screen |
 

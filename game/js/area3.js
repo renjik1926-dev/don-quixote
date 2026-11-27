@@ -40,7 +40,7 @@ const RUCIO_R = donkey({ pack: '#a8322d', packStripe: '#e8b84a' }), RUCIO_L = fl
 // ======================================================================
 // FOLLOWERS: Sancho and el Rucio walk behind you
 // ======================================================================
-function followers() { return Game.flags.sancho && Game.sanchoF ? [Game.sanchoF, Game.rucioF] : []; }
+function followers() { return Game.flags.sancho && Game.sanchoF ? (Game.flags.rucioStolen ? [Game.sanchoF] : [Game.sanchoF, Game.rucioF]) : []; }
 function ensureFollowers() {
   if (Game.flags.sancho && !Game.sanchoF) {
     Game.sanchoF = { kind: 'follower', npc: true, id: 'sancho', x: 0, y: 0, dir: 'down', step: 0, anim: 0, z: 0, talk: talkSancho,

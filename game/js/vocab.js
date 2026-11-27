@@ -205,3 +205,40 @@ Object.assign(VOCAB, {
   arcoiris: { es: 'el arco iris', en: 'the rainbow', ex: ['El arco iris tiene muchos colores.', 'The rainbow has many colours.'] },
   colores: { es: 'los colores', en: 'the colours', ex: ['¿De qué color es? — Es rojo.', 'What colour is it? — It is red.'] },
 });
+// ================= ÁREA 5 — LOS GALEOTES =================
+Object.assign(VOCAB, {
+  justicia: { es: 'la justicia', en: 'justice', ex: ['¡Un caballero lucha por la justicia!', 'A knight fights for justice!'], core: 5 },
+  libertad: { es: 'la libertad', en: 'freedom', ex: ['Todos los hombres quieren la libertad.', 'All men want freedom.'], core: 5 },
+  ley: { es: 'la ley', en: 'the law', ex: ['Es la ley del Rey.', "It's the King's law."], core: 5 },
+  guardia: { es: 'el guardia', en: 'the guard', kind: 'person', ex: ['Los guardias llevan a los presos.', 'The guards lead the prisoners.'], core: 5 },
+  preso: { es: 'el preso', en: 'the prisoner', kind: 'person', ex: ['El preso está triste.', 'The prisoner is sad.'], core: 5 },
+  cadena: { es: 'la cadena', en: 'the chain', ex: ['Los presos van en una cadena.', 'The prisoners go in a chain.'], core: 5 },
+  triste: { es: 'triste', en: 'sad', ex: ['El preso está triste.', 'The prisoner is sad.'], core: 5 },
+  enojado: { es: 'enojado / enojada', en: 'angry', ex: ['El guardia está enojado.', 'The guard is angry.'], core: 5 },
+  contento: { es: 'contento / contenta', en: 'happy, pleased', ex: ['Ginés está contento.', 'Ginés is happy.'], core: 5 },
+  asustado: { es: 'asustado / asustada', en: 'scared', ex: ['Sancho está asustado.', 'Sancho is scared.'], core: 5 },
+  cansado: { es: 'cansado / cansada', en: 'tired', ex: ['El viejo está cansado.', 'The old man is tired.'], core: 5 },
+  correr: { es: 'correr', en: 'to run', kind: 'verb', ex: ['¡Corre, Sancho!', 'Run, Sancho!'], core: 5 },
+  saltar: { es: 'saltar', en: 'to jump', kind: 'verb', ex: ['¡Salta! ¡Una piedra grande!', 'Jump! A big rock!'], core: 5 },
+  lanzar: { es: 'lanzar', en: 'to throw', kind: 'verb', ex: ['Lanzo la cadena al poste.', 'I throw the chain to the post.'], core: 5 },
+  liberar: { es: 'liberar', en: 'to free', kind: 'verb', ex: ['Don Quijote libera a los presos.', 'Don Quijote frees the prisoners.'], core: 5 },
+  robar: { es: 'robar', en: 'to steal', kind: 'verb', ex: ['Ginés roba el burro de Sancho.', "Ginés steals Sancho's donkey."], core: 5 },
+  // commands
+  cubrete: { es: '¡Cúbrete!', en: 'Take cover!', kind: 'cmd', ex: ['¡Cúbrete, señor! — mantén [X].', 'Take cover, sir! — hold [X].'] },
+  agachate: { es: '¡Agáchate!', en: 'Duck!', kind: 'cmd', ex: ['¡Agáchate! — pulsa [SHIFT].', 'Duck! — press [SHIFT].'] },
+  corre: { es: '¡Corre!', en: 'Run!', kind: 'cmd', ex: ['¡Corre! ¡Sal del círculo!', 'Run! Get out of the circle!'] },
+  salta: { es: '¡Salta!', en: 'Jump!', kind: 'cmd', ex: ['¡Salta! — pulsa [ESPACIO].', 'Jump! — press [SPACE].'] },
+  // grammar
+  estarEmocion: { es: 'estar + emoción', en: 'estar + emotion: is (feeling)', kind: 'grammar', ex: ['Él está triste. Ella está contenta.', 'He is sad. She is happy.'] },
+  preterito: { es: 'robé · canté · fui · tuve', en: 'I stole · I sang · I went · I had (preterite)', kind: 'grammar', ex: ['—¿Por qué estás aquí? —Robé una cesta.', '—Why are you here? —I stole a basket.'] },
+  // extras
+  galeote: { es: 'el galeote', en: 'the galley slave', kind: 'person', ex: ['Los galeotes van a las galeras.', 'The galley slaves go to the galleys.'] },
+  galeras: { es: 'las galeras', en: 'the galleys (ships rowed by prisoners)', ex: ['Van a remar en las galeras del Rey.', "They're going to row in the King's galleys."] },
+  rey: { es: 'el rey', en: 'the king', kind: 'person', ex: ['Es la ley del rey.', "It's the king's law."] },
+  piedra: { es: 'la piedra', en: 'the stone', ex: ['¡Los galeotes tiran piedras!', 'The galley slaves throw stones!'] },
+  burro: { es: 'el burro', en: 'the donkey', ex: ['¡Rucio mío, mi burro!', 'My Rucio, my donkey!'] },
+  sierra: { es: 'la sierra', en: 'the mountains (range)', ex: ['Sierra Morena es grande y peligrosa.', 'Sierra Morena is big and dangerous.'] },
+  palanca: { es: 'la palanca', en: 'the lever', ex: ['Tiro de la palanca con la cadena.', 'I pull the lever with the chain.'] },
+  disfraz: { es: 'el disfraz', en: 'the disguise', ex: ['Ginés lleva un disfraz.', 'Ginés wears a disguise.'] },
+  cantar: { es: 'cantar', en: 'to sing (prison slang: to confess)', kind: 'verb', ex: ['—¿Por qué estás aquí? —Canté.', '—Why are you here? —I sang (confessed).'] },
+});
