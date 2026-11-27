@@ -126,7 +126,7 @@ function findInteract() {
     if (!(e.look || e.talk) || (e.hidden && e.hidden())) continue;
     const b = e.box && { x: e.box.x - 6, y: e.box.y - 10, w: e.box.w + 12, h: e.box.h + 16 };
     const r = e.hit || (e.npc ? { x: e.x - 12, y: e.y - 40, w: 24, h: 42 } : b || { x: e.x, y: e.y, w: e.w, h: e.h });
-    const ddx = Math.max(r.x - px, 0, px - (r.x + r.w)), ddy = Math.max(r.y - py, 0, py - (r.y + r.h)), d = Math.hypot(ddx, ddy) + (e.hit ? 0 : 1);
+    const ddx = Math.max(r.x - px, 0, px - (r.x + r.w)), ddy = Math.max(r.y - py, 0, py - (r.y + r.h)), d = Math.hypot(ddx, ddy) + (e.hit ? 0 : 1) + (e.kind === 'libroP' ? 9.5 : 0); // El Libro only when nothing else is there
     if (d < 10 && d < bd) { bd = d; best = e; }
   }
   return best;

@@ -279,7 +279,7 @@ function drawHUD() {
 function drawPrompt(ent, ox, oy) {
   if (!ent) return;
   const label = ent.npc || ent.kind === 'libroP' ? 'Hablar' : 'Examinar', P = Game.player;
-  const w = 76, x = clamp(P.x - w / 2, 4, VW - w - 4), y = HUD_H + P.y - P.h - 20 + oy;
+  const w = 18 + (label.length + 2) * 8, x = clamp(P.x - w / 2, 4, VW - w - 4), y = HUD_H + P.y - P.h - 20 + oy;
   ctx.fillStyle = 'rgba(20,14,10,.85)'; ctx.fillRect(x, y, w, 14); txt('» ' + label, x + 4, y + 3, COL.paper, 8);
 }
 

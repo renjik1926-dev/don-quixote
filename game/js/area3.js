@@ -186,7 +186,7 @@ async function talkSanchoHome() {
 async function sanchoJoins() {
   if (F.sancho) return;
   await say('libro', 'Ahora tienes un escudero de verdad, Don Quijote. ¡Adiós! Yo vuelvo a la biblioteca.', 'Now you have a real squire, Don Quijote. Goodbye! I am going back to the library.');
-  Game.ents.push(sparkle(Game.libro.x, Game.libro.y + 40)); Audio2.sfx('secret');
+  if (Game.libro) Game.ents.push(sparkle(Game.libro.x, Game.libro.y + 40)); Audio2.sfx('secret');
   F.libro = 0; Game.libro = null; await wait(0.6);
   F.sancho = 1; placeFollowers(Game.player.x, Game.player.y);
   Game.ents = Game.ents.filter(e => e.id !== 'sancho');
@@ -206,7 +206,7 @@ async function talkTeresa() {
     await say('teresa', 'El pan y el queso están en la mesa. La cebolla está en la pared de la casa.', 'The bread and cheese are on the table. The onion is on the wall of the house.');
     return;
   }
-  await say('teresa', 'Sancho, tu {hija|hija} y tu {esposa|esposa} te esperan. ¡Vuelve pronto!', 'Sancho, your daughter and your wife are waiting for you. Come back soon!');
+  await say('teresa', 'Sancho, tu {hija|hija} y yo, tu {esposa|esposa}, te esperamos. ¡Vuelve pronto!', 'Sancho, your daughter and I, your wife, are waiting for you. Come back soon!');
 }
 function packItem(k, es, en) {
   return async () => {
@@ -328,7 +328,7 @@ async function fixSign() {
   for (const a of ARMS) {
     if (F['arm_' + a.k]) continue;
     for (;;) {
-      const k = await choose([`¿Dónde está «${a.label}»?`, `Where does "${a.label}" go?`], DIRS);
+      const k = await choose([`¿Dónde ${a.k === 'molinos' ? 'están' : 'está'} «${a.label}»?`, `Where does "${a.label}" go?`], DIRS);
       if (k === a.ans) break;
       Audio2.sfx('wrong'); await say('sancho', 'Hmm... no, señor. Mire bien: ¿dónde está?', 'Hmm... no, sir. Look carefully: where is it?');
     }
@@ -440,10 +440,11 @@ SCREENS['3D'] = {
 // ======================================================================
 const BOSS = { hp: 3, phase: 'idle', zone: null, lane: 0, ang: 0, flash: 0 };
 function dangerFor(cmd, P) {
-  if (cmd === 'aLaIzquierda') return { x: P.x - 100, y: 140, w: 700, h: 260 };
-  if (cmd === 'aLaDerecha') return { x: -200, y: 140, w: P.x + 300, h: 260 };
-  if (cmd === 'arriba') return { x: 0, y: P.y - 64, w: 512, h: 400 };
-  return { x: 0, y: 140, w: 512, h: P.y + 64 - 140 };
+  // the safe side starts ~70px away: about 0.7s of walking, so there's time to read the command and react
+  if (cmd === 'aLaIzquierda') return { x: P.x - 70, y: 140, w: 700, h: 260 };
+  if (cmd === 'aLaDerecha') return { x: -200, y: 140, w: P.x + 270, h: 260 };
+  if (cmd === 'arriba') return { x: 0, y: P.y - 56, w: 512, h: 400 };
+  return { x: 0, y: 140, w: 512, h: P.y + 56 - 140 };
 }
 function inRect(P, r) { return P.x > r.x && P.x < r.x + r.w && P.y > r.y && P.y < r.y + r.h; }
 async function bossFight() {
