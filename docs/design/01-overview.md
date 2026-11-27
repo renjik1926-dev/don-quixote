@@ -139,6 +139,12 @@ character.
 | 7 | — | items are surrendered in the story |
 | 8 | (return items to their owners) | review quest |
 
+**Pickups and containers** (all on the visual board under "Objetos"): *el corazón* (health),
+*los maravedís* (money: pay the inn, buy bread), food (*el pan*, *el queso*, *la cantimplora*),
+*la tinaja* (breakable jar that hides items), *el cofre* (chest with a "¡Has encontrado…!"
+jingle), *el farol* (lights El Toboso at night), *la carta a Dulcinea*. Every pickup shows
+its Spanish name with the article and adds it to the journal.
+
 ## 6. Scaffolding curve (how much English is shown)
 
 | Areas | Dialogue | Journal | Combat commands |
@@ -150,10 +156,16 @@ character.
 
 ## 7. Visual direction
 
-- **Pixel art**, 16×16 tiles. Screen = 16×12 tiles (256×192) + 32px HUD = 256×224, scaled
-  3× in the browser.
-- Characters: 16×24 (humans), Quijote 16×32 (tall and thin, on purpose), Sancho 16×20
-  (short and round), mounted Quijote 32×32, bosses 32–64px.
+- **Pixel art**, 32×32 tiles. Screen = 16×12 tiles (512×384) + 44px HUD = 512×428, scaled
+  2× in the browser. Zelda-style rendering: light from the top-left, 3–4 tones per colour,
+  selective (coloured) outlines, soft contact shadows under everything that stands.
+- Characters: humans 32×48, Quijote 32×56 (tall and thin, on purpose), Sancho 32×40
+  (short and round), children ~32×38, mounts 64×56 (64×82 with rider), bosses 96×128.
+  Every person comes from one body generator: walk cycle of 3 frames in 4 directions
+  (left is mirrored right), plus action poses (lance thrust, shout).
+- HUD (Zelda layout): hearts (*vida*), B/A item slots, maravedís, words learned, and which
+  view is active. Dialogue box with speaker portrait; the key word of each line is
+  highlighted and goes into the journal.
 - Palette: limited per-area palettes built around La Mancha colours (ochre `#d8a657`,
   terracotta `#b5543a`, olive `#6b7a3a`, sky `#8fc3e8`, whitewash `#f2ead8`).
   Quijote's view raises saturation and adds gold `#f5c542`; Sancho's view desaturates.
