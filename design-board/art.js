@@ -214,25 +214,26 @@ function person(o = {}) {
       if (o.hem) p.line(cx - tw - fl + 1, sb - 1, cx + tw + fl - 1, sb - 1, o.hem);
     } else {
       const lw = o.legW ?? 4;
+      const gc = o.greavesC === false ? null : (o.greavesC || (ar && ar.c));
       if (!side) {
         const lL = step < 0 ? 2 : 0, lR = step > 0 ? 2 : 0;
         const xl = Math.round(cx - lw - 0.5), xr = 32 - xl - lw;
         p.sRect(xl, tBot - 2, lw, legL + 2 - lL, low); p.sRect(xr, tBot - 2, lw, legL + 2 - lR, low);
         if (o.stockings) { p.sRect(xl, tBot + Math.round(legL / 2), lw, Math.ceil(legL / 2) - lL, o.stockings, 0.6); p.sRect(xr, tBot + Math.round(legL / 2), lw, Math.ceil(legL / 2) - lR, o.stockings, 0.6); }
-        if (ar) {
+        if (gc) {
           const gy = Math.round(tBot + legL * 0.35);
-          p.sRect(xl, gy, lw, legBot - gy - lL, ar.c, 1.2); p.sRect(xr, gy, lw, legBot - gy - lR, ar.c, 1.2);
-          p.sEll(xl + lw / 2 - 0.5, gy - lL, lw / 2 + 0.4, 1.4, ar.c, 1.2); p.sEll(xr + lw / 2 - 0.5, gy - lR, lw / 2 + 0.4, 1.4, ar.c, 1.2);
+          p.sRect(xl, gy, lw, legBot - gy - lL, gc, 1.2); p.sRect(xr, gy, lw, legBot - gy - lR, gc, 1.2);
+          p.sEll(xl + lw / 2 - 0.5, gy - lL, lw / 2 + 0.4, 1.4, gc, 1.2); p.sEll(xr + lw / 2 - 0.5, gy - lR, lw / 2 + 0.4, 1.4, gc, 1.2);
         }
         p.sRect(xl - 1, legBot - lL, lw + 1, 3, feet); p.sRect(xr, legBot - lR, lw + 1, 3, feet);
       } else {
         const bx = Math.round(cx - 2 - step * 2), fx = Math.round(cx - 1 + step * 2), gy = Math.round(tBot + legL * 0.35);
         p.sRect(bx, tBot - 2, lw, legL + 2, shade(low, -0.18));
-        if (ar) p.sRect(bx, gy, lw, legBot - gy, shade(ar.c, -0.15), 1.2);
+        if (gc) p.sRect(bx, gy, lw, legBot - gy, shade(gc, -0.15), 1.2);
         p.sRect(bx, legBot, lw + 2, 3, shade(feet, -0.15));
         p.sRect(fx, tBot - 2, lw, legL + 2, low);
         if (o.stockings) p.sRect(fx, tBot + Math.round(legL / 2), lw, Math.ceil(legL / 2), o.stockings, 0.6);
-        if (ar) p.sRect(fx, gy, lw, legBot - gy, ar.c, 1.2);
+        if (gc) p.sRect(fx, gy, lw, legBot - gy, gc, 1.2);
         p.sRect(fx, legBot, lw + 2, 3, feet);
       }
     }
@@ -293,7 +294,7 @@ function person(o = {}) {
 
     // ---- arms ----
     const aw = o.armW ?? 4, armC = ar ? ar.c : sleeve;
-    const hand = (x, y) => p.sEll(x, y, 2, 2, ar ? shade(ar.c, -0.1) : skin, ar ? 1.2 : 0.8);
+    const hand = (x, y) => p.sEll(x, y, 2, 2, o.gauntlets || (ar ? shade(ar.c, -0.1) : skin), (ar || o.gauntlets) ? 1.2 : 0.8);
     if (!side) {
       const arms = front ? [[cx - tw - 0.5, handR], [cx + tw + 0.5, handL]] : [[cx - tw - 0.5, handL], [cx + tw + 0.5, handR]];
       for (const [sx, [x, y]] of arms) {
@@ -454,7 +455,7 @@ function hatDraw(p, o, hx, hcy, hrx, hry, dir, skin) {
     case 'visor':
       p.sEll(hx, ht + 2.5, hrx + 0.6, 4.6, '#8f949c', 1.3);
       p.line(hx - 0.5, ht - 2, hx - 0.5, ht + 2, '#b8bec6');
-      if (!back) {
+      if (!back && !o.noVisor) {
         p.sRect(Math.round(hx - hrx - (side ? -2 : 0)), ht + 5, Math.round(side ? hrx + 2 : 2 * hrx + 1), 2, '#c9a676', 0.6);
         for (let x = Math.round(hx - hrx + (side ? 2 : 0)); x <= hx + hrx; x += 2) p.px(x, ht + 5, '#6b4a2a');
         p.px(hx - hrx - 1, ht + 7, '#e8dcc0'); p.px(hx + hrx + 1, ht + 7, '#e8dcc0');

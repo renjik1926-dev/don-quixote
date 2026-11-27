@@ -64,6 +64,17 @@ together old armour, names his horse and himself, and slips out of the village a
 - **Grammar:** el/la/los/las; *ser* — "Soy Don Quijote", "Es un caballo".
 - **Exit beat:** Quijote rides out at sunrise: "*¡Soy Don Quijote de la Mancha!*"
 
+**As built (game/js/area1.js):** 7 screens.
+- **1E Desván** is on the main path: the armour chest is needed for the quest. The key is in a kitchen *tinaja*, and the niece gives the hint.
+- **S1 Sótano** is the cellar fight, reached through the bookshelf puzzle in 1A. It has 4 waves; you need the lance and shield first, and the reward is *la espada*.
+- **1F El camino** is the road screen with the *mojón*: Cide Hamete introduces saving and offers an optional word review, and the end-of-area card follows.
+- **Rocinante naming puzzle:** *rocín + antes*, as in the book.
+- **Quijote naming puzzle:** *Don + Quijote + de la Mancha*. El Libro explains that a *quijote* is a piece of armour.
+- **Cardboard visor:** combine *el yelmo + el cartón* in the bag. It breaks once and is rebuilt, as in Chapter 1 of the book.
+- **El cura and el barbero** block the exit with a cart until the quest is done.
+- **Sansón** makes a cameo and foreshadows the White Knight.
+- **The Spanish script for review** is in [docs/spanish/area1-script.md](../spanish/area1-script.md).
+
 ---
 
 ## Area 2 — La Venta *(roadside inn, evening → night)*
